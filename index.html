@@ -195,16 +195,16 @@
   .clock-pill {
     display: flex;
     align-items: baseline;
-    gap: 6px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 16px;
-    padding: 6px 14px;
-    box-shadow: var(--shadow);
+    gap: 8px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+    border: 2.5px solid #93C5FD;
+    border-radius: 18px;
+    padding: 7px 18px;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.14);
   }
-  .clock-pill .cp-ap { font-size: 15px; font-weight: 900; color: #2563EB; }
-  .clock-pill .cp-hm { font-size: 26px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .clock-pill .cp-ss { font-size: 15px; font-weight: 800; color: #60A5FA; font-variant-numeric: tabular-nums; }
+  .clock-pill .cp-ap { font-size: 19px; font-weight: 900; color: #2563EB; }
+  .clock-pill .cp-hm { font-size: 38px; font-weight: 900; line-height: 1; color: #0F172A; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .clock-pill .cp-ss { font-size: 20px; font-weight: 900; color: #3B82F6; font-variant-numeric: tabular-nums; }
 
   .pill-btn {
     min-height: 44px;
@@ -301,24 +301,36 @@
   .cal-dow.sat { color: #2563EB; }
   .cal-dow.sun { color: #E11D48; }
   .cal-cell {
-    height: 38px;
+    min-height: 44px;
+    padding: 3px 1px;
     border-radius: 11px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1px;
     font-size: 15px;
     font-weight: 800;
     color: var(--ink);
     position: relative;
   }
   .cal-cell.sat { color: #2563EB; }
-  .cal-cell.sun { color: #E11D48; }
+  .cal-cell.sun, .cal-cell.holiday { color: #E11D48; }
   .cal-cell.other { color: #CBD5E1 !important; }
   .cal-cell.today {
     background: #2563EB;
     color: #FFFFFF !important;
     box-shadow: 0 3px 0 #1D4ED8;
   }
+  .cal-hname {
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
+    color: #E11D48;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+  }
+  .cal-cell.today .cal-hname { color: #FEF08A; }
   .cal-dot {
     position: absolute;
     bottom: 4px;
@@ -948,7 +960,7 @@
           </div>
           <div class="tk-item">
             <span class="tk-lbl sa">수안's</span>
-            <span class="tk-val" id="tkSa">유치원, 오빠 축하</span>
+            <span class="tk-val" id="tkSa">유치원 가기, 오빠 완치잔치</span>
           </div>
         </div>
       </div>
@@ -1150,7 +1162,8 @@
       { day: '목', start: 14, end: 15, title: '재활외래', cls: 'evt-wj' },
       { day: '목', start: 17, end: 18, title: '씽크빅 숙제', cls: 'evt-wj' },
       { day: '금', start: 9, end: 12, title: '🎄 크리스마스 🎄', cls: 'evt-xmas' },
-      { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' }
+      { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' },
+      { day: '일', start: 13, end: 17, title: '지안이랑 놀기', cls: 'evt-party' }
     ],
     sa: [
       { day: '월', start: 9, end: 14, title: '유치원', cls: 'evt-sa' },
@@ -1163,7 +1176,8 @@
       { day: '목', start: 15, end: 16, title: '비끄아트', cls: 'evt-sa' },
       { day: '목', start: 17, end: 18, title: '씽크빅 숙제', cls: 'evt-sa' },
       { day: '금', start: 9, end: 12, title: '🎄 크리스마스 🎄', cls: 'evt-xmas' },
-      { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' }
+      { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' },
+      { day: '일', start: 13, end: 17, title: '지안이랑 놀기', cls: 'evt-party' }
     ]
   };
 
@@ -1399,13 +1413,37 @@
       var c = document.createElement('div');
       c.className = 'cal-cell other'; c.textContent = prevLast - p; grid.appendChild(c);
     }
+    var KR_HOLIDAYS = {
+      '2026-01-01': '신정', '2026-02-16': '설날', '2026-02-17': '설날', '2026-02-18': '설날',
+      '2026-03-01': '삼일절', '2026-03-02': '대체휴일', '2026-05-05': '어린이날',
+      '2026-05-24': '부처님', '2026-05-25': '대체휴일', '2026-06-03': '선거일',
+      '2026-06-06': '현충일', '2026-08-15': '광복절', '2026-08-17': '대체휴일',
+      '2026-09-24': '추석', '2026-09-25': '추석', '2026-09-26': '추석',
+      '2026-10-03': '개천절', '2026-10-05': '대체휴일', '2026-10-09': '한글날',
+      '2026-12-25': '성탄절',
+      '2027-01-01': '신정', '2027-02-06': '설날', '2027-02-07': '설날', '2027-02-08': '설날', '2027-02-09': '대체휴일',
+      '2027-03-01': '삼일절', '2027-05-05': '어린이날', '2027-05-13': '부처님',
+      '2027-06-06': '현충일', '2027-08-15': '광복절', '2027-08-16': '대체휴일',
+      '2027-09-14': '추석', '2027-09-15': '추석', '2027-09-16': '추석',
+      '2027-10-03': '개천절', '2027-10-04': '대체휴일', '2027-10-09': '한글날',
+      '2027-12-25': '성탄절'
+    };
     for (var d = 1; d <= lastDay; d++) {
       var cell = document.createElement('div');
       var colIdx = (firstDow + d - 1) % 7; // 5=Sat, 6=Sun
-      var isToday = (y === now.getFullYear() && m === now.getMonth() && d === now.getDate());
-      cell.className = 'cal-cell' + (colIdx === 5 ? ' sat' : colIdx === 6 ? ' sun' : '') + (isToday ? ' today' : '');
-      cell.textContent = d;
       var dk = y + '-' + pad2(m + 1) + '-' + pad2(d);
+      var hname = KR_HOLIDAYS[dk] || '';
+      var isToday = (y === now.getFullYear() && m === now.getMonth() && d === now.getDate());
+      cell.className = 'cal-cell' + (hname ? ' holiday' : (colIdx === 5 ? ' sat' : colIdx === 6 ? ' sun' : '')) + (isToday ? ' today' : '');
+      var numEl = document.createElement('span');
+      numEl.textContent = d;
+      cell.appendChild(numEl);
+      if (hname) {
+        var hl = document.createElement('span');
+        hl.className = 'cal-hname';
+        hl.textContent = hname;
+        cell.appendChild(hl);
+      }
       var rec = hist[dk];
       if (rec && ((rec.wj && rec.wj[0] > 0) || (rec.sa && rec.sa[0] > 0))) {
         var dot = document.createElement('span'); dot.className = 'cal-dot'; cell.appendChild(dot);
@@ -1619,7 +1657,7 @@
     if (tdow === '월') {
       document.getElementById('tkFm').textContent = '우준이 완치잔치♡';
       document.getElementById('tkWj').textContent = '호흡기외래, 바른재활(물리)';
-      document.getElementById('tkSa').textContent = '유치원, 오빠 축하';
+      document.getElementById('tkSa').textContent = '유치원 가기, 오빠 완치잔치';
       return;
     }
     var f = SCHEDULE_BLOCKS.family.filter(function (b) { return b.day === tdow; }).map(function (b) { return b.title; });
