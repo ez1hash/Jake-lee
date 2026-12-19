@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리집 할일">
+<title>우리집 할일 보드</title>
+<style>
+  /*
+   * Look of its own:
+   * Three candidates:
+   *   1. Cork bulletin board with pinned paper notes
+   *   2. Slate-gray kitchen wall monitor
+   *   3. Bright sky-pastel family hub with blue sidebar rail (chosen)
+   * Inspired by the user's shared MOAON FAMILY reference: a crisp cobalt-blue vertical sidebar
+   * rail on the left, airy ice-blue & cream canvas, chunky rounded white cards, soft pastel
+   * badges for 우준 (2019 boy, mint-teal) and 수안 (2020 girl, coral-pink), and huge touch
+   * targets built for an iPad Air 4th gen standing horizontally in the living room.
+   */
+
+  :root {
+    --rail-bg: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    --canvas: linear-gradient(135deg, #EAF4FF 0%, #F5FAFF 52%, #FFF9EE 100%);
+    --card: #FFFFFF;
+    --card-soft: #F3F8FE;
+    --line: #DAE6F4;
+    --ink: #1E293B;
+    --ink-soft: #526377;
+    --ink-faint: #8A9BB0;
+    --shadow: 0 5px 0 rgba(30, 58, 138, 0.05), 0 12px 26px rgba(37, 99, 235, 0.08);
+
+    --wj: #0EA5E9;
+    --wj-deep: #0284C7;
+    --wj-bg: #E0F2FE;
+    --wj-line: #BAE6FD;
+
+    --sa: #F43F5E;
+    --sa-deep: #E11D48;
+    --sa-bg: #FFE4E6;
+    --sa-line: #FECDD3;
+
+    --fm: #7C3AED;
+    --fm-bg: #EDE9FE;
+    --fm-line: #DDD6FE;
+
+    --ok: #16A34A;
+    --ok-bg: #DCFCE7;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input, textarea, select {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* ---- LEFT SIDEBAR RAIL (MOAON FAMILY style) ---- */
+  .sidebar {
+    width: 86px;
+    flex-shrink: 0;
+    background: var(--rail-bg);
+    color: #FFFFFF;
+    padding: 14px 8px calc(16px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 4px 0 20px rgba(30, 58, 138, 0.14);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+  }
+
+  .rail-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+  }
+
+  .nav-btn {
+    width: 100%;
+    min-height: 62px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.84);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px 4px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    font-family: 'Pretendard', sans-serif;
+  }
+  .nav-btn:active { transform: scale(0.95); }
+  .nav-btn .ni { font-size: 22px; line-height: 1; }
+  .nav-btn .nl { font-size: 12px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+  .nav-btn.active {
+    background: #FFFFFF;
+    color: #1D4ED8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  .rail-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .nav-btn.util {
+    min-height: 52px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+  }
+  .nav-btn.util.unlocked {
+    background: #FACC15;
+    color: #422006;
+  }
+
+  /* ---- MAIN CONTENT ---- */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Top Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .app-title {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .top-date {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .clock-pill {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 7px 14px;
+    box-shadow: var(--shadow);
+  }
+  .clock-pill .cp-ap { font-family: 'Jua', sans-serif; font-size: 15px; color: #2563EB; }
+  .clock-pill .cp-hm { font-family: 'Jua', sans-serif; font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .clock-pill .cp-ss { font-family: 'Jua', sans-serif; font-size: 15px; color: #60A5FA; font-variant-numeric: tabular-nums; }
+
+  .pill-btn {
+    min-height: 44px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 0 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn.pin-open {
+    background: #FEF08A;
+    border-color: #EAB308;
+    color: #422006;
+  }
+
+  .tab-view { display: none; flex-direction: column; gap: 14px; min-width: 0; }
+  .tab-view.active { display: flex; }
+
+  /* Card Base */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-size: 20px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card-soft);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* ---- TAB 1: HOME ---- */
+  .home-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 820px) {
+    .home-top-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+  }
+
+  .home-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .home-bottom-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Mini Calendar */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cal-arrow {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--card-soft);
+    color: var(--ink);
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .cal-month {
+    font-family: 'Jua', sans-serif;
+    font-size: 19px;
+    min-width: 105px;
+    text-align: center;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+  }
+  .cal-dow {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    padding: 4px 0;
+  }
+  .cal-dow.sun { color: #E11D48; }
+  .cal-dow.sat { color: #2563EB; }
+  .cal-cell {
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    position: relative;
+  }
+  .cal-cell.other { color: #CBD5E1; }
+  .cal-cell.today {
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: 'Jua', sans-serif;
+    box-shadow: 0 3px 0 #1D4ED8;
+  }
+  .cal-dot {
+    position: absolute;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #22C55E;
+  }
+  .cal-cell.today .cal-dot { background: #FEF08A; }
+
+  .greet-strip {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: #EFF6FF;
+    border: 1.5px solid #BFDBFE;
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    color: #1D4ED8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Weather Card */
+  .wx-now-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .wx-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .wx-emoji { font-size: 46px; line-height: 1; }
+  .wx-temp { font-family: 'Jua', sans-serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .wx-desc { font-size: 15px; font-weight: 800; color: var(--ink-soft); margin-top: 2px; }
+  .wx-right { text-align: right; font-size: 14px; font-weight: 800; display: flex; flex-direction: column; gap: 3px; }
+  .t-max { color: #EA580C; }
+  .t-min { color: #2563EB; }
+  .t-pop { color: #0284C7; }
+
+  .tmr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 13px;
+    background: var(--card-soft);
+    border: 1.5px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+  }
+
+  .aq-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .aq-pill {
+    border-radius: 14px;
+    padding: 8px 11px;
+    border: 1.5px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 800;
+  }
+  .aq-pill .ap-lbl { font-size: 12px; opacity: 0.85; }
+  .aq-pill .ap-val { font-family: 'Jua', sans-serif; font-size: 18px; }
+  .aq-pill .ap-g { font-size: 12px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.75); }
+  .aq-good { background: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
+  .aq-fair { background: #DCFCE7; border-color: #86EFAC; color: #15803D; }
+  .aq-bad { background: #FFEDD5; border-color: #FDBA74; color: #C2410C; }
+  .aq-verybad { background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C; }
+  .aq-na { background: var(--card-soft); border-color: var(--line); color: var(--ink-soft); }
+
+  .tips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tip-chip {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #FFF9E6;
+    border: 1.5px solid #FCD34D;
+    color: #78350F;
+  }
+  .tip-chip.mask {
+    background: #FEE2E2;
+    border-color: #F87171;
+    color: #991B1B;
+  }
+
+  /* Summary Cards */
+  .sum-card.fm { border-color: var(--fm-line); }
+  .sum-card.wj { border-color: var(--wj-line); }
+  .sum-card.sa { border-color: var(--sa-line); }
+
+  .sum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sum-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--card-soft);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sum-item .si-t {
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    color: #2563EB;
+    min-width: 44px;
+  }
+  .sum-item.now {
+    background: #DBEAFE;
+    border: 1.5px solid #3B82F6;
+  }
+  .sum-empty {
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 16px 6px;
+    background: var(--card-soft);
+    border-radius: 12px;
+    border: 1.5px dashed var(--line);
+  }
+
+  /* ---- TAB 2: TODOS (우준 / 수안 2단) ---- */
+  .kid-board-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .kid-board-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .kid-col {
+    border-width: 2.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kid-col.wj { border-color: var(--wj-line); background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 90px); }
+  .kid-col.sa { border-color: var(--sa-line); background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 90px); }
+
+  .kid-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kid-name-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Jua', sans-serif;
+    font-size: 25px;
+  }
+  .kid-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .wj .kid-avatar { background: var(--wj-bg); }
+  .sa .kid-avatar { background: var(--sa-bg); }
+
+  .kid-pct-pill {
+    font-family: 'Jua', sans-serif;
+    font-size: 18px;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .wj .kid-pct-pill { background: var(--wj-bg); color: var(--wj-deep); }
+  .sa .kid-pct-pill { background: var(--sa-bg); color: var(--sa-deep); }
+
+  .prog-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .wj .prog-fill { background: linear-gradient(90deg, #38BDF8 0%, #0284C7 100%); }
+  .sa .prog-fill { background: linear-gradient(90deg, #FB7185 0%, #E11D48 100%); }
+
+  .month-mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 7px 11px;
+  }
+
+  .celebrate-mini {
+    display: none;
+    padding: 10px;
+    border-radius: 14px;
+    background: #FEF08A;
+    border: 2px solid #F59E0B;
+    color: #78350F;
+    font-family: 'Jua', sans-serif;
+    font-size: 17px;
+    text-align: center;
+  }
+  .celebrate-mini.show { display: block; }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .task-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 62px;
+    padding: 10px 13px;
+    border-radius: 18px;
+    border: 2px solid var(--line);
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .task-row:active { transform: scale(0.985); }
+  .task-row.done {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+  }
+  .chk-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 3px solid #CBD5E1;
+    background: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #FFFFFF;
+  }
+  .task-row.done .chk-box { background: #22C55E; border-color: #16A34A; }
+  .t-icon { font-size: 26px; line-height: 1; flex-shrink: 0; }
+  .t-text { flex: 1; font-size: 19px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+  .task-row.done .t-text { text-decoration: line-through; color: #64748B; }
+
+  .del-btn {
+    display: none;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: #FEE2E2;
+    color: #DC2626;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  body.pin-unlocked .del-btn { display: flex; align-items: center; justify-content: center; }
+
+  .add-inline-btn {
+    display: none;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px dashed #93C5FD;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-family: 'Jua', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  body.pin-unlocked .add-inline-btn { display: block; }
+
+  .lock-notice {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-faint);
+    padding: 4px;
+  }
+  body.pin-unlocked .lock-notice { display: none; }
+
+  /* ---- TAB 3: PROGRESS / ACHIEVEMENT ---- */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ach-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-tile {
+    border-radius: 16px;
+    background: var(--card-soft);
+    border: 1.5px solid var(--line);
+    padding: 11px 8px;
+    text-align: center;
+  }
+  .stat-tile .st-val { font-family: 'Jua', sans-serif; font-size: 24px; color: var(--ink); line-height: 1.1; }
+  .stat-tile .st-lbl { font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-top: 2px; }
+
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .hm-dow {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-faint);
+  }
+  .hm-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    background: #F1F5F9;
+    color: #64748B;
+  }
+  .hm-cell.empty { background: transparent; }
+  .hm-cell.today { outline: 2.5px solid #1E293B; }
+  .hm-cell.lv1 { background: #DBEAFE; color: #1E40AF; }
+  .hm-cell.lv2 { background: #7DD3FC; color: #0C4A6E; }
+  .hm-cell.lv3 { background: #38BDF8; color: #FFFFFF; }
+  .hm-cell.lv4 { background: #0284C7; color: #FFFFFF; }
+  .sa-hm .hm-cell.lv1 { background: #FFE4E6; color: #9F1239; }
+  .sa-hm .hm-cell.lv2 { background: #FECDD3; color: #9F1239; }
+  .sa-hm .hm-cell.lv3 { background: #FB7185; color: #FFFFFF; }
+  .sa-hm .hm-cell.lv4 { background: #E11D48; color: #FFFFFF; }
+
+  .hm-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-faint);
+  }
+
+  /* ---- TAB 4: WEEKLY SCHEDULE (우준 / 수안 나란히, 읽기 전용) ---- */
+  .wk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .day-toggle {
+    display: flex;
+    gap: 6px;
+  }
+  .day-chip {
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--card-soft);
+    color: var(--ink-soft);
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .day-chip.active {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+  }
+
+  .wk-scroll {
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .wk-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 5px;
+    table-layout: fixed;
+  }
+  .wk-table th {
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    background: var(--card-soft);
+    color: var(--ink-soft);
+  }
+  .wk-table th.time-col { width: 72px; }
+  .wk-table th.today-day {
+    background: #2563EB;
+    color: #FFFFFF;
+  }
+  .wk-table th.sub-wj { background: var(--wj-bg); color: var(--wj-deep); font-size: 13px; }
+  .wk-table th.sub-sa { background: var(--sa-bg); color: var(--sa-deep); font-size: 13px; }
+
+  .wk-table td {
+    height: 48px;
+    border-radius: 11px;
+    background: #F8FAFC;
+    border: 1.5px solid #E8EEF5;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 3px;
+    word-break: keep-all;
+  }
+  .wk-table td.time-cell {
+    background: var(--card-soft);
+    font-family: 'Jua', sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .wk-table td.has-item.wj {
+    background: #E0F2FE;
+    border-color: #7DD3FC;
+    color: #0C4A6E;
+  }
+  .wk-table td.has-item.sa {
+    background: #FFE4E6;
+    border-color: #FDA4AF;
+    color: #881337;
+  }
+  .wk-table td.now-slot {
+    background: #1D4ED8 !important;
+    border-color: #1E3A8A !important;
+    color: #FFFFFF !important;
+    font-weight: 900;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    transform: scale(1.02);
+  }
+  .wk-table td.time-cell.now-hour {
+    background: #1D4ED8;
+    color: #FFFFFF;
+  }
+
+  /* ---- MODALS & PIN PAD ---- */
+  .modal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 90;
+  }
+  .modal-back.show { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .modal h3 { margin: 0; font-family: 'Jua', sans-serif; font-size: 24px; text-align: center; }
+
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 4px 0;
+  }
+  .pin-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid #94A3B8;
+    background: transparent;
+  }
+  .pin-dot.filled { background: #2563EB; border-color: #2563EB; }
+  .pin-msg { text-align: center; font-size: 14px; font-weight: 700; color: var(--ink-soft); min-height: 20px; }
+  .pin-msg.err { color: #DC2626; }
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pin-key {
+    min-height: 54px;
+    border-radius: 15px;
+    border: 2px solid var(--line);
+    background: var(--card-soft);
+    color: var(--ink);
+    font-family: 'Jua', sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .pin-key:active { background: #DBEAFE; transform: scale(0.95); }
+
+  .field-label { font-size: 13px; font-weight: 800; color: var(--ink-soft); display: block; margin-bottom: 5px; }
+  .text-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #F8FAFC;
+    color: var(--ink);
+    padding: 0 13px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Pretendard', sans-serif;
+  }
+  .icon-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ic-opt {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #F8FAFC;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .ic-opt.selected { border-color: #2563EB; background: #DBEAFE; }
+
+  .modal-actions { display: flex; gap: 8px; }
+  .btn-lg {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 14px;
+    border: none;
+    font-family: 'Jua', sans-serif;
+    font-size: 19px;
+    cursor: pointer;
+  }
+  .btn-cancel { background: #F1F5F9; color: #475569; }
+  .btn-save { background: #2563EB; color: #FFFFFF; box-shadow: 0 3px 0 #1D4ED8; }
+  .geo-item {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #F8FAFC;
+    padding: 8px 13px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  /* ---- NIGHT OVERLAY (22:00 ~ 07:00) ---- */
+  .night-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #D4D4D8;
+  }
+  .night-overlay.show { display: flex; }
+  .night-clock { opacity: 0; transition: opacity 0.25s ease; text-align: center; pointer-events: none; }
+  .night-overlay.peek .night-clock { opacity: 1; }
+  .night-ampm { font-family: 'Jua', sans-serif; font-size: 30px; color: #71717A; }
+  .night-time { font-family: 'Jua', sans-serif; font-size: 92px; line-height: 1.05; color: #A1A1AA; font-variant-numeric: tabular-nums; }
+  .night-hint { margin-top: 10px; font-size: 15px; color: #52525B; font-weight: 700; }
+  .night-unlock {
+    position: absolute;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    opacity: 0;
+    pointer-events: none;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid #3F3F46;
+    background: #18181B;
+    color: #A1A1AA;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+  .night-overlay.peek .night-unlock { opacity: 1; pointer-events: auto; }
+
+  .confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 150; }
+  .cf { position: absolute; width: 11px; height: 11px; border-radius: 3px; animation: cfDrop 1.2s ease-out forwards; }
+  @keyframes cfDrop { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(90vh) rotate(560deg); opacity: 0; } }
+
+  /* Compact portrait phone fallback */
+  @media (max-width: 600px) {
+    .app { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      flex-direction: row;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+    .rail-logo { display: none; }
+    .nav-list { flex-direction: row; gap: 6px; }
+    .nav-btn { min-height: 52px; padding: 4px; }
+    .rail-bottom { flex-direction: row; width: auto; }
+    .nav-btn.util { min-height: 52px; min-width: 52px; }
+    .main { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" aria-label="메뉴">
+    <div class="rail-logo" aria-hidden="true">🏠</div>
+    <div class="nav-list" role="tablist">
+      <button type="button" class="nav-btn active" data-tab="home" role="tab" aria-selected="true">
+        <span class="ni">🏡</span>
+        <span class="nl">홈</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="todo" role="tab" aria-selected="false">
+        <span class="ni">✅</span>
+        <span class="nl">할일</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="ach" role="tab" aria-selected="false">
+        <span class="ni">🏆</span>
+        <span class="nl">달성</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="week" role="tab" aria-selected="false">
+        <span class="ni">📅</span>
+        <span class="nl">주간일정</span>
+      </button>
+    </div>
+    <div class="rail-bottom">
+      <button type="button" class="nav-btn util" id="btnPinToggle" aria-label="부모님 편집 잠금">
+        <span class="ni" id="pinIcon">🔒</span>
+        <span class="nl" id="pinLabel">잠금</span>
+      </button>
+      <button type="button" class="nav-btn util" id="btnNightBtn" aria-label="밤 화면">
+        <span class="ni">🌙</span>
+        <span class="nl">밤 화면</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+    <header class="topbar">
+      <div class="brand-area">
+        <h1 class="app-title">우리집 할일 보드</h1>
+        <span class="top-date" id="topDate">2026년 12월 20일 일요일</span>
+      </div>
+      <div class="top-right">
+        <div class="clock-pill" aria-label="현재 시각">
+          <span class="cp-ap" id="cpAp">오전</span>
+          <span class="cp-hm" id="cpHm">12:00</span>
+          <span class="cp-ss" id="cpSs">00</span>
+        </div>
+        <button type="button" class="pill-btn" id="btnTopPin">🔒 부모님 편집</button>
+      </div>
+    </header>
+
+    <!-- 1. HOME TAB -->
+    <section class="tab-view active" id="tab-home" aria-label="홈">
+      <div class="home-top-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">📅 달력</h2>
+            <div class="cal-nav">
+              <button type="button" class="cal-arrow" id="calPrev" aria-label="이전 달">‹</button>
+              <span class="cal-month" id="calMonth">2026년 12월</span>
+              <button type="button" class="cal-arrow" id="calNext" aria-label="다음 달">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="greet-strip">
+            <span id="greetingText">좋은 하루예요!</span>
+            <span id="wakeBadge" style="font-size:12px;font-family:'Pretendard',sans-serif;font-weight:800;color:#2563EB;">상시 표시</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🌤️ 오늘·내일 날씨</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="pill-btn" id="btnOpenLoc" style="min-height:36px;padding:0 10px;font-size:13px;">📍 <span id="locName">경기도 과천시</span></button>
+              <button type="button" class="pill-btn" id="btnRefreshWx" style="min-height:36px;padding:0 10px;" aria-label="날씨 새로고침">↻</button>
+            </div>
+          </div>
+          <div class="wx-now-row">
+            <div class="wx-left">
+              <div class="wx-emoji" id="wxEmoji">☀️</div>
+              <div>
+                <div class="wx-temp" id="wxTemp">--°</div>
+                <div class="wx-desc" id="wxDesc">불러오는 중…</div>
+              </div>
+            </div>
+            <div class="wx-right">
+              <div class="t-max" id="wxMax">최고 --°</div>
+              <div class="t-min" id="wxMin">최저 --°</div>
+              <div class="t-pop" id="wxPop">비 확률 --%</div>
+            </div>
+          </div>
+          <div class="tmr-bar">
+            <span><strong>내일</strong> <span id="tmrEmoji">🌤️</span> <span id="tmrDesc">예보 준비 중</span></span>
+            <span id="tmrRange" style="font-variant-numeric:tabular-nums;">--° / --°</span>
+          </div>
+          <div class="aq-row">
+            <div class="aq-pill aq-na" id="pm10Box">
+              <span class="ap-lbl">미세 PM10</span>
+              <span class="ap-val" id="pm10Val">--</span>
+              <span class="ap-g" id="pm10Grade">-</span>
+            </div>
+            <div class="aq-pill aq-na" id="pm25Box">
+              <span class="ap-lbl">초미세 PM2.5</span>
+              <span class="ap-val" id="pm25Val">--</span>
+              <span class="ap-g" id="pm25Grade">-</span>
+            </div>
+          </div>
+          <div class="tips-row" id="tipsList">
+            <span class="tip-chip">날씨 확인 중…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-bottom-grid">
+        <div class="card sum-card fm">
+          <div class="card-head">
+            <h2 class="card-title">💜 가족 시간표</h2>
+            <span class="chip" id="homeFmChip">오늘</span>
+          </div>
+          <div class="sum-list" id="homeFmList"></div>
+        </div>
+        <div class="card sum-card wj">
+          <div class="card-head">
+            <h2 class="card-title">💙 우준 시간표</h2>
+            <span class="chip" style="background:var(--wj-bg);color:var(--wj-deep);" id="homeWjChip">오늘</span>
+          </div>
+          <div class="sum-list" id="homeWjList"></div>
+        </div>
+        <div class="card sum-card sa">
+          <div class="card-head">
+            <h2 class="card-title">🩷 수안 시간표</h2>
+            <span class="chip" style="background:var(--sa-bg);color:var(--sa-deep);" id="homeSaChip">오늘</span>
+          </div>
+          <div class="sum-list" id="homeSaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TODO TAB (우준 / 수안 only, edit locked by PIN) -->
+    <section class="tab-view" id="tab-todo" aria-label="할일">
+      <div class="kid-board-grid">
+        <!-- 우준 -->
+        <div class="card kid-col wj">
+          <div class="kid-head">
+            <div class="kid-name-badge">
+              <span class="kid-avatar">🦖</span>
+              <span>우준 할일</span>
+            </div>
+            <span class="kid-pct-pill" id="wjCountPill">0/0 완료</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="wjProgFill"></div></div>
+          <div class="month-mini-row">
+            <span id="wjMonthLbl">이번 달 진도</span>
+            <span id="wjMonthVal">0%</span>
+          </div>
+          <div class="celebrate-mini" id="wjCelebrate">🎉 우준이 오늘 할 일 다 했어요! 최고!</div>
+          <div class="task-list" id="wjTaskList"></div>
+          <button type="button" class="add-inline-btn" data-add-kid="우준">+ 우준 할 일 추가</button>
+          <div class="lock-notice">할 일 추가·삭제는 부모님 PIN 잠금 해제 후 또는 휴대폰 피클에서 가능해요</div>
+        </div>
+
+        <!-- 수안 -->
+        <div class="card kid-col sa">
+          <div class="kid-head">
+            <div class="kid-name-badge">
+              <span class="kid-avatar">🐰</span>
+              <span>수안 할일</span>
+            </div>
+            <span class="kid-pct-pill" id="saCountPill">0/0 완료</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="saProgFill"></div></div>
+          <div class="month-mini-row">
+            <span id="saMonthLbl">이번 달 진도</span>
+            <span id="saMonthVal">0%</span>
+          </div>
+          <div class="celebrate-mini" id="saCelebrate">🎉 수안이 오늘 할 일 다 했어요! 최고!</div>
+          <div class="task-list" id="saTaskList"></div>
+          <button type="button" class="add-inline-btn" data-add-kid="수안">+ 수안 할 일 추가</button>
+          <div class="lock-notice">할 일 추가·삭제는 부모님 PIN 잠금 해제 후 또는 휴대폰 피클에서 가능해요</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACHIEVEMENT / PROGRESS TAB -->
+    <section class="tab-view" id="tab-ach" aria-label="달성">
+      <div class="ach-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🦖 우준 달성 현황</h2>
+            <span class="chip" style="background:var(--wj-bg);color:var(--wj-deep);" id="achWjMonth">12월</span>
+          </div>
+          <div class="ach-stats">
+            <div class="stat-tile"><div class="st-val" id="achWjRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
+            <div class="stat-tile"><div class="st-val" id="achWjStreak">0일</div><div class="st-lbl">연속 달성</div></div>
+            <div class="stat-tile"><div class="st-val" id="achWjDays">0일</div><div class="st-lbl">체크한 날</div></div>
+          </div>
+          <div class="heatmap" id="hmWj"></div>
+          <div class="hm-legend"><span>적음</span><span style="width:12px;height:12px;border-radius:4px;background:#DBEAFE;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:4px;background:#38BDF8;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:4px;background:#0284C7;display:inline-block;"></span><span>100%</span></div>
+        </div>
+
+        <div class="card sa-hm">
+          <div class="card-head">
+            <h2 class="card-title">🐰 수안 달성 현황</h2>
+            <span class="chip" style="background:var(--sa-bg);color:var(--sa-deep);" id="achSaMonth">12월</span>
+          </div>
+          <div class="ach-stats">
+            <div class="stat-tile"><div class="st-val" id="achSaRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
+            <div class="stat-tile"><div class="st-val" id="achSaStreak">0일</div><div class="st-lbl">연속 달성</div></div>
+            <div class="stat-tile"><div class="st-val" id="achSaDays">0일</div><div class="st-lbl">체크한 날</div></div>
+          </div>
+          <div class="heatmap" id="hmSa"></div>
+          <div class="hm-legend"><span>적음</span><span style="width:12px;height:12px;border-radius:4px;background:#FFE4E6;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:4px;background:#FB7185;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:4px;background:#E11D48;display:inline-block;"></span><span>100%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WEEKLY SCHEDULE TAB (Read-only, 우준 / 수안 side by side) -->
+    <section class="tab-view" id="tab-week" aria-label="주간일정">
+      <div class="card">
+        <div class="wk-toolbar">
+          <h2 class="card-title">📅 주간 일정표 (우준 / 수안 나란히)</h2>
+          <div class="day-toggle">
+            <button type="button" class="day-chip active" id="btnWkMonWed">월·화·수</button>
+            <button type="button" class="day-chip" id="btnWkThuSat">목·금·토</button>
+            <button type="button" class="day-chip" id="btnWkAll">전체 (월~금)</button>
+          </div>
+        </div>
+        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">수정·체크 없는 읽기 전용 화면이에요. 현재 요일·시간 칸만 진하게 표시되고, 일정 추가·변경은 휴대폰 피클에서 말씀해 주세요.</p>
+        <div class="wk-scroll">
+          <table class="wk-table" id="wkTable"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- PIN MODAL -->
+<div class="modal-back" id="pinModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="부모님 PIN">
+    <h3 id="pinModalTitle">부모님 PIN 입력</h3>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-msg" id="pinMsg">기본 PIN은 0000이에요 (해제 후 변경 가능)</div>
+    <div class="pin-pad" id="pinPad"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-lg btn-cancel" id="btnPinCancel">닫기</button>
+      <button type="button" class="btn-lg btn-save" id="btnChangePin" style="display:none;background:#0F172A;">PIN 변경</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD TASK MODAL (PIN unlocked only) -->
+<div class="modal-back" id="addModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="할 일 추가">
+    <h3 id="addModalTitle">할 일 추가</h3>
+    <div>
+      <span class="field-label">아이콘 선택</span>
+      <div class="icon-picker" id="iconPicker"></div>
+    </div>
+    <div>
+      <label class="field-label" for="taskInput">할 일 내용</label>
+      <input type="text" id="taskInput" class="text-input" maxlength="40" placeholder="예: 양치하고 세수하기">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-lg btn-cancel" id="btnCancelAdd">취소</button>
+      <button type="button" class="btn-lg btn-save" id="btnSaveAdd">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION MODAL -->
+<div class="modal-back" id="locModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="동네 검색">
+    <h3>우리 동네 바꾸기</h3>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="locInput" class="text-input" placeholder="예: 과천, 강남, 분당, 수원">
+      <button type="button" class="btn-lg btn-save" id="btnSearchLoc" style="flex:0 0 82px;">검색</button>
+    </div>
+    <div id="geoResults" style="display:flex;flex-direction:column;gap:7px;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-lg btn-cancel" id="btnCloseLoc">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- NIGHT OVERLAY (22:00 ~ 07:00) -->
+<div class="night-overlay" id="nightOverlay" role="button" aria-label="밤 시간 화면">
+  <div class="night-clock">
+    <div class="night-ampm" id="nightAmpm">오전</div>
+    <div class="night-time" id="nightTime">12:00</div>
+    <div class="night-hint">화면을 터치하면 5초 동안 시간을 보여줘요</div>
+  </div>
+  <button type="button" class="night-unlock" id="btnNightUnlock">잠시 밝게 보기 (10분)</button>
+</div>
+
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<script>
+(function () {
+  var DEFAULT_LOC = { name: '경기도 과천시', lat: 37.4292, lon: 126.9874 };
+  var ICONS = ['🪥', '📚', '🎒', '🍽️', '🛏️', '🧹', '💧', '👕', '✏️', '🧸', '🛁', '💊', '🏃', '🎵', '🥛', '👟', '⭐', '🙏'];
+  var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  var WK_HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+
+  var activeTab = 'home';
+  var calOffset = 0;
+  var wkMode = 'all'; // 'monwed' | 'thusat' | 'all'
+  var pinUnlocked = false;
+  var pinUnlockTimer = null;
+  var pinMode = 'unlock'; // 'unlock' | 'set'
+  var pinBuffer = '';
+  var addTargetKid = '우준';
+  var selectedIcon = ICONS[0];
+  var nightBypassUntil = 0;
+  var nightPeekTimer = null;
+
+  /* ---------- Sound ---------- */
+  var audioCtx = null;
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return null; } }
+    if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+    return audioCtx;
+  }
+  function tone(freq, start, dur, vol, type) {
+    var c = getAudio();
+    if (!c) return;
+    var o = c.createOscillator();
+    var g = c.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, c.currentTime + start);
+    g.gain.setValueAtTime(0.001, c.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, c.currentTime + start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + start + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + start);
+    o.stop(c.currentTime + start + dur + 0.02);
+  }
+  function sfxCheck() { tone(587.33, 0, 0.1, 0.15); tone(880, 0.07, 0.15, 0.17); }
+  function sfxUncheck() { tone(392, 0, 0.09, 0.09, 'sine'); }
+  function sfxCelebrate() { tone(523.25, 0, 0.14, 0.17); tone(659.25, 0.1, 0.14, 0.17); tone(783.99, 0.2, 0.16, 0.17); tone(1046.5, 0.32, 0.34, 0.19); }
+
+  /* ---------- Wake Lock ---------- */
+  function requestWakeLock() {
+    var b = document.getElementById('wakeBadge');
+    if (!('wakeLock' in navigator) || !navigator.wakeLock || !navigator.wakeLock.request) {
+      b.textContent = '상시 표시';
+      return;
+    }
+    navigator.wakeLock.request('screen').then(function (lock) {
+      b.textContent = '꺼짐 방지 ON';
+      lock.addEventListener('release', function () { b.textContent = '상시 표시'; });
+    }).catch(function () { b.textContent = '상시 표시'; });
+  }
+
+  /* ---------- Helpers & Storage ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cycleKey(now) {
+    var d = new Date(now.getTime());
+    if (d.getHours() < 7) d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function readJson(key, fallback) {
+    var raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    try { return JSON.parse(raw); } catch (e) { return fallback; }
+  }
+  function getTasks() {
+    var arr = readJson('board_tasks', []);
+    if (!Array.isArray(arr)) return [];
+    // Keep 우준 / 수안 tasks for the kids todo board
+    return arr;
+  }
+  function saveTasks(arr) {
+    localStorage.setItem('board_tasks', JSON.stringify(arr));
+  }
+  function kidTasks(kid) {
+    return getTasks().filter(function (t) { return t.member === kid; });
+  }
+  function getSchedule() {
+    var obj = readJson('weekly_schedule', null);
+    if (!obj || typeof obj !== 'object') {
+      return { family: [], wj: [], sa: [] };
+    }
+    return {
+      family: Array.isArray(obj.family) ? obj.family : [],
+      wj: Array.isArray(obj.wj) ? obj.wj : [],
+      sa: Array.isArray(obj.sa) ? obj.sa : []
+    };
+  }
+  function isDone(id) {
+    return localStorage.getItem('chk_' + id) === '1';
+  }
+  function setDone(id, val) {
+    if (val) localStorage.setItem('chk_' + id, '1');
+    else localStorage.removeItem('chk_' + id);
+  }
+  function getLocation() {
+    var loc = readJson('board_location', null);
+    if (loc && typeof loc.lat === 'number' && typeof loc.lon === 'number' && loc.name) return loc;
+    return DEFAULT_LOC;
+  }
+  function saveHistorySnapshot() {
+    var ck = cycleKey(new Date());
+    var monthKey = ck.slice(0, 7);
+    var hist = readJson('progress_history_' + monthKey, {});
+    var wjList = kidTasks('우준');
+    var saList = kidTasks('수안');
+    var wjDone = wjList.filter(function (t) { return isDone(t.id); }).length;
+    var saDone = saList.filter(function (t) { return isDone(t.id); }).length;
+    hist[ck] = {
+      wj: [wjDone, wjList.length],
+      sa: [saDone, saList.length]
+    };
+    localStorage.setItem('progress_history_' + monthKey, JSON.stringify(hist));
+  }
+  function checkDailyReset(now) {
+    var cur = cycleKey(now);
+    var saved = localStorage.getItem('last_reset_cycle');
+    if (saved === null) {
+      localStorage.setItem('last_reset_cycle', cur);
+      return false;
+    }
+    if (saved !== cur) {
+      var toRemove = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('chk_') === 0) toRemove.push(k);
+      }
+      for (var j = 0; j < toRemove.length; j++) localStorage.removeItem(toRemove[j]);
+      localStorage.setItem('last_reset_cycle', cur);
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- PIN Lock ---------- */
+  function getPin() {
+    return localStorage.getItem('parent_pin') || '0000';
+  }
+  function setPinUnlocked(state) {
+    pinUnlocked = state;
+    document.body.classList.toggle('pin-unlocked', state);
+    var pi = document.getElementById('pinIcon');
+    var pl = document.getElementById('pinLabel');
+    var tp = document.getElementById('btnTopPin');
+    if (state) {
+      pi.textContent = '🔓';
+      pl.textContent = '편집중';
+      tp.textContent = '🔓 편집 모드 (잠그기)';
+      tp.classList.add('pin-open');
+      if (pinUnlockTimer) clearTimeout(pinUnlockTimer);
+      pinUnlockTimer = setTimeout(function () { setPinUnlocked(false); }, 5 * 60 * 1000);
+    } else {
+      pi.textContent = '🔒';
+      pl.textContent = '잠금';
+      tp.textContent = '🔒 부모님 편집';
+      tp.classList.remove('pin-open');
+      if (pinUnlockTimer) clearTimeout(pinUnlockTimer);
+    }
+  }
+  function openPinModal(mode) {
+    pinMode = mode || 'unlock';
+    pinBuffer = '';
+    updatePinDots();
+    document.getElementById('pinModalTitle').textContent = (pinMode === 'set') ? '새 4자리 PIN 설정' : '부모님 PIN 입력';
+    document.getElementById('pinMsg').textContent = (pinMode === 'set') ? '기억하기 쉬운 숫자 4자리를 눌러주세요' : '기본 PIN은 0000이에요';
+    document.getElementById('pinMsg').className = 'pin-msg';
+    document.getElementById('btnChangePin').style.display = (pinUnlocked && pinMode === 'unlock') ? 'block' : 'none';
+    document.getElementById('pinModal').classList.add('show');
+  }
+  function updatePinDots() {
+    var dots = document.querySelectorAll('#pinDots .pin-dot');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('filled', i < pinBuffer.length);
+    }
+  }
+  function buildPinPad() {
+    var pad = document.getElementById('pinPad');
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '←'];
+    pad.innerHTML = '';
+    keys.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pin-key';
+      b.textContent = k;
+      b.addEventListener('click', function () {
+        if (k === 'C') { pinBuffer = ''; updatePinDots(); return; }
+        if (k === '←') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
+        if (pinBuffer.length >= 4) return;
+        pinBuffer += k;
+        updatePinDots();
+        if (pinBuffer.length === 4) {
+          setTimeout(handlePinComplete, 120);
+        }
+      });
+      pad.appendChild(b);
+    });
+  }
+  function handlePinComplete() {
+    var msg = document.getElementById('pinMsg');
+    if (pinMode === 'set') {
+      localStorage.setItem('parent_pin', pinBuffer);
+      document.getElementById('pinModal').classList.remove('show');
+      setPinUnlocked(true);
+      return;
+    }
+    if (pinBuffer === getPin()) {
+      document.getElementById('pinModal').classList.remove('show');
+      setPinUnlocked(true);
+    } else {
+      msg.textContent = 'PIN 번호가 맞지 않아요';
+      msg.className = 'pin-msg err';
+      pinBuffer = '';
+      updatePinDots();
+    }
+  }
+  function onPinButtonClick() {
+    if (pinUnlocked) {
+      setPinUnlocked(false);
+    } else {
+      openPinModal('unlock');
+    }
+  }
+  document.getElementById('btnPinToggle').addEventListener('click', onPinButtonClick);
+  document.getElementById('btnTopPin').addEventListener('click', onPinButtonClick);
+  document.getElementById('btnPinCancel').addEventListener('click', function () {
+    document.getElementById('pinModal').classList.remove('show');
+  });
+  document.getElementById('btnChangePin').addEventListener('click', function () {
+    openPinModal('set');
+  });
+
+  /* ---------- Tab Navigation ---------- */
+  var navBtns = document.querySelectorAll('.nav-btn[data-tab]');
+  navBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-tab');
+      activeTab = t;
+      navBtns.forEach(function (b) {
+        var on = b.getAttribute('data-tab') === t;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-view').forEach(function (v) {
+        v.classList.toggle('active', v.id === 'tab-' + t);
+      });
+      if (t === 'ach') renderAchievement();
+      if (t === 'week') renderWeeklyTable();
+      if (t === 'home') renderHomeSummaries();
+    });
+  });
+
+  /* ---------- Clock & Night Mode ---------- */
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    var ap = h < 12 ? '오전' : '오후';
+    var h12 = h % 12 || 12;
+    document.getElementById('cpAp').textContent = ap;
+    document.getElementById('cpHm').textContent = pad2(h12) + ':' + pad2(m);
+    document.getElementById('cpSs').textContent = pad2(s);
+    document.getElementById('topDate').textContent =
+      now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DOW_KR[now.getDay()] + '요일';
+
+    var g = '좋은 하루예요!';
+    if (h >= 5 && h <= 10) g = '좋은 아침이에요! 힘차게 출발해요 ☀️';
+    else if (h >= 11 && h <= 13) g = '맛있는 점심 드세요 🍚';
+    else if (h >= 14 && h <= 17) g = '즐거운 오후예요! 🎈';
+    else if (h >= 18 && h <= 21) g = '따뜻한 저녁 시간 보내세요 🌙';
+    else g = '푹 쉬고 좋은 꿈 꿔요 💤';
+    document.getElementById('greetingText').textContent = g;
+
+    document.getElementById('nightAmpm').textContent = ap;
+    document.getElementById('nightTime').textContent = pad2(h12) + ':' + pad2(m);
+
+    if (checkDailyReset(now)) {
+      renderTodos();
+      renderAchievement();
+    }
+
+    var isNight = (h >= 22 || h < 7);
+    var ov = document.getElementById('nightOverlay');
+    if (isNight && Date.now() > nightBypassUntil) {
+      ov.classList.add('show');
+    } else if (!isNight) {
+      ov.classList.remove('show');
+      ov.classList.remove('peek');
+    }
+  }
+  function peekNight() {
+    var ov = document.getElementById('nightOverlay');
+    ov.classList.add('peek');
+    if (nightPeekTimer) clearTimeout(nightPeekTimer);
+    nightPeekTimer = setTimeout(function () { ov.classList.remove('peek'); }, 5000);
+  }
+  document.getElementById('nightOverlay').addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'btnNightUnlock') return;
+    peekNight();
+  });
+  document.getElementById('btnNightUnlock').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    nightBypassUntil = Date.now() + 10 * 60 * 1000;
+    document.getElementById('nightOverlay').classList.remove('show', 'peek');
+  });
+  document.getElementById('btnNightBtn').addEventListener('click', function () {
+    nightBypassUntil = 0;
+    document.getElementById('nightOverlay').classList.add('show');
+    peekNight();
+  });
+
+  /* ---------- Calendar ---------- */
+  function renderCalendar() {
+    var now = new Date();
+    var target = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+    var y = target.getFullYear(), m = target.getMonth();
+    document.getElementById('calMonth').textContent = y + '년 ' + (m + 1) + '월';
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    ['월', '화', '수', '목', '금', '토', '일'].forEach(function (d, i) {
+      var el = document.createElement('div');
+      el.className = 'cal-dow' + (i === 5 ? ' sat' : i === 6 ? ' sun' : '');
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+    var firstDow = (target.getDay() + 6) % 7; // Mon=0
+    var lastDay = new Date(y, m + 1, 0).getDate();
+    var prevLast = new Date(y, m, 0).getDate();
+    var hist = readJson('progress_history_' + y + '-' + pad2(m + 1), {});
+
+    for (var p = firstDow - 1; p >= 0; p--) {
+      var c = document.createElement('div');
+      c.className = 'cal-cell other';
+      c.textContent = prevLast - p;
+      grid.appendChild(c);
+    }
+    for (var d = 1; d <= lastDay; d++) {
+      var cell = document.createElement('div');
+      var isToday = (y === now.getFullYear() && m === now.getMonth() && d === now.getDate());
+      cell.className = 'cal-cell' + (isToday ? ' today' : '');
+      cell.textContent = d;
+      var dk = y + '-' + pad2(m + 1) + '-' + pad2(d);
+      var rec = hist[dk];
+      if (rec && ((rec.wj && rec.wj[0] > 0) || (rec.sa && rec.sa[0] > 0))) {
+        var dot = document.createElement('span');
+        dot.className = 'cal-dot';
+        cell.appendChild(dot);
+      }
+      grid.appendChild(cell);
+    }
+  }
+  document.getElementById('calPrev').addEventListener('click', function () { calOffset--; renderCalendar(); });
+  document.getElementById('calNext').addEventListener('click', function () { calOffset++; renderCalendar(); });
+
+  /* ---------- Weather ---------- */
+  function wmoInfo(code) {
+    if (code === 0) return { icon: '☀️', text: '맑음' };
+    if (code === 1) return { icon: '🌤️', text: '대체로 맑음' };
+    if (code === 2) return { icon: '⛅', text: '구름 조금' };
+    if (code === 3) return { icon: '☁️', text: '흐림' };
+    if (code === 45 || code === 48) return { icon: '🌫️', text: '안개' };
+    if (code >= 51 && code <= 57) return { icon: '🌦️', text: '이슬비' };
+    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', text: '비' };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { icon: '🌨️', text: '눈' };
+    if (code >= 95) return { icon: '⛈️', text: '천둥·번개' };
+    return { icon: '🌤️', text: '구름 조금' };
+  }
+  function pmGrade(val, cuts) {
+    if (val === null || val === undefined || isNaN(val)) return { label: '-', cls: 'aq-na', lv: 0 };
+    var n = Math.round(val);
+    if (n <= cuts[0]) return { label: '좋음', cls: 'aq-good', lv: 1 };
+    if (n <= cuts[1]) return { label: '보통', cls: 'aq-fair', lv: 2 };
+    if (n <= cuts[2]) return { label: '나쁨', cls: 'aq-bad', lv: 3 };
+    return { label: '매우나쁨', cls: 'aq-verybad', lv: 4 };
+  }
+  function renderWeather(data) {
+    var loc = (data && data.location) || getLocation();
+    document.getElementById('locName').textContent = loc.name || '경기도 과천시';
+    var wx = data && data.weather;
+    if (!wx) { document.getElementById('wxDesc').textContent = '새로고침 해주세요'; return; }
+    var wi = wmoInfo(wx.code);
+    document.getElementById('wxEmoji').textContent = wi.icon;
+    document.getElementById('wxTemp').textContent = wx.temp != null ? Math.round(wx.temp) + '°' : '--°';
+    document.getElementById('wxDesc').textContent = wi.text;
+    var td = wx.today || {};
+    document.getElementById('wxMax').textContent = '최고 ' + (td.max != null ? Math.round(td.max) + '°' : '--°');
+    document.getElementById('wxMin').textContent = '최저 ' + (td.min != null ? Math.round(td.min) + '°' : '--°');
+    document.getElementById('wxPop').textContent = '비 확률 ' + (td.pop != null ? Math.round(td.pop) + '%' : '--%');
+    var tm = wx.tomorrow || {};
+    var ti = wmoInfo(tm.code);
+    document.getElementById('tmrEmoji').textContent = ti.icon;
+    document.getElementById('tmrDesc').textContent = ti.text + (tm.pop >= 30 ? ' (비 ' + Math.round(tm.pop) + '%)' : '');
+    document.getElementById('tmrRange').textContent = (tm.min != null ? Math.round(tm.min) + '°' : '--°') + ' / ' + (tm.max != null ? Math.round(tm.max) + '°' : '--°');
+    var air = data.air || {};
+    var g10 = pmGrade(air.pm10, [30, 80, 150]);
+    var g25 = pmGrade(air.pm25, [15, 35, 75]);
+    document.getElementById('pm10Box').className = 'aq-pill ' + g10.cls;
+    document.getElementById('pm10Val').textContent = air.pm10 != null ? Math.round(air.pm10) : '--';
+    document.getElementById('pm10Grade').textContent = g10.label;
+    document.getElementById('pm25Box').className = 'aq-pill ' + g25.cls;
+    document.getElementById('pm25Val').textContent = air.pm25 != null ? Math.round(air.pm25) : '--';
+    document.getElementById('pm25Grade').textContent = g25.label;
+
+    var tips = [];
+    var pop = td.pop || 0, temp = wx.temp != null ? wx.temp : 15;
+    if (g10.lv >= 3 || g25.lv >= 3) tips.push({ t: '😷 마스크 꼭 착용!', m: true });
+    if (pop >= 40 || (wx.code >= 51 && wx.code <= 99)) tips.push({ t: '☂️ 우산 챙겨요', m: false });
+    if (temp <= 4) tips.push({ t: '🧥 패딩·장갑·목도리', m: false });
+    else if (temp <= 11) tips.push({ t: '🧥 두꺼운 외투 입어요', m: false });
+    else if (temp <= 18) tips.push({ t: '🧶 겉옷·가디건 챙겨요', m: false });
+    else tips.push({ t: '👕 가벼운 옷·물병', m: false });
+    if (g10.lv <= 2 && g25.lv <= 2 && pop < 40) tips.push({ t: '🌈 바깥놀이 좋아요', m: false });
+    var el = document.getElementById('tipsList');
+    el.innerHTML = '';
+    tips.forEach(function (x) {
+      var s = document.createElement('span');
+      s.className = 'tip-chip' + (x.m ? ' mask' : '');
+      s.textContent = x.t;
+      el.appendChild(s);
+    });
+  }
+  function fetchWeather(loc) {
+    var t = loc || getLocation();
+    var wxUrl = 'https://api.open-meteo.com/v1/forecast'
+      + '?latitude=' + encodeURIComponent(t.lat)
+      + '&longitude=' + encodeURIComponent(t.lon)
+      + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,precipitation,wind_speed_10m'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      + '&timezone=Asia%2FSeoul&forecast_days=2';
+    var aqUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality'
+      + '?latitude=' + encodeURIComponent(t.lat)
+      + '&longitude=' + encodeURIComponent(t.lon)
+      + '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+    Promise.all([
+      fetch(wxUrl).then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch(aqUrl).then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      var raw = res[0], raw2 = res[1];
+      var wx = null;
+      if (raw && raw.current) {
+        var cur = raw.current, daily = raw.daily || {};
+        var codes = daily.weather_code || [0, 0];
+        var tmax = daily.temperature_2m_max || [null, null];
+        var tmin = daily.temperature_2m_min || [null, null];
+        var pprob = daily.precipitation_probability_max || [0, 0];
+        wx = {
+          temp: cur.temperature_2m,
+          feels_like: cur.apparent_temperature,
+          humidity: cur.relative_humidity_2m,
+          code: cur.weather_code || 0,
+          wind: cur.wind_speed_10m,
+          today: { code: codes[0] || 0, max: tmax[0], min: tmin[0], pop: pprob[0] || 0 },
+          tomorrow: { code: codes[1] || 0, max: tmax[1], min: tmin[1], pop: pprob[1] || 0 }
+        };
+      }
+      var air = (raw2 && raw2.current) ? { pm10: raw2.current.pm10, pm25: raw2.current.pm2_5 } : {};
+      renderWeather({ location: t, weather: wx, air: air });
+    });
+  }
+  document.getElementById('btnRefreshWx').addEventListener('click', function () {
+    document.getElementById('wxDesc').textContent = '새로고침 중…';
+    fetchWeather();
+  });
+
+  /* ---------- Location Search ---------- */
+  document.getElementById('btnOpenLoc').addEventListener('click', function () {
+    document.getElementById('locInput').value = '';
+    document.getElementById('geoResults').innerHTML = '';
+    document.getElementById('locModal').classList.add('show');
+  });
+  document.getElementById('btnCloseLoc').addEventListener('click', function () {
+    document.getElementById('locModal').classList.remove('show');
+  });
+  function searchLoc() {
+    var q = document.getElementById('locInput').value.trim();
+    if (!q) return;
+    var box = document.getElementById('geoResults');
+    box.innerHTML = '<div style="text-align:center;color:#64748B;font-weight:700;padding:8px;">검색 중…</div>';
+    var KO_PLACES = [
+      { name: '경기도 과천시', lat: 37.4292, lon: 126.9874 },
+      { name: '서울특별시 강남구', lat: 37.5172, lon: 127.0473 },
+      { name: '서울특별시 서초구', lat: 37.4837, lon: 127.0324 },
+      { name: '서울특별시 송파구', lat: 37.5145, lon: 127.1059 },
+      { name: '서울특별시 마포구', lat: 37.5663, lon: 126.9019 },
+      { name: '경기도 안양시', lat: 37.3943, lon: 126.9568 },
+      { name: '경기도 의왕시', lat: 37.3449, lon: 126.9683 },
+      { name: '경기도 성남시 분당구', lat: 37.3827, lon: 127.1189 },
+      { name: '경기도 성남시 판교', lat: 37.3948, lon: 127.1112 },
+      { name: '경기도 수원시', lat: 37.2636, lon: 127.0286 },
+      { name: '경기도 용인시', lat: 37.2411, lon: 127.1776 },
+      { name: '인천광역시', lat: 37.4563, lon: 126.7052 },
+      { name: '부산광역시', lat: 35.1796, lon: 129.0756 },
+      { name: '제주특별자치도 제주시', lat: 33.4996, lon: 126.5312 }
+    ];
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=8&language=ko&format=json')
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { results: [] }; })
+      .then(function (data) {
+        var list = KO_PLACES.filter(function (p) { return p.name.indexOf(q) >= 0; });
+        var rawList = (data && data.results) || [];
+        rawList.forEach(function (it) {
+          var admin = it.admin1 || it.country || '';
+          var nm = (admin && it.name.indexOf(admin) < 0) ? (admin + ' ' + it.name) : it.name;
+          list.push({ name: nm, lat: it.latitude, lon: it.longitude });
+        });
+        box.innerHTML = '';
+        if (!list.length) {
+          box.innerHTML = '<div style="text-align:center;color:#64748B;font-weight:700;padding:8px;">검색 결과가 없어요</div>';
+          return;
+        }
+        list.forEach(function (item) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'geo-item';
+          b.innerHTML = '<span>' + esc(item.name) + '</span><span style="color:#2563EB;font-size:13px;">선택</span>';
+          b.addEventListener('click', function () {
+            var nl = { name: item.name, lat: item.lat, lon: item.lon };
+            localStorage.setItem('board_location', JSON.stringify(nl));
+            document.getElementById('locModal').classList.remove('show');
+            fetchWeather(nl);
+          });
+          box.appendChild(b);
+        });
+      });
+  }
+  document.getElementById('btnSearchLoc').addEventListener('click', searchLoc);
+  document.getElementById('locInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') searchLoc(); });
+
+  /* ---------- Home Schedule Summaries ---------- */
+  function renderSumList(elId, items, nowDow, nowHour, emptyMsg) {
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    var todayItems = items.filter(function (x) { return x.day === nowDow; })
+      .sort(function (a, b) { return a.hour - b.hour; });
+    if (!todayItems.length) {
+      var emp = document.createElement('div');
+      emp.className = 'sum-empty';
+      emp.textContent = emptyMsg;
+      el.appendChild(emp);
+      return;
+    }
+    todayItems.forEach(function (x) {
+      var row = document.createElement('div');
+      row.className = 'sum-item' + (x.hour === nowHour ? ' now' : '');
+      row.innerHTML = '<span class="si-t">' + pad2(x.hour) + ':00</span><span>' + esc(x.title) + '</span>';
+      el.appendChild(row);
+    });
+  }
+  function renderHomeSummaries() {
+    var now = new Date();
+    var dow = DOW_KR[now.getDay()];
+    var hr = now.getHours();
+    var sc = getSchedule();
+    document.getElementById('homeFmChip').textContent = '오늘 (' + dow + ')';
+    document.getElementById('homeWjChip').textContent = '오늘 (' + dow + ')';
+    document.getElementById('homeSaChip').textContent = '오늘 (' + dow + ')';
+    renderSumList('homeFmList', sc.family, dow, hr, '등록된 가족 일정이 없어요');
+    renderSumList('homeWjList', sc.wj, dow, hr, '등록된 우준 일정이 없어요');
+    renderSumList('homeSaList', sc.sa, dow, hr, '등록된 수안 일정이 없어요');
+  }
+
+  /* ---------- Todos (우준 / 수안) ---------- */
+  function burstConfetti() {
+    var layer = document.getElementById('confettiLayer');
+    var colors = ['#0EA5E9', '#F43F5E', '#10B981', '#F59E0B', '#8B5CF6', '#FACC15'];
+    for (var i = 0; i < 24; i++) {
+      var d = document.createElement('div');
+      d.className = 'cf';
+      d.style.left = (10 + Math.random() * 80) + '%';
+      d.style.top = '-12px';
+      d.style.background = colors[i % colors.length];
+      d.style.animationDelay = (Math.random() * 0.2) + 's';
+      layer.appendChild(d);
+      (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1400); })(d);
+    }
+  }
+  function monthlyRate(kidKey) {
+    var now = new Date();
+    var mk = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var hist = readJson('progress_history_' + mk, {});
+    var doneSum = 0, totalSum = 0, activeDays = 0, fullDays = 0;
+    Object.keys(hist).forEach(function (k) {
+      var pair = hist[k] && hist[k][kidKey];
+      if (!pair) return;
+      var d = pair[0] || 0, t = pair[1] || 0;
+      if (t > 0) {
+        doneSum += d; totalSum += t;
+        if (d > 0) activeDays++;
+        if (d >= t) fullDays++;
+      }
+    });
+    // Streak ending today (or yesterday if today not complete)
+    var streak = 0;
+    var ptr = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (now.getHours() < 7) ptr.setDate(ptr.getDate() - 1);
+    for (var i = 0; i < 31; i++) {
+      var dk = ptr.getFullYear() + '-' + pad2(ptr.getMonth() + 1) + '-' + pad2(ptr.getDate());
+      var mkey = dk.slice(0, 7);
+      var h = (mkey === mk) ? hist : readJson('progress_history_' + mkey, {});
+      var p = h[dk] && h[dk][kidKey];
+      if (p && p[1] > 0 && p[0] >= p[1]) {
+        streak++;
+      } else if (i > 0) {
+        break;
+      }
+      ptr.setDate(ptr.getDate() - 1);
+    }
+    var pct = totalSum > 0 ? Math.round((doneSum / totalSum) * 100) : 0;
+    return { pct: pct, activeDays: activeDays, fullDays: fullDays, streak: streak, hist: hist };
+  }
+  function renderKidColumn(kid, prefix, kidKey) {
+    var items = kidTasks(kid);
+    var done = items.filter(function (t) { return isDone(t.id); }).length;
+    var total = items.length;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById(prefix + 'CountPill').textContent = done + '/' + total + ' 완료';
+    document.getElementById(prefix + 'ProgFill').style.width = pct + '%';
+    document.getElementById(prefix + 'Celebrate').classList.toggle('show', total > 0 && done === total);
+
+    var mr = monthlyRate(kidKey);
+    document.getElementById(prefix + 'MonthLbl').textContent = (new Date().getMonth() + 1) + '월 평균 진도';
+    document.getElementById(prefix + 'MonthVal').textContent = mr.pct + '% (' + mr.activeDays + '일 참여)';
+
+    var list = document.getElementById(prefix + 'TaskList');
+    list.innerHTML = '';
+    if (!total) {
+      var emp = document.createElement('div');
+      emp.className = 'sum-empty';
+      emp.style.padding = '28px 10px';
+      emp.textContent = kid + ' 할 일이 아직 없어요. 휴대폰 피클이나 부모님 편집으로 추가해 보세요!';
+      list.appendChild(emp);
+      return;
+    }
+    items.forEach(function (task) {
+      var checked = isDone(task.id);
+      var row = document.createElement('div');
+      row.className = 'task-row' + (checked ? ' done' : '');
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+
+      var chk = document.createElement('div');
+      chk.className = 'chk-box';
+      if (checked) {
+        chk.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
+      var ic = document.createElement('div');
+      ic.className = 't-icon';
+      ic.textContent = task.icon || '⭐';
+      var txt = document.createElement('div');
+      txt.className = 't-text';
+      txt.textContent = task.text;
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '×';
+      del.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (!pinUnlocked) return;
+        saveTasks(getTasks().filter(function (x) { return x.id !== task.id; }));
+        localStorage.removeItem('chk_' + task.id);
+        saveHistorySnapshot();
+        renderTodos();
+      });
+
+      row.appendChild(chk);
+      row.appendChild(ic);
+      row.appendChild(txt);
+      row.appendChild(del);
+
+      row.addEventListener('click', function () {
+        var next = !isDone(task.id);
+        setDone(task.id, next);
+        saveHistorySnapshot();
+        var nextItems = kidTasks(kid);
+        var nextDone = nextItems.filter(function (t) { return isDone(t.id); }).length;
+        if (next) {
+          if (nextItems.length > 0 && nextDone === nextItems.length) {
+            sfxCelebrate();
+            burstConfetti();
+          } else sfxCheck();
+        } else sfxUncheck();
+        renderTodos();
+        renderCalendar();
+      });
+
+      list.appendChild(row);
+    });
+  }
+  function renderTodos() {
+    renderKidColumn('우준', 'wj', 'wj');
+    renderKidColumn('수안', 'sa', 'sa');
+  }
+
+  /* ---------- Achievement Heatmap ---------- */
+  function renderHeatmap(elId, kidKey) {
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth();
+    var mk = y + '-' + pad2(m + 1);
+    var hist = readJson('progress_history_' + mk, {});
+    ['월', '화', '수', '목', '금', '토', '일'].forEach(function (d) {
+      var h = document.createElement('div');
+      h.className = 'hm-dow';
+      h.textContent = d;
+      el.appendChild(h);
+    });
+    var firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
+    var lastDay = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < firstDow; i++) {
+      var e = document.createElement('div');
+      e.className = 'hm-cell empty';
+      el.appendChild(e);
+    }
+    for (var d = 1; d <= lastDay; d++) {
+      var cell = document.createElement('div');
+      var dk = y + '-' + pad2(m + 1) + '-' + pad2(d);
+      var p = hist[dk] && hist[dk][kidKey];
+      var lv = '';
+      if (p && p[1] > 0) {
+        var r = p[0] / p[1];
+        if (r >= 1) lv = ' lv4';
+        else if (r >= 0.7) lv = ' lv3';
+        else if (r >= 0.4) lv = ' lv2';
+        else if (r > 0) lv = ' lv1';
+      }
+      var isToday = d === now.getDate();
+      cell.className = 'hm-cell' + lv + (isToday ? ' today' : '');
+      cell.textContent = d;
+      el.appendChild(cell);
+    }
+  }
+  function renderAchievement() {
+    var mLabel = (new Date().getMonth() + 1) + '월';
+    document.getElementById('achWjMonth').textContent = mLabel;
+    document.getElementById('achSaMonth').textContent = mLabel;
+    var wj = monthlyRate('wj');
+    var sa = monthlyRate('sa');
+    document.getElementById('achWjRate').textContent = wj.pct + '%';
+    document.getElementById('achWjStreak').textContent = wj.streak + '일';
+    document.getElementById('achWjDays').textContent = wj.activeDays + '일';
+    document.getElementById('achSaRate').textContent = sa.pct + '%';
+    document.getElementById('achSaStreak').textContent = sa.streak + '일';
+    document.getElementById('achSaDays').textContent = sa.activeDays + '일';
+    renderHeatmap('hmWj', 'wj');
+    renderHeatmap('hmSa', 'sa');
+  }
+
+  /* ---------- Weekly Schedule Table (우준 / 수안 side by side) ---------- */
+  function renderWeeklyTable() {
+    var table = document.getElementById('wkTable');
+    var days = (wkMode === 'monwed') ? ['월', '화', '수'] : (wkMode === 'thusat') ? ['목', '금', '토'] : ['월', '화', '수', '목', '금'];
+    var now = new Date();
+    var todayDow = DOW_KR[now.getDay()];
+    var nowHour = now.getHours();
+    var sc = getSchedule();
+
+    var html = '<thead><tr><th class="time-col" rowspan="2">시간</th>';
+    days.forEach(function (d) {
+      html += '<th colspan="2" class="' + (d === todayDow ? 'today-day' : '') + '">' + d + '요일</th>';
+    });
+    html += '</tr><tr>';
+    days.forEach(function () {
+      html += '<th class="sub-wj">우준</th><th class="sub-sa">수안</th>';
+    });
+    html += '</tr></thead><tbody>';
+
+    WK_HOURS.forEach(function (hr) {
+      var isNowH = (hr === nowHour);
+      html += '<tr><td class="time-cell' + (isNowH ? ' now-hour' : '') + '">' + pad2(hr) + ':00</td>';
+      days.forEach(function (d) {
+        var isNowSlot = (d === todayDow && hr === nowHour);
+        var wjItem = sc.wj.find(function (x) { return x.day === d && x.hour === hr; });
+        var saItem = sc.sa.find(function (x) { return x.day === d && x.hour === hr; });
+        html += '<td class="' + (wjItem ? 'has-item wj' : '') + (isNowSlot ? ' now-slot' : '') + '">' + (wjItem ? esc(wjItem.title) : '') + '</td>';
+        html += '<td class="' + (saItem ? 'has-item sa' : '') + (isNowSlot ? ' now-slot' : '') + '">' + (saItem ? esc(saItem.title) : '') + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    table.innerHTML = html;
+  }
+  function setWkMode(mode, btnId) {
+    wkMode = mode;
+    ['btnWkMonWed', 'btnWkThuSat', 'btnWkAll'].forEach(function (id) {
+      document.getElementById(id).classList.toggle('active', id === btnId);
+    });
+    renderWeeklyTable();
+  }
+  document.getElementById('btnWkMonWed').addEventListener('click', function () { setWkMode('monwed', 'btnWkMonWed'); });
+  document.getElementById('btnWkThuSat').addEventListener('click', function () { setWkMode('thusat', 'btnWkThuSat'); });
+  document.getElementById('btnWkAll').addEventListener('click', function () { setWkMode('all', 'btnWkAll'); });
+
+  /* ---------- Add Task Modal (PIN unlocked) ---------- */
+  document.querySelectorAll('.add-inline-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!pinUnlocked) { openPinModal('unlock'); return; }
+      addTargetKid = btn.getAttribute('data-add-kid');
+      document.getElementById('addModalTitle').textContent = addTargetKid + ' 할 일 추가';
+      document.getElementById('taskInput').value = '';
+      selectedIcon = ICONS[0];
+      renderIconPicker();
+      document.getElementById('addModal').classList.add('show');
+    });
+  });
+  function renderIconPicker() {
+    var box = document.getElementById('iconPicker');
+    box.innerHTML = '';
+    ICONS.forEach(function (ic) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ic-opt' + (selectedIcon === ic ? ' selected' : '');
+      b.textContent = ic;
+      b.addEventListener('click', function () { selectedIcon = ic; renderIconPicker(); });
+      box.appendChild(b);
+    });
+  }
+  document.getElementById('btnCancelAdd').addEventListener('click', function () {
+    document.getElementById('addModal').classList.remove('show');
+  });
+  document.getElementById('btnSaveAdd').addEventListener('click', function () {
+    var txt = document.getElementById('taskInput').value.trim();
+    if (!txt) return;
+    var arr = getTasks();
+    arr.push({ id: 't' + Date.now() + '_' + Math.floor(Math.random() * 1000), icon: selectedIcon, text: txt, member: addTargetKid });
+    saveTasks(arr);
+    saveHistorySnapshot();
+    document.getElementById('addModal').classList.remove('show');
+    renderTodos();
+  });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- Init ---------- */
+  buildPinPad();
+  checkDailyReset(new Date());
+  renderCalendar();
+  renderHomeSummaries();
+  renderTodos();
+  renderAchievement();
+  renderWeeklyTable();
+  updateClock();
+  setInterval(updateClock, 1000);
+  setInterval(function () { renderWeeklyTable(); renderHomeSummaries(); }, 60 * 1000);
+  requestWakeLock();
+
+  if (window.initialData && window.initialData.weather) {
+    renderWeather(window.initialData);
+  } else {
+    fetchWeather();
+  }
+  setInterval(function () { fetchWeather(); }, 15 * 60 * 1000);
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      requestWakeLock();
+      checkDailyReset(new Date());
+      renderTodos();
+      renderHomeSummaries();
+      renderWeeklyTable();
+      fetchWeather();
+    }
+  });
+})();
+</script>
+</body>
+</html>
