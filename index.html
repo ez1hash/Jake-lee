@@ -291,11 +291,29 @@
     cursor: pointer;
   }
   .cal-month { font-size: 18px; font-weight: 900; min-width: 104px; text-align: center; }
+  .cal-card-fill {
+    display: flex;
+    flex-direction: column;
+  }
+  .cal-head-center {
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .cal-month {
+    font-size: 22px !important;
+    min-width: 132px !important;
+  }
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 3px;
+    gap: 4px;
     text-align: center;
+  }
+  .cal-grid-fill {
+    flex: 1;
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(48px, 1fr);
+    align-items: stretch;
   }
   .cal-dow { font-size: 12px; font-weight: 800; color: var(--ink-soft); padding: 4px 0; }
   .cal-dow.sat { color: #2563EB; }
@@ -848,21 +866,20 @@
     <!-- 1. HOME TAB -->
     <section class="tab-view active" id="tab-home" aria-label="홈">
       <div class="home-top-grid">
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">📅 달력</h2>
+        <div class="card cal-card-fill">
+          <div class="card-head cal-head-center">
             <div class="cal-nav">
               <button type="button" class="cal-arrow" id="calPrev" aria-label="이전 달">‹</button>
               <span class="cal-month" id="calMonth">2026년 12월</span>
               <button type="button" class="cal-arrow" id="calNext" aria-label="다음 달">›</button>
             </div>
           </div>
-          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-grid cal-grid-fill" id="calGrid"></div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">🌤️ 오늘·내일·모레 날씨</h2>
+            <h2 class="card-title">🌤️ 날씨 체크!</h2>
             <div style="display:flex;gap:6px;">
               <button type="button" class="pill-btn" id="btnOpenLoc" style="min-height:36px;padding:0 10px;font-size:13px;">📍 <span id="locName">경기도 과천시</span></button>
               <button type="button" class="pill-btn" id="btnRefreshWx" style="min-height:36px;padding:0 10px;" aria-label="날씨 새로고침">↻</button>
@@ -1163,7 +1180,7 @@
       { day: '목', start: 17, end: 18, title: '씽크빅 숙제', cls: 'evt-wj' },
       { day: '금', start: 9, end: 12, title: '🎄 크리스마스 🎄', cls: 'evt-xmas' },
       { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' },
-      { day: '일', start: 13, end: 17, title: '지안이랑 놀기', cls: 'evt-party' }
+      { day: '일', start: 12, end: 13, title: '지안이랑 놀기', cls: 'evt-party' }
     ],
     sa: [
       { day: '월', start: 9, end: 14, title: '유치원', cls: 'evt-sa' },
@@ -1177,7 +1194,7 @@
       { day: '목', start: 17, end: 18, title: '씽크빅 숙제', cls: 'evt-sa' },
       { day: '금', start: 9, end: 12, title: '🎄 크리스마스 🎄', cls: 'evt-xmas' },
       { day: '금', start: 17, end: 20, title: '크리스마스 캠핑파티', cls: 'evt-camp' },
-      { day: '일', start: 13, end: 17, title: '지안이랑 놀기', cls: 'evt-party' }
+      { day: '일', start: 12, end: 13, title: '지안언니랑 놀기', cls: 'evt-party' }
     ]
   };
 
