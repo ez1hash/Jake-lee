@@ -805,6 +805,7 @@
   .meal-hi-lbl { display: block; font-size: 10px; font-weight: 900; color: #B45309; margin-bottom: 2px; }
   .meal-block { border-radius: 12px; background: var(--card-soft); border: 1.5px solid var(--line); padding: 7px 9px; min-width: 0; }
   .meal-block.meal-lunch { background: #F0F9FF; border-color: #BAE6FD; }
+  .meal-block.meal-dinner { background: #FFF7ED; border-color: #FED7AA; }
   .meal-lbl { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; font-weight: 900; color: var(--ink-soft); margin-bottom: 4px; }
   .meal-lbl .ml-kcal { color: #EA580C; font-weight: 900; white-space: nowrap; }
   .meal-items { display: flex; flex-direction: column; gap: 3px; }
@@ -1231,15 +1232,23 @@
   var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var WK_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 
-  /* Pre-loaded tasks (v5) */
+  /* Pre-loaded tasks (v6) — 시간 순서대로 */
   var DEFAULT_TASKS = [
-    { id: 'wj_1', icon: '🪥', text: '양치하기(아침)', member: '우준' },
-    { id: 'wj_2', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
-    { id: 'wj_3', icon: '✏️', text: '숙제하기', member: '우준' },
-    { id: 'sa_1', icon: '🪥', text: '양치하기(아침)', member: '수안' },
-    { id: 'sa_2', icon: '🪥', text: '양치하기(저녁)', member: '수안' },
-    { id: 'sa_3', icon: '✏️', text: '숙제하기', member: '수안' },
-    { id: 'sa_4', icon: '🥛', text: '유산균먹기', member: '수안' }
+    { id: 'wj_1', icon: '💧', text: '물마시기(아침!)', member: '우준' },
+    { id: 'wj_2', icon: '🪥', text: '양치하기(아침)', member: '우준' },
+    { id: 'wj_3', icon: '💋', text: '립밤바르기(아침)', member: '우준' },
+    { id: 'wj_4', icon: '💋', text: '립밤바르기(점심)', member: '우준' },
+    { id: 'wj_5', icon: '✏️', text: '숙제하기', member: '우준' },
+    { id: 'wj_6', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
+    { id: 'wj_7', icon: '💋', text: '립밤바르기(저녁)', member: '우준' },
+    { id: 'sa_1', icon: '💧', text: '물마시기(아침!)', member: '수안' },
+    { id: 'sa_2', icon: '🥛', text: '냉장고에서 유산균꺼내먹기', member: '수안' },
+    { id: 'sa_3', icon: '🪥', text: '양치하기(아침)', member: '수안' },
+    { id: 'sa_4', icon: '💋', text: '립밤바르기(아침)', member: '수안' },
+    { id: 'sa_5', icon: '💋', text: '립밤바르기(점심)', member: '수안' },
+    { id: 'sa_6', icon: '✏️', text: '숙제하기', member: '수안' },
+    { id: 'sa_7', icon: '🪥', text: '양치하기(저녁)', member: '수안' },
+    { id: 'sa_8', icon: '💋', text: '립밤바르기(저녁)', member: '수안' }
   ];
 
   /* Korean holidays (2026-2027) shown in red in the calendar */
@@ -1266,7 +1275,8 @@
     '2026-12-28': {
       family: [],
       wj: [
-        { start: hm(10, 40), end: hm(12, 10), title: '바른재활', timeLbl: '10:40~12:10', showTime: true, cls: 'evt-wj' }
+        { start: hm(10, 40), end: hm(12, 10), title: '바른재활', timeLbl: '10:40~12:10', showTime: true, cls: 'evt-wj' },
+        { start: hm(14), end: hm(17), title: '아빠랑 숙제하기', timeLbl: '14:00~17:00', showTime: true, cls: 'evt-wj' }
       ],
       sa: [
         { start: hm(9), end: hm(14), title: '유치원', timeLbl: '09:00~14:00', cls: 'evt-sa' }
@@ -1381,6 +1391,9 @@
         items: ['카레라이스', '쫄면채소무침', '치즈생선까스', '배추김치', '딥브라운수제소스', '소프트아이스크림'],
         kcal: 719.7,
         highlight: '🍦 소프트아이스크림'
+      },
+      dinner: {
+        items: ['간장계란비빔밥', '동그랑땡', '계란국', '김치']
       }
     },
     '2026-12-30': { lunch: null, tag: '종업식', tagCls: '' },
@@ -1442,9 +1455,9 @@
     try { return JSON.parse(raw); } catch (e) { return fb; }
   }
   function ensureSeedTasks() {
-    if (localStorage.getItem('board_tasks_ver') !== 'v5') {
+    if (localStorage.getItem('board_tasks_ver') !== 'v6') {
       localStorage.setItem('board_tasks', JSON.stringify(DEFAULT_TASKS));
-      localStorage.setItem('board_tasks_ver', 'v5');
+      localStorage.setItem('board_tasks_ver', 'v6');
       // 새 목록으로 바뀌면 지난 목록의 체크 표시는 지우고, 오늘 기록은 새 개수로 다시 남겨요
       var rm = [];
       for (var i = 0; i < localStorage.length; i++) {
@@ -2153,8 +2166,16 @@
       if (m.lunch && m.lunch.highlight) {
         hi = '<div class="meal-hi"><span class="meal-hi-lbl">😋 오늘의 하이라이트</span>' + esc(m.lunch.highlight) + '</div>';
       }
-      var bBlank = '<div class="meal-block"><div class="meal-lbl"><span>아침</span></div><span class="meal-blank">–</span></div>';
-      var dBlank = '<div class="meal-block"><div class="meal-lbl"><span>저녁</span></div><span class="meal-blank">–</span></div>';
+      function menuBlock(label, meal, cls) {
+        var itemsHtml = '';
+        if (meal && meal.items && meal.items.length) {
+          itemsHtml = '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('') + '</div>';
+        }
+        return '<div class="meal-block' + (cls ? ' ' + cls : '') + '"><div class="meal-lbl"><span>' + label + '</span></div>'
+          + (itemsHtml || '<span class="meal-blank">–</span>') + '</div>';
+      }
+      var bHtml = menuBlock('아침', m.breakfast, 'meal-breakfast');
+      var dHtml = menuBlock('저녁', m.dinner, 'meal-dinner');
       var lunchHtml;
       if (m.lunch) {
         var items = (m.lunch.items || []).map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('');
@@ -2166,7 +2187,7 @@
           + '<div class="meal-tag ' + (m.tagCls || '') + '">' + esc(m.tag || '급식 없음') + '</div>'
           + '<div class="meal-nolunch">오늘은 급식이 없어요</div></div>';
       }
-      card.innerHTML = head + hi + bBlank + lunchHtml + dBlank;
+      card.innerHTML = head + hi + bHtml + lunchHtml + dHtml;
       grid.appendChild(card);
     });
   }
