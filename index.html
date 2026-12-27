@@ -1323,7 +1323,7 @@
   function boardWeekStart(now) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var dow = d.getDay(); // 0=일 ... 6=토 (월요일 시작, 일요일은 다음 주 월요일을 보여줘요)
-    var delta = (dow === 0) ? 1 : (dow === 6 ? 2 : 1 - dow);
+    var delta = (dow === 0) ? 1 : (1 - dow);
     d.setDate(d.getDate() + delta);
     return d;
   }
