@@ -1267,15 +1267,16 @@
   var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var WK_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 
-  /* Pre-loaded tasks (v6) — 시간 순서대로 */
+  /* Pre-loaded tasks (v7.1) — 시간 순서대로 */
   var DEFAULT_TASKS = [
     { id: 'wj_1', icon: '💧', text: '물마시기(아침!)', member: '우준' },
     { id: 'wj_2', icon: '🪥', text: '양치하기(아침)', member: '우준' },
     { id: 'wj_3', icon: '💋', text: '립밤바르기(아침)', member: '우준' },
-    { id: 'wj_4', icon: '💋', text: '립밤바르기(점심)', member: '우준' },
-    { id: 'wj_5', icon: '✏️', text: '숙제하기', member: '우준' },
-    { id: 'wj_6', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
-    { id: 'wj_7', icon: '💋', text: '립밤바르기(저녁)', member: '우준' },
+    { id: 'wj_4', icon: '🪥', text: '양치하기(점심)', member: '우준' },
+    { id: 'wj_5', icon: '💋', text: '립밤바르기(점심)', member: '우준' },
+    { id: 'wj_6', icon: '✏️', text: '숙제하기', member: '우준' },
+    { id: 'wj_7', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
+    { id: 'wj_8', icon: '💋', text: '립밤바르기(저녁)', member: '우준' },
     { id: 'sa_1', icon: '💧', text: '물마시기(아침!)', member: '수안' },
     { id: 'sa_2', icon: '🥛', text: '냉장고에서 유산균꺼내먹기', member: '수안' },
     { id: 'sa_3', icon: '🪥', text: '양치하기(아침)', member: '수안' },
@@ -1368,7 +1369,14 @@
     var base = WEEK_SCHEDULE[dk] || { family: [], wj: [], sa: [] };
     return applyYeolmae(dk, base);
   }
-  /* 🌰 열매반(수안) 겨울방학 방과후과정 일정을 날짜별 시간표에 합쳐요 (유치원 09:00~14:00 + 특성화/체험/휴원) */
+  /* 겨울방학 하원 시간 (2026-12-30 ~ 2027-02-19): 월·수·금 09:00~14:00 / 화·목 09:00~16:00 */
+  function kinderHoursOf(dk) {
+    var p = dk.split('-');
+    var dow = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay();
+    if (dow === 2 || dow === 4) return { start: hm(9), end: hm(16), lbl: '09:00~16:00' };
+    return { start: hm(9), end: hm(14), lbl: '09:00~14:00' };
+  }
+  /* 🌰 열매반(수안) 겨울방학 방과후과정 일정을 날짜별 시간표에 합쳐요 (유치원 + 특성화/체험/휴원 · 하원 시간은 요일별) */
   function applyYeolmae(dk, base) {
     var prog = YEOLMAE_PROGRAM[dk];
     if (!prog) return base;
@@ -1380,9 +1388,10 @@
       bigTitle: base.bigTitle
     };
     if (base.big) return out;
+    var kh = kinderHoursOf(dk);
     if (prog.off) {
       if (!out.sa.length) {
-        out.sa.push({ start: hm(9), end: hm(14), title: prog.off + ' 휴원', timeLbl: '', cls: 'evt-sa evt-off', off: true });
+        out.sa.push({ start: kh.start, end: kh.end, title: prog.off + ' 휴원', timeLbl: '', cls: 'evt-sa evt-off', off: true });
       }
       return out;
     }
@@ -1390,11 +1399,12 @@
     for (var i = 0; i < out.sa.length; i++) {
       if (out.sa[i].title === '유치원') hasKinder = true;
     }
-    if (!hasKinder) out.sa.push({ start: hm(9), end: hm(14), title: '유치원', timeLbl: '09:00~14:00', cls: 'evt-sa' });
+    if (!hasKinder) out.sa.push({ start: kh.start, end: kh.end, title: '유치원', timeLbl: kh.lbl, cls: 'evt-sa' });
     out.sa = out.sa.map(function (b) {
       if (b.title !== '유치원') return b;
       var nb = {};
       for (var k in b) nb[k] = b[k];
+      nb.start = kh.start; nb.end = kh.end; nb.timeLbl = kh.lbl;
       nb.yeolmae = prog;
       return nb;
     });
@@ -1463,6 +1473,11 @@
       if (hasAny(['유치원', '졸업식'])) {
         out.push({ id: 'sup_sa_bottle', icon: '💧', text: '물통' });
         out.push({ id: 'sup_sa_bag', icon: '🎒', text: '가방' });
+        /* 겨울방학(2026-12-30 ~ 2027-02-19) 유치원 가는 날엔 수저 세트도 챙겨요 (휴원일 제외) */
+        var dk = keyOf(date);
+        if (dk >= '2026-12-30' && dk <= '2027-02-19' && hasAny(['유치원'])) {
+          out.push({ id: 'sup_sa_spoon', icon: '🥄', text: '수저 세트' });
+        }
       }
     } else {
       if (hasAny(['재활'])) {
@@ -1617,9 +1632,9 @@
     try { return JSON.parse(raw); } catch (e) { return fb; }
   }
   function ensureSeedTasks() {
-    if (localStorage.getItem('board_tasks_ver') !== 'v6') {
+    if (localStorage.getItem('board_tasks_ver') !== 'v7.1') {
       localStorage.setItem('board_tasks', JSON.stringify(DEFAULT_TASKS));
-      localStorage.setItem('board_tasks_ver', 'v6');
+      localStorage.setItem('board_tasks_ver', 'v7.1');
       // 새 목록으로 바뀌면 지난 목록의 체크 표시는 지우고, 오늘 기록은 새 개수로 다시 남겨요
       var rm = [];
       for (var i = 0; i < localStorage.length; i++) {
