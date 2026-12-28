@@ -866,6 +866,30 @@
     .util-btn { min-height: 54px; min-width: 48px; }
     .main { padding: 12px; }
   }
+
+  /* ---- v7: 주 이동 · 열매반 특성화 · 점심 우준/수안 분리 ---- */
+  .wk-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
+  .wk-nav-btn { min-height: 44px; padding: 0 15px; border-radius: 999px; border: 2px solid var(--line); background: var(--card-soft); color: var(--ink-soft); font-size: 15px; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .wk-nav-btn:active { transform: scale(0.97); }
+  .wk-nav-btn.wk-today-btn { background: #EEF2FF; border-color: #A5B4FC; color: #3730A3; }
+  .wk-nav-btn.wk-today-btn.active { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+  .wk-week-lbl { font-size: 17px; font-weight: 900; color: var(--ink); padding: 0 4px; }
+  .meal-nav .chip { font-size: 15px; }
+  .wk-table th.sub-sa { font-size: 11px; }
+  .wk-table td.evt-sa .wk-spec { display: block; font-size: 12px; font-weight: 900; margin-top: 3px; color: #9D174D; }
+  .wk-table td.evt-sa .wk-spec-sub { display: block; font-size: 10px; font-weight: 800; margin-top: 1px; color: #831843; opacity: 0.92; }
+  .wk-table td.evt-sa .wk-evt { display: block; margin-top: 4px; padding: 2px 4px; border-radius: 7px; background: #FDE68A; border: 1.5px solid #F59E0B; color: #78350F; font-size: 11px; font-weight: 900; }
+  .wk-table td.evt-sa .wk-gym { display: block; margin-top: 3px; font-size: 10px; font-weight: 900; color: #0F766E; }
+  .wk-table td.evt-off { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; font-weight: 900; }
+  .sum-note { font-size: 12px; font-weight: 800; color: var(--sa-deep); }
+  .cal-evt { position: absolute; top: 1px; right: 3px; font-size: 8px; line-height: 1; }
+  .meal-lunch-split { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .meal-block.meal-wj { background: #F8FAFC; border-color: var(--line); }
+  .meal-block.meal-sa { background: #F0F9FF; border-color: #BAE6FD; }
+  .meal-block.meal-snack { background: #FDF4FF; border-color: #F0ABFC; }
+  .meal-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; white-space: nowrap; }
+  .meal-badge.afterschool { background: #FCE7F3; color: #BE185D; }
+  .meal-kcal { text-align: right; font-size: 11px; font-weight: 900; color: #EA580C; margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -1142,7 +1166,13 @@
             <button type="button" class="day-chip active" id="btnWkAll">전체 (월~금)</button>
           </div>
         </div>
-        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">이번 주(12/28 월 ~ 1/1 금) 일정이에요. 현재 요일·시간 칸만 진하게 표시돼요. 일정 변경은 휴대폰 피클에서 말씀해 주세요!</p>
+        <div class="wk-nav">
+          <button type="button" class="wk-nav-btn" id="btnWkPrev">‹ 이전 주</button>
+          <span class="wk-week-lbl" id="wkWeekChip">12/28 ~ 1/1 · 이번 주</span>
+          <button type="button" class="wk-nav-btn" id="btnWkNext">다음 주 ›</button>
+          <button type="button" class="wk-nav-btn wk-today-btn active" id="btnWkToday">이번 주</button>
+        </div>
+        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">‹ 이전 주 / 다음 주 › 로 주를 옮겨 볼 수 있어요. 현재 요일·시간 칸만 진하게 표시돼요. 🌰 수안(열매반)은 특성화 프로그램·체험·휴원일이 자동으로 표시되고, 목요일은 체육 활동 날(편한 바지)이에요. 일정 변경은 휴대폰 피클에서 말씀해 주세요!</p>
         <div class="wk-scroll">
           <table class="wk-table" id="wkTable"></table>
         </div>
@@ -1153,10 +1183,15 @@
     <section class="tab-view" id="tab-menu" aria-label="식단">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">🍽️ 이번 주 식단 (과천 청계초등학교)</h2>
-          <span class="chip" id="mealWeekChip">12/28 ~ 1/1</span>
+          <h2 class="card-title">🍽️ 식단 (우준 · 수안 열매반)</h2>
         </div>
-        <p class="meal-note">수안이 병설유치원은 청계초등학교와 같은 급식이에요 · 우준이는 2027년 3월 입학 예정! 아침·저녁 메뉴는 지원님이 알려 주시면 채워져요.</p>
+        <div class="wk-nav meal-nav">
+          <button type="button" class="wk-nav-btn" id="btnMealPrev">‹ 이전 주</button>
+          <span class="chip" id="mealWeekChip">12/28 ~ 1/1 · 이번 주</span>
+          <button type="button" class="wk-nav-btn" id="btnMealNext">다음 주 ›</button>
+          <button type="button" class="wk-nav-btn wk-today-btn active" id="btnMealToday">이번 주</button>
+        </div>
+        <p class="meal-note">점심은 <b>우준</b>·<b>수안(열매반)</b> 따로, 아침·저녁은 공통이에요. 12/28~12/29 수안 점심은 청계초 병설유치원 급식, 12/30부터는 열매반 겨울방학 방과후과정 급식·간식이에요. (우준 점심과 아침·저녁은 지원님이 알려 주시면 채워져요.)</p>
         <div class="meal-grid" id="mealGrid"></div>
       </div>
     </section>
@@ -1328,7 +1363,51 @@
   /* 날짜별 시간표 도우미 */
   function keyOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
-  function scheduleOf(d) { return WEEK_SCHEDULE[keyOf(d)] || { family: [], wj: [], sa: [] }; }
+  function scheduleOf(d) {
+    var dk = keyOf(d);
+    var base = WEEK_SCHEDULE[dk] || { family: [], wj: [], sa: [] };
+    return applyYeolmae(dk, base);
+  }
+  /* 🌰 열매반(수안) 겨울방학 방과후과정 일정을 날짜별 시간표에 합쳐요 (유치원 09:00~14:00 + 특성화/체험/휴원) */
+  function applyYeolmae(dk, base) {
+    var prog = YEOLMAE_PROGRAM[dk];
+    if (!prog) return base;
+    var out = {
+      family: (base.family || []).slice(),
+      wj: (base.wj || []).slice(),
+      sa: (base.sa || []).slice(),
+      big: base.big,
+      bigTitle: base.bigTitle
+    };
+    if (base.big) return out;
+    if (prog.off) {
+      if (!out.sa.length) {
+        out.sa.push({ start: hm(9), end: hm(14), title: prog.off + ' 휴원', timeLbl: '', cls: 'evt-sa evt-off', off: true });
+      }
+      return out;
+    }
+    var hasKinder = false;
+    for (var i = 0; i < out.sa.length; i++) {
+      if (out.sa[i].title === '유치원') hasKinder = true;
+    }
+    if (!hasKinder) out.sa.push({ start: hm(9), end: hm(14), title: '유치원', timeLbl: '09:00~14:00', cls: 'evt-sa' });
+    out.sa = out.sa.map(function (b) {
+      if (b.title !== '유치원') return b;
+      var nb = {};
+      for (var k in b) nb[k] = b[k];
+      nb.yeolmae = prog;
+      return nb;
+    });
+    return out;
+  }
+  function planNote(b) {
+    if (!b || !b.yeolmae) return '';
+    var y = b.yeolmae, parts = [];
+    parts.push(y.spec + (y.specSub ? ' ' + y.specSub : ''));
+    if (y.event) parts.push('🎨 ' + y.event);
+    if (y.spec === '<놀이체육>') parts.push('👕 체크·편한 바지');
+    return parts.join(' · ');
+  }
   function scheduleHasAny(s) { return !!(s && ((s.family && s.family.length) || (s.wj && s.wj.length) || (s.sa && s.sa.length))); }
   function boardWeekStart(now) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1338,10 +1417,30 @@
     return d;
   }
   function boardWeekDays() {
-    var start = boardWeekStart(new Date());
+    var start = addDays(boardWeekStart(new Date()), weekOffset * 7);
     var arr = [];
     for (var i = 0; i < 5; i++) arr.push(addDays(start, i));
     return arr;
+  }
+  function weekLabelOf(days) {
+    if (!days || days.length < 5) return '';
+    return (days[0].getMonth() + 1) + '/' + days[0].getDate() + ' ~ ' + (days[4].getMonth() + 1) + '/' + days[4].getDate();
+  }
+  function weekAgoLabel() {
+    if (weekOffset === 0) return '이번 주';
+    return weekOffset < 0 ? (-weekOffset) + '주 전' : weekOffset + '주 후';
+  }
+  function setWeekOffset(delta) {
+    weekOffset += delta;
+    if (weekOffset < -2) weekOffset = -2;
+    if (weekOffset > 12) weekOffset = 12;
+    renderWeeklyTable();
+    renderMeals();
+  }
+  function resetWeekOffset() {
+    weekOffset = 0;
+    renderWeeklyTable();
+    renderMeals();
   }
 
   /* 🎒 오늘의 준비물: 그날 시간표에 있는 것만 골라요 */
@@ -1377,31 +1476,94 @@
     return out;
   }
 
-  /* 🍽️ 이번 주 식단 (과천 청계초등학교 NEIS · 2026-12-28 ~ 2027-01-01, 평일만) */
+  /* 🌰 수안 열매반 · 겨울방학 방과후과정 특성화·체험·휴원 (2026-12-30 ~ 2027-02-19, 원 운영프로그램 기준) */
+  var YEOLMAE_PROGRAM = {
+    '2026-12-30': { spec: '<자유놀이>' },
+    '2026-12-31': { spec: '<자유놀이>' },
+    '2027-01-04': { spec: '<자유놀이>' },
+    '2027-01-05': { spec: '<놀이영어>', specSub: 'What can we do?' },
+    '2027-01-06': { spec: '<놀이음악>', specSub: '수궁가 (우리나라 판소리)' },
+    '2027-01-07': { spec: '<놀이체육>', specSub: '성낭놀이' },
+    '2027-01-08': { spec: '<놀이과학>', specSub: '망원경' },
+    '2027-01-11': { spec: '<자유놀이>', event: '목공체험' },
+    '2027-01-12': { spec: '<놀이영어>', specSub: 'Let\'s clean up.' },
+    '2027-01-13': { spec: '<놀이음악>', specSub: '수궁가 (우리나라 판소리)' },
+    '2027-01-14': { spec: '<놀이체육>', specSub: '에어클라이밍' },
+    '2027-01-15': { spec: '<놀이과학>', specSub: '똑딱똑딱 시계' },
+    '2027-01-18': { spec: '<자유놀이>' },
+    '2027-01-19': { spec: '<놀이영어>', specSub: 'What is here?' },
+    '2027-01-20': { spec: '<놀이음악>', specSub: '수궁가 (우리나라 판소리)' },
+    '2027-01-21': { spec: '<놀이체육>', specSub: '철봉' },
+    '2027-01-22': { spec: '<놀이과학>', specSub: '대저울' },
+    '2027-01-25': { spec: '<자유놀이>' },
+    '2027-01-26': { spec: '<놀이영어>', specSub: 'Here are cushions.' },
+    '2027-01-27': { spec: '<놀이음악>', specSub: '수궁가 (우리나라 판소리)', event: '샌드아트체험' },
+    '2027-01-28': { spec: '<놀이체육>', specSub: '펭귄놀이' },
+    '2027-01-29': { spec: '<놀이과학>', specSub: '온도계' },
+    '2027-02-01': { spec: '<자유놀이>' },
+    '2027-02-02': { spec: '<놀이영어>', specSub: 'Do it together.' },
+    '2027-02-03': { spec: '<놀이음악>', specSub: '다드라 (라비상카)' },
+    '2027-02-04': { spec: '<놀이체육>', specSub: '민속놀이', event: '다도체험' },
+    '2027-02-05': { spec: '<놀이과학>', specSub: '신기한 롤링' },
+    '2027-02-08': { off: '설날 연휴' },
+    '2027-02-09': { off: '설날 연휴' },
+    '2027-02-10': { spec: '<놀이음악>', specSub: '다드라 (라비상카)' },
+    '2027-02-11': { spec: '<놀이체육>', specSub: '버블슈트' },
+    '2027-02-12': { spec: '<놀이과학>', specSub: '마그데부르크 반구' },
+    '2027-02-15': { spec: '<놀이과학>', specSub: '풍선놀이' },
+    '2027-02-16': { spec: '<놀이영어>', specSub: 'What are you looking for?' },
+    '2027-02-17': { spec: '<놀이음악>', specSub: '다드라 (라비상카)' },
+    '2027-02-18': { spec: '<놀이체육>', specSub: '뜀틀' },
+    '2027-02-19': { spec: '<놀이과학>', specSub: '달의 모양 변화' }
+  };
+
+  /* 🍽️ 식단 (평일) — 아침·저녁은 공통(우준·수안 동일), 점심은 우준 / 수안(열매반) 따로
+     12/28~12/29 수안 점심 = 과천 청계초 병설유치원 NEIS 급식 · 12/30~2027-02-19 수안 = 열매반 겨울방학 방과후과정 급식·간식 */
   var MEAL_WEEK = {
-    '2026-12-28': {
-      lunch: {
-        items: ['칼슘찹쌀밥', '들기름미역국', '삼겹살오븐구이', '상추파채겉절이', '보쌈김치', '쌈장', '바나나'],
-        kcal: 749.7,
-        highlight: '🍖 삼겹살오븐구이 · 🍌 바나나'
-      }
-    },
-    '2026-12-29': {
-      lunch: {
-        items: ['카레라이스', '쫄면채소무침', '치즈생선까스', '배추김치', '딥브라운수제소스', '소프트아이스크림'],
-        kcal: 719.7,
-        highlight: '🍦 소프트아이스크림'
-      },
-      dinner: {
-        items: ['간장계란비빔밥', '동그랑땡', '계란국', '김치']
-      }
-    },
-    '2026-12-30': { lunch: null, tag: '종업식', tagCls: '' },
-    '2026-12-31': { lunch: null, tag: '방학', tagCls: 'off-school' },
-    '2027-01-01': { lunch: null, tag: '신정', tagCls: 'holiday' }
+    '2026-12-28': { saLunch: { items: ['칼슘찹쌀밥', '들기름미역국', '삼겹살오븐구이', '상추파채겉절이', '보쌈김치', '쌈장', '바나나'], kcal: 749.7, badge: '청계초 급식', highlight: '🍖 삼겹살오븐구이 · 🍌 바나나' } },
+    '2026-12-29': { saLunch: { items: ['카레라이스', '쫄면채소무침', '치즈생선까스', '배추김치', '딥브라운수제소스', '소프트아이스크림'], kcal: 719.7, badge: '청계초 급식', highlight: '🍦 소프트아이스크림' }, dinner: { items: ['간장계란비빔밥', '동그랑땡', '계란국', '김치'] } },
+    '2026-12-30': { saLunch: { items: ['백미밥', '미역국', '마크니커리', '메추리알조림', '건어포실채볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['매일우유)우리쌀고칼슘 글레이즈츄잉도넛', '연세우유)케어포유 우유200ml'] } },
+    '2026-12-31': { saLunch: { items: ['잡곡밥', '콩나물국', '순살가자미튀김', '미트토마토스파게티', '후랑크구이', '김치'], badge: '방과후 급식' }, snack: { items: ['청정원)달콤프로틴바', '동원)라이브스위트', '(사)웅주스120ml', '제주사랑)봉봉과즐'] } },
+    '2027-01-01': { off: '신정', offCls: 'holiday' },
+    '2027-01-04': { saLunch: { items: ['백미밥', '한우미역국', '함박스테이크', '아몬드멸치볶음', '레몬크림새우', '김치'], badge: '방과후 급식' }, snack: { items: ['Ybm)고칼슘', '생크림미니샌드번', '풀무원)레몬에이드100ml'] } },
+    '2027-01-05': { saLunch: { items: ['백미밥', '어묵무국', '간장불고기', '베이컨감자채볶음', '봉양자반', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['제철과일', '약과', '연세우유)발효유', '키위요구르트'] } },
+    '2027-01-06': { saLunch: { items: ['귀리밥', '순살황태채국', '로제닭갈비&떡사리', '볶음장조림', '김말이튀김', '김치'], badge: '방과후 급식' }, snack: { items: ['뚜레쥬르)부드럽고 촉촉한 고구마케익', '건국)아이밀크100ml'] } },
+    '2027-01-07': { saLunch: { items: ['백미밥', '콩나물국', '미트볼', '소떡소떡', '표고버섯들깨볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['상온떡(초코찰경단)*3개', '청정원)최고야포도 135ml', '찹쌀설병쌀과자'] } },
+    '2027-01-08': { saLunch: { items: ['백미밥', '팽이미소국', '생등심카츠', '어묵야채볶음', '과일사라다', '김치', '김자반'], badge: '방과후 급식' }, snack: { items: ['제철과일', '서울식품)우리밀&우리쌀 휘낭시에'] } },
+    '2027-01-11': { saLunch: { items: ['백미밥', '한우미역국', '떡갈비구이', '볶음장조림', '건어포실채볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['훈제메추리알&쏘쏘', '아워홈)하이라인', '제로주스100ml'] } },
+    '2027-01-12': { saLunch: { items: ['강황밥', '제주배추뭇국', '한방갈비찜', '오징어볶음', '만두튀김', '김치', '상하목장요구르트'], badge: '방과후 급식' }, snack: { items: ['제철과일', '청정원)K그레인33롤 스위티초코', '건국)닥터키즈요구르트 80ml'] } },
+    '2027-01-13': { saLunch: { items: ['백미밥', '콩나물국', '포크데리야끼', '어묵야채볶음', '치킨텐더', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['우리밀맘스', '도넛카카오', '범산목장)오메가밸런스 우유120ml'] } },
+    '2027-01-14': { saLunch: { items: ['백미밥', '닭곰탕', '생선까스', '연근견과류조림', '미트토마토스파게티', '김치'], badge: '방과후 급식' }, snack: { items: ['상온떡(칼라찰떡)*3개', '푸룻푸룻망고훈연지', '글라주스140ml'] } },
+    '2027-01-15': { saLunch: { items: ['새우야채볶음밥', '미소된장국', '유니짜장', '아몬드멸치볶음', '도시락김', '김치'], badge: '방과후 급식' }, snack: { items: ['제철과일', '베베쿡)베베롤빵', '구운옥수수', 'HY)튤미니오리지널 80ml'] } },
+    '2027-01-18': { saLunch: { items: ['백미밥', '배추된장국', '생등심돈카츠', '볶음장조림', '미역줄기볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['남양)또떠봄요거트', '초코쏙', '우리쌀흑임자전병'] } },
+    '2027-01-19': { saLunch: { items: ['기장밥', '순살황태채국', '등갈비', '웨지감자와케찹', '메추리알장조림', '김치', '김자반'], badge: '방과후 급식' }, snack: { items: ['제철과일', '아워홈)미니플레인', '카스텔라'] } },
+    '2027-01-20': { saLunch: { items: ['백미밥', '어묵무국', '마파가지&굴소스', '소떡소떡', '브로콜리게살볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['뚜레쥬르)딸기구름호프', '파스퇴르)유산균우유 120ml'] } },
+    '2027-01-21': { saLunch: { items: ['백미밥', '미역국', '마크니커리', '숙주나물무침', '해물완자부침', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['동서)오곡코코볼바', '큐원)당이제로당', '유산균음료125ml', '청정원)크럼통'] } },
+    '2027-01-22': { saLunch: { items: ['백미밥', '미소된장국', '간장치킨', '로제떡볶이', '햄감자채볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['제철과일', '파스퇴르)장엑티보요구르트사워스틱 145ml', '포테이토크리스프바베큐'] } },
+    '2027-01-25': { saLunch: { items: ['백미밥', '냉이된장국', '떡갈비구이', '오징어링&타르소스', '달걀장조림', '김치'], badge: '방과후 급식' }, snack: { items: ['CJ제일제당)맛밤', '농협)국산달은해살주스 100ml'] } },
+    '2027-01-26': { saLunch: { items: ['백미밥', '한우미역국', '간장불고기', '볶음두부찜', '숙주맛살볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['제철과일', '아워홈)봉이보리과자', '아워홈)컵마크짜먹는 요거트딸기'] } },
+    '2027-01-27': { saLunch: { items: ['백미밥', '된장찌개', '미트볼', '연두부찜', '아몬드멸치볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['부드러운미니베이글', '신세계)라이스&바나나 120ml'] } },
+    '2027-01-28': { saLunch: { items: ['백미밥', '콩나물국', '버섯우엉불고기', '미숫가루', '삼각어묵볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['씨알로)마시멜로크런지', '킹스시리얼', '연세우유)케어포유 우유200ml'] } },
+    '2027-01-29': { saLunch: { items: ['백미밥', '유부우동장국', '유니짜장', '닭강정', '표고버섯들깨볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['우리밀칼슘초코칩쿠키', '아워홈)프레쉬오렌지', '제로주스', '신라명과)우리밀마늘쌀'] } },
+    '2027-02-01': { saLunch: { items: ['백미밥', '닭곰탕', '함박스테이크', '메추리알장조림', '소떡소떡', '김치'], badge: '방과후 급식' }, snack: { items: ['한성)몬스터크런', '연세우유)과채데이', '델로우주스190ml'] } },
+    '2027-02-02': { saLunch: { items: ['기장밥', '한우미역국', '한방갈비찜', '치킨너겟&머스터드', '애호박볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['제철과일', '아워홈)미니부쉬브레드'] } },
+    '2027-02-03': { saLunch: { items: ['백미밥', '어묵무국', '로제닭갈비&떡사리', '소시지부침', '과일사라다', '김치', '김'], badge: '방과후 급식' }, snack: { items: ['뚜레쥬르)부드러운치즈머핀', '건국)아이밀크꼬꼬우 100ml'] } },
+    '2027-02-04': { saLunch: { items: ['백미밥', '순살황태채국', '마크니커리', '오징어볶음', '통등심탕수육', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['이즈웰)콘시리얼', '황개해주', '빙그레)바이오플래포도 130ml', '롱키)바나나미니도넛'] } },
+    '2027-02-05': { saLunch: { items: ['백미밥', '팽이미소국', '생등심카츠', '아몬드멸치볶음', '미역줄기볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['아리제)딸기초코칩쿠키', '프룻스)파인오렌지 주스100ml'] } },
+    '2027-02-08': { off: '설날 연휴', offCls: 'holiday' },
+    '2027-02-09': { off: '설날 연휴', offCls: 'holiday' },
+    '2027-02-10': { saLunch: { items: ['강황밥', '유채된장국', '떡갈비구이', '등뼈장조림', '건어포실채볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['고칼슘딸기치즈케익', '서울우유)A2우유 180ml'] } },
+    '2027-02-11': { saLunch: { items: ['백미밥', '한우미역국', '제육간장불고기', '볶음장조림', '아스파라거스후랑크볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['크런치망고푸딩', '오리온)카스타드', '동원)덴마크하이 요구르트 100ml'] } },
+    '2027-02-12': { saLunch: { items: ['백미밥', '유부우동장국', '폭찹스테이크', '닭강정', '우엉조림', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['서울우유)마이픽 플레인&쿠키링', '쁘또지즈'] } },
+    '2027-02-15': { saLunch: { items: ['백미밥', '한우미역국', '임실카레', '아몬드잔멸치볶음', '김말이튀김', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['연세)딸기듬뿍미니도넛', '푸룻푸룻망고훈연지', '글라주스140ml'] } },
+    '2027-02-16': { saLunch: { items: ['기장밥', '냉이된장국', '한방갈비찜', '해물완자부침', '우엉땅콩볶음', '김치', '김자반'], badge: '방과후 급식' }, snack: { items: ['제철과일', '하늘저염)초코틴틴', '동원)요구르트65ml'] } },
+    '2027-02-17': { saLunch: { items: ['백미밥', '사골미역국', '꼬보채', '어묵야채볶음', '비엔나케찹볶음', '김치'], badge: '방과후 급식' }, snack: { items: ['디저트39)미니크로칸슈크림', '양평강화우유100ml'] } },
+    '2027-02-18': { saLunch: { items: ['백미밥', '미소된장국', '유니짜장', '우리쌀바삭강정', '메추리알장조림', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['청정원)워터젤리망고', '담스케익)우리밀', '카스테라 허니오리지널'] } },
+    '2027-02-19': { saLunch: { items: ['백미밥', '순살황태채국', '고구마닭갈비', '숙주나물무침', '로제떡볶이', '김치'], badge: '방과후 급식' }, snack: { items: ['우리밀두부쿠키', '풀무원)스위트자몽주스 100ml'] } }
   };
 
   var calOffset = 0;
+  var weekOffset = 0; // 0=이번 주, -1=지난 주, +1=다음 주 (주간일정·식단 공용)
   var wkMode = 'all';
   var pinUnlocked = false;
   var pinUnlockTimer = null;
@@ -1658,6 +1820,14 @@
         hl.textContent = hname;
         cell.appendChild(hl);
       }
+      var yprog = YEOLMAE_PROGRAM[dk];
+      if (yprog && yprog.event) {
+        var evtDot = document.createElement('span');
+        evtDot.className = 'cal-evt';
+        evtDot.textContent = '🎨';
+        evtDot.setAttribute('title', yprog.event);
+        cell.appendChild(evtDot);
+      }
       var rec = hist[dk];
       if (rec && ((rec.wj && rec.wj[0] > 0) || (rec.sa && rec.sa[0] > 0))) {
         var dot = document.createElement('span'); dot.className = 'cal-dot'; cell.appendChild(dot);
@@ -1843,7 +2013,9 @@
   /* ---------- Home Plan Cards (날짜별, 오늘 일정이 없으면 다음 일정을 보여줘요) ---------- */
   function planLabel(b) {
     if (b.big) return b.title;
-    return (b.timeLbl ? b.timeLbl + ' ' : '') + b.title;
+    var base = (b.timeLbl ? b.timeLbl + ' ' : '') + b.title;
+    var note = planNote(b);
+    return note ? base + ' · ' + note : base;
   }
   function renderPlanList(elId, blocks, nowDec, isToday, emptyMsg) {
     var el = document.getElementById(elId); el.innerHTML = '';
@@ -1854,7 +2026,7 @@
       var live = isToday && nowDec >= b.start && nowDec < b.end;
       row.className = 'sum-item' + (live ? ' now' : '');
       var timeLbl = b.timeLbl || (pad2(Math.floor(b.start)) + '시');
-      row.innerHTML = '<span class="si-t">' + esc(timeLbl) + '</span><span>' + esc(b.title) + '</span>';
+      row.innerHTML = '<span class="si-t">' + esc(timeLbl) + '</span><span>' + esc(b.title) + (planNote(b) ? ' <span class="sum-note">' + esc(planNote(b)) + '</span>' : '') + '</span>';
       el.appendChild(row);
     });
   }
@@ -2092,6 +2264,10 @@
     var subsets = { monwed: [0, 1, 2], thusat: [3, 4], all: [0, 1, 2, 3, 4] };
     var idxs = subsets[wkMode] || subsets.all;
     var now = new Date(), todayKey = keyOf(now), nowDec = now.getHours() + now.getMinutes() / 60;
+    var wkLbl = document.getElementById('wkWeekChip');
+    if (wkLbl) wkLbl.textContent = weekLabelOf(weekDays) + ' · ' + weekAgoLabel();
+    var wkToday = document.getElementById('btnWkToday');
+    if (wkToday) wkToday.classList.toggle('active', weekOffset === 0);
 
     var html = '<thead><tr><th class="time-col" rowspan="2">시간</th>';
     idxs.forEach(function (i) {
@@ -2105,7 +2281,7 @@
       html += '<th colspan="2" class="' + cls.join(' ') + '">' + lbl + '<span class="wk-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></th>';
     });
     html += '</tr><tr>';
-    idxs.forEach(function () { html += '<th class="sub-wj">우준</th><th class="sub-sa">수안</th>'; });
+    idxs.forEach(function () { html += '<th class="sub-wj">우준</th><th class="sub-sa">수안 · 열매반</th>'; });
     html += '</tr></thead><tbody>';
 
     WK_HOURS.forEach(function (hr, rIdx) {
@@ -2129,8 +2305,16 @@
             var rs = rowSpanOf(b);
             if (hr === rs.sRow) {
               var hitNow = isToday && nowDec >= b.start && nowDec < b.end && nowDec < 21;
-              var inner = esc(b.title) + (b.showTime && b.timeLbl ? '<span class="evt-sub">' + esc(b.timeLbl) + '</span>' : '');
-              html += '<td rowspan="' + rs.span + '" class="' + b.cls + (hitNow ? ' now-slot' : '') + '">' + inner + '</td>';
+              var inner = esc(b.title);
+              if ((b.showTime || b.yeolmae) && b.timeLbl) inner += '<span class="evt-sub">' + esc(b.timeLbl) + '</span>';
+              if (b.yeolmae) {
+                var y = b.yeolmae;
+                inner += '<span class="wk-spec">' + esc(y.spec) + '</span>';
+                if (y.specSub) inner += '<span class="wk-spec-sub">' + esc(y.specSub) + '</span>';
+                if (y.event) inner += '<span class="wk-evt">🎨 ' + esc(y.event) + '</span>';
+                if (y.spec === '<놀이체육>') inner += '<span class="wk-gym">👕 체육 · 편한 바지</span>';
+              }
+              html += '<td rowspan="' + rs.span + '" class="' + (b.cls || 'evt-wj') + (hitNow ? ' now-slot' : '') + '">' + inner + '</td>';
             }
           } else {
             var isNowSlot = isToday && nowDec >= hr && nowDec < hr + 1;
@@ -2145,47 +2329,60 @@
   }
 
   /* ---------- Meal Tab (🍽️ 이번 주 식단 · 평일만) ---------- */
+  function mealItemsHtml(meal) {
+    if (!meal || !meal.items || !meal.items.length) return '';
+    return '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('') + '</div>';
+  }
   function renderMeals() {
     var grid = document.getElementById('mealGrid');
     if (!grid) return;
     var days = boardWeekDays();
     var now = new Date(), todayKey = keyOf(now);
-    if (days.length === 5) {
-      document.getElementById('mealWeekChip').textContent = (days[0].getMonth() + 1) + '/' + days[0].getDate() + ' ~ ' + (days[4].getMonth() + 1) + '/' + days[4].getDate();
-    }
+    var chip = document.getElementById('mealWeekChip');
+    if (chip && days.length === 5) chip.textContent = weekLabelOf(days) + ' · ' + weekAgoLabel();
+    var mealToday = document.getElementById('btnMealToday');
+    if (mealToday) mealToday.classList.toggle('active', weekOffset === 0);
     grid.innerHTML = '';
     days.forEach(function (d) {
       var dk = keyOf(d);
-      var m = MEAL_WEEK[dk] || { lunch: null, tag: '준비 중', tagCls: 'off-school' };
+      var m = MEAL_WEEK[dk] || null;
       var isToday = dk === todayKey;
       var card = document.createElement('div');
       card.className = 'meal-card' + (isToday ? ' today' : '');
       var head = '<div class="meal-day-head"><span class="meal-dow">' + DOW_KR[d.getDay()] + '요일<span class="meal-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></span>'
         + (isToday ? '<span class="meal-today-badge">오늘</span>' : '') + '</div>';
       var hi = '';
-      if (m.lunch && m.lunch.highlight) {
-        hi = '<div class="meal-hi"><span class="meal-hi-lbl">😋 오늘의 하이라이트</span>' + esc(m.lunch.highlight) + '</div>';
-      }
-      function menuBlock(label, meal, cls) {
-        var itemsHtml = '';
-        if (meal && meal.items && meal.items.length) {
-          itemsHtml = '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('') + '</div>';
-        }
+      var hl = m && m.saLunch && m.saLunch.highlight;
+      if (hl) hi = '<div class="meal-hi"><span class="meal-hi-lbl">😋 오늘의 하이라이트</span>' + esc(hl) + '</div>';
+
+      function block(label, itemsHtml, cls) {
         return '<div class="meal-block' + (cls ? ' ' + cls : '') + '"><div class="meal-lbl"><span>' + label + '</span></div>'
           + (itemsHtml || '<span class="meal-blank">–</span>') + '</div>';
       }
-      var bHtml = menuBlock('아침', m.breakfast, 'meal-breakfast');
-      var dHtml = menuBlock('저녁', m.dinner, 'meal-dinner');
-      var lunchHtml;
-      if (m.lunch) {
-        var items = (m.lunch.items || []).map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('');
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 청계초 급식</span>'
-          + (m.lunch.kcal ? '<span class="ml-kcal">' + m.lunch.kcal + ' kcal</span>' : '')
-          + '</div><div class="meal-items">' + items + '</div></div>';
+      var bHtml = block('아침 · 공통', mealItemsHtml(m && m.breakfast), 'meal-breakfast');
+      var dHtml = block('저녁 · 공통', mealItemsHtml(m && m.dinner), 'meal-dinner');
+
+      var lunchHtml = '';
+      if (!m) {
+        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안 (열매반)</span></div>'
+          + '<div class="meal-nolunch">이 주 식단은 아직 없어요</div></div>';
+      } else if (m.off) {
+        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안 (열매반)</span></div>'
+          + '<div class="meal-tag ' + (m.offCls || 'holiday') + '">' + esc(m.off) + '</div>'
+          + '<div class="meal-nolunch">우준·수안 모두 휴원이에요</div></div>';
       } else {
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 청계초 급식</span></div>'
-          + '<div class="meal-tag ' + (m.tagCls || '') + '">' + esc(m.tag || '급식 없음') + '</div>'
-          + '<div class="meal-nolunch">오늘은 급식이 없어요</div></div>';
+        var sa = m.saLunch || {};
+        var wjItems = mealItemsHtml(m.wjLunch);
+        var saBadge = sa.badge ? '<span class="meal-badge' + (sa.badge.indexOf('방과후') >= 0 ? ' afterschool' : '') + '">' + esc(sa.badge) + '</span>' : '';
+        var saKcal = sa.kcal ? '<div class="meal-kcal">' + sa.kcal + ' kcal</div>' : '';
+        lunchHtml = '<div class="meal-lunch-split">'
+          + '<div class="meal-block meal-lunch meal-wj"><div class="meal-lbl"><span>우준 점심</span></div>' + (wjItems || '<span class="meal-blank">–</span>') + '</div>'
+          + '<div class="meal-block meal-lunch meal-sa"><div class="meal-lbl"><span>수안 점심 · 열매반</span>' + saBadge + '</div>'
+          + (mealItemsHtml(sa) || '<span class="meal-blank">–</span>') + saKcal + '</div>';
+        if (m.snack) {
+          lunchHtml += '<div class="meal-block meal-snack"><div class="meal-lbl"><span>수안 간식 · 열매반</span></div>' + mealItemsHtml(m.snack) + '</div>';
+        }
+        lunchHtml += '</div>';
       }
       card.innerHTML = head + hi + bHtml + lunchHtml + dHtml;
       grid.appendChild(card);
@@ -2199,6 +2396,13 @@
   document.getElementById('btnWkMonWed').addEventListener('click', function () { setWkMode('monwed', 'btnWkMonWed'); });
   document.getElementById('btnWkThuSat').addEventListener('click', function () { setWkMode('thusat', 'btnWkThuSat'); });
   document.getElementById('btnWkAll').addEventListener('click', function () { setWkMode('all', 'btnWkAll'); });
+  /* v7: 주간일정·식단 주 이동 버튼 */
+  document.getElementById('btnWkPrev').addEventListener('click', function () { setWeekOffset(-1); });
+  document.getElementById('btnWkNext').addEventListener('click', function () { setWeekOffset(1); });
+  document.getElementById('btnWkToday').addEventListener('click', function () { resetWeekOffset(); });
+  document.getElementById('btnMealPrev').addEventListener('click', function () { setWeekOffset(-1); });
+  document.getElementById('btnMealNext').addEventListener('click', function () { setWeekOffset(1); });
+  document.getElementById('btnMealToday').addEventListener('click', function () { resetWeekOffset(); });
 
   /* ---------- Add Task Modal ---------- */
   document.querySelectorAll('.add-inline-btn').forEach(function (btn) {
