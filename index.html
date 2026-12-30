@@ -721,7 +721,6 @@
   }
   .wk-table th.time-col { width: 62px; }
   .wk-table th.today-day { background: #2563EB; color: #FFFFFF; }
-  .wk-table th.fri-day { background: #DC2626; color: #FFFFFF; }
   .wk-table th.sub-wj { background: var(--wj-bg); color: var(--wj-deep); font-size: 12px; }
   .wk-table th.sub-sa { background: var(--sa-bg); color: var(--sa-deep); font-size: 12px; }
 
@@ -790,7 +789,6 @@
   .supply-empty { text-align: center; color: var(--ink-faint); font-size: 13px; font-weight: 800; padding: 12px 8px; background: rgba(255, 255, 255, 0.65); border-radius: 12px; border: 1.5px dashed var(--line); }
 
   /* ---- TAB 5: MEAL (🍽️ 이번 주 식단 · 청계초 급식) ---- */
-  .meal-note { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-faint); line-height: 1.45; }
   .meal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   @media (min-width: 720px) { .meal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1080px) { .meal-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -890,6 +888,212 @@
   .meal-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; white-space: nowrap; }
   .meal-badge.afterschool { background: #FCE7F3; color: #BE185D; }
   .meal-kcal { text-align: right; font-size: 11px; font-weight: 900; color: #EA580C; margin-top: 3px; }
+
+  /* ================= v8 대개편 ================= */
+  :root { --wk-h: 470px; }
+
+  /* 탭 이름: 할일 & 준비물 (3줄 라벨) */
+  .nav-btn .nl-multi { display: flex; flex-direction: column; align-items: center; line-height: 1.05; white-space: normal; }
+  .nav-btn .nl-multi .nl-amp { font-size: 0.8em; opacity: 0.9; }
+
+  /* ---- 홈: 아빠의 할일 ---- */
+  .sum-card.papa { border-color: var(--fm-line); background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 64px); }
+  .papa-list { display: flex; flex-direction: column; gap: 8px; }
+  .papa-sec { border: 1.5px solid var(--fm-line); background: rgba(255, 255, 255, 0.88); border-radius: 13px; padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .papa-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .papa-sec-name { font-size: 13px; font-weight: 900; color: var(--fm); }
+  .papa-sec-prog { font-size: 12px; font-weight: 900; color: var(--ink-soft); }
+  .papa-track { width: 100%; height: 7px; border-radius: 999px; background: #EDE9FE; overflow: hidden; }
+  .papa-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #A78BFA, #7C3AED); transition: width .3s ease; }
+  .papa-row { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 3px 6px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid #E8EEF5; cursor: pointer; }
+  .papa-row:active { transform: scale(0.98); }
+  .papa-row.done { background: #F5F3FF; border-color: #C4B5FD; }
+  .papa-box { width: 24px; height: 24px; border-radius: 8px; border: 2.5px solid #C4B5FD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #FFFFFF; flex-shrink: 0; }
+  .papa-row.done .papa-box { background: #7C3AED; border-color: #6D28D9; }
+  .papa-ico { font-size: 17px; line-height: 1; flex-shrink: 0; }
+  .papa-txt { flex: 1; font-size: 14px; font-weight: 800; line-height: 1.2; word-break: keep-all; }
+  .papa-row.done .papa-txt { text-decoration: line-through; color: #64748B; }
+  .papa-tag { font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: #EDE9FE; color: #6D28D9; white-space: nowrap; }
+  .papa-tag.late { background: #FEE2E2; color: #B91C1C; }
+  .papa-more { font-size: 11px; font-weight: 800; color: #B91C1C; padding-left: 2px; }
+  .papa-none { font-size: 12px; font-weight: 800; color: var(--ink-faint); padding: 2px 2px 1px; }
+
+  /* ---- 할일 & 준비물 탭: 준비물 위 / 할일 2열 그리드 ---- */
+  .kid-col .supply-sec { margin-top: 0; padding-top: 0; border-top: none; padding-bottom: 8px; border-bottom: 2px dashed var(--line); gap: 6px; }
+  .supply-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .supply-chip { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 12px 5px 8px; border-radius: 999px; border: 2px solid var(--line); background: #FFFFFF; cursor: pointer; }
+  .wj .supply-chip { border-color: var(--wj-line); background: #F8FBFF; }
+  .sa .supply-chip { border-color: var(--sa-line); background: #FFF8FA; }
+  .supply-chip.done { opacity: 0.78; }
+  .supply-chip.done .t-text { text-decoration: line-through; color: #64748B; }
+  .supply-chip .heart-chk, .supply-chip .chk-box { width: 30px; height: 30px; flex-shrink: 0; }
+  .supply-chip .heart-chk svg { width: 26px; height: 26px; }
+  .supply-chip .chk-box svg { width: 17px; height: 17px; }
+  .supply-chip .t-icon { font-size: 20px; }
+  .supply-chip .t-text { font-size: 16px; line-height: 1.15; }
+  .task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .task-grid .task-row { min-height: 50px; padding: 6px 9px; gap: 7px; border-radius: 14px; }
+  .task-grid .task-row .heart-chk { width: 30px; height: 30px; }
+  .task-grid .task-row .heart-chk svg { width: 28px; height: 28px; }
+  .task-grid .task-row .chk-box { width: 28px; height: 28px; }
+  .task-grid .task-row .chk-box svg { width: 17px; height: 17px; }
+  .task-grid .task-row .t-icon { font-size: 20px; }
+  .task-grid .task-row .t-text { font-size: 17px; line-height: 1.2; }
+  .task-grid .task-row .del-btn { min-width: 32px; min-height: 32px; }
+  .kid-col { gap: 9px; }
+  .kid-col .celebrate-mini { padding: 6px 10px; font-size: 15px; }
+  .kid-col .month-mini-row { padding: 5px 10px; font-size: 12px; }
+
+  /* ---- 달성 탭: 연속 달성 불꽃 배지 ---- */
+  .ach-kids-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  @media (min-width: 720px) { .ach-kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ach-hero { display: flex; gap: 12px; align-items: stretch; }
+  .ach-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .ach-side .ach-stats { margin-bottom: 0; }
+  .ach-hero .heatmap { gap: 3px; margin-top: 0; }
+  .ach-hero .hm-dow { font-size: 10px; padding: 0; }
+  .ach-hero .hm-cell { aspect-ratio: auto; height: 22px; font-size: 10px; border-radius: 6px; }
+  .flame-badge { position: relative; width: 136px; flex-shrink: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px 8px; border: 3px solid #CBD5E1; background: linear-gradient(160deg, #F8FAFC, #E2E8F0); color: #475569; overflow: hidden; }
+  .flame-badge .fb-flame { font-size: 34px; line-height: 1; filter: grayscale(1); opacity: 0.4; }
+  .flame-badge .fb-days { font-size: 32px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+  .flame-badge .fb-days small { font-size: 14px; margin-left: 1px; }
+  .flame-badge .fb-tier { font-size: 10.5px; font-weight: 900; margin-top: 4px; text-align: center; word-break: keep-all; line-height: 1.15; padding: 0 2px; }
+  .flame-badge .fb-spark { position: absolute; font-size: 13px; opacity: 0; color: #FFF7C2; text-shadow: 0 0 8px #FDE047; pointer-events: none; }
+  .flame-badge.flame-1 { border-color: #FDBA74; background: linear-gradient(160deg, #FFF7ED, #FED7AA); color: #9A3412; }
+  .flame-badge.flame-1 .fb-flame { filter: none; opacity: 1; }
+  .flame-badge.flame-2 { border-color: #FB923C; background: linear-gradient(160deg, #FFEDD5, #FDBA74 55%, #F97316); color: #7C2D12; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35); }
+  .flame-badge.flame-2 .fb-flame { filter: none; opacity: 1; animation: fbPulse 1.8s ease-in-out infinite; }
+  .flame-badge.flame-3 { border-color: #F59E0B; background: linear-gradient(160deg, #FEF3C7, #FBBF24 45%, #F97316); color: #7C2D12; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.5); }
+  .flame-badge.flame-3 .fb-flame { filter: none; opacity: 1; animation: fbPulse 1.4s ease-in-out infinite; }
+  .flame-badge.flame-4 { border-color: #FDE68A; background: linear-gradient(135deg, #F97316, #EF4444 40%, #A855F7 75%, #3B82F6); color: #FFFFFF; box-shadow: 0 8px 26px rgba(168, 85, 247, 0.45); }
+  .flame-badge.flame-4 .fb-flame { filter: none; opacity: 1; animation: fbPulse 1.1s ease-in-out infinite; }
+  .flame-badge.flame-5 { border-color: #FEF08A; background: linear-gradient(135deg, #FDE047, #F97316 30%, #EF4444 55%, #8B5CF6 80%, #06B6D4); color: #FFFFFF; box-shadow: 0 10px 30px rgba(236, 72, 153, 0.55); }
+  .flame-badge.flame-5 .fb-flame { filter: none; opacity: 1; animation: fbPulse 0.9s ease-in-out infinite; }
+  .flame-badge.flame-2 .fb-spark.s1, .flame-badge.flame-3 .fb-spark.s1, .flame-badge.flame-4 .fb-spark.s1, .flame-badge.flame-5 .fb-spark.s1 { opacity: 1; animation: fbTwinkle 1.6s ease-in-out infinite; top: 8px; left: 12px; }
+  .flame-badge.flame-2 .fb-spark.s2, .flame-badge.flame-3 .fb-spark.s2, .flame-badge.flame-4 .fb-spark.s2, .flame-badge.flame-5 .fb-spark.s2 { opacity: 1; animation: fbTwinkle 1.6s 0.5s ease-in-out infinite; top: 12px; right: 12px; }
+  .flame-badge.flame-3 .fb-spark.s3, .flame-badge.flame-4 .fb-spark.s3, .flame-badge.flame-5 .fb-spark.s3 { opacity: 1; animation: fbTwinkle 1.3s 0.9s ease-in-out infinite; bottom: 16px; right: 10px; font-size: 10px; }
+  @keyframes fbPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18) rotate(-3deg); } }
+  @keyframes fbTwinkle { 0%, 100% { transform: scale(0.7); opacity: 0.35; } 50% { transform: scale(1.25); opacity: 1; } }
+
+  /* ---- 달성 탭: 스티커판 · 보상 · 아빠 달성률 · TOP 3 ---- */
+  .ach-mid-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .ach-mid-grid { grid-template-columns: minmax(0, 1fr); } }
+  .sticker-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .sticker-cell { position: relative; border-radius: 16px; border: 2px dashed #CBD5E1; background: #F8FAFC; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 4px 4px; min-height: 76px; }
+  .sticker-cell .sc-dow { font-size: 13px; font-weight: 900; color: var(--ink-soft); }
+  .sticker-cell .sc-date { font-size: 10px; font-weight: 800; color: var(--ink-faint); }
+  .sticker-cell .sc-star { font-size: 30px; line-height: 1.1; color: #CBD5E1; }
+  .sticker-cell .sc-pct { font-size: 10px; font-weight: 900; color: var(--ink-faint); }
+  .sticker-cell.today { border-color: #60A5FA; background: #EFF6FF; }
+  .sticker-cell.earned { border: 2px solid #F59E0B; background: linear-gradient(160deg, #FFFBEB, #FDE68A); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+  .sticker-cell.earned .sc-star { color: #F59E0B; text-shadow: 0 0 10px rgba(245, 158, 11, 0.55); animation: starPop 0.6s ease; }
+  .sticker-cell.earned .sc-pct { color: #92400E; }
+  .sticker-cell.future { opacity: 0.55; }
+  @keyframes starPop { 0% { transform: scale(0.3) rotate(-30deg); } 70% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1); } }
+  .sticker-note { margin-top: 7px; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+  .reward-box { margin-top: 7px; display: flex; align-items: center; gap: 8px; border-radius: 14px; border: 2px solid #FCD34D; background: #FFFBEB; padding: 6px 10px; }
+  .reward-lbl { font-size: 14px; font-weight: 900; color: #92400E; white-space: nowrap; }
+  .reward-input { flex: 1; min-width: 0; min-height: 36px; border-radius: 10px; border: 1.5px solid #FDE68A; background: #FFFFFF; padding: 0 10px; font-size: 15px; font-weight: 800; color: var(--ink); font-family: inherit; }
+  .reward-win { display: none; font-size: 13px; font-weight: 900; color: #B45309; white-space: nowrap; }
+  .reward-box.won { border-color: #F59E0B; background: linear-gradient(90deg, #FEF3C7, #FDE68A, #FEF3C7); animation: rewardGlow 1.5s ease-in-out infinite; }
+  .reward-box.won .reward-win { display: inline-block; animation: fbTwinkle 1s ease-in-out infinite; }
+  @keyframes rewardGlow { 0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 0 14px rgba(245, 158, 11, 0.4); } 50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.4), 0 0 30px rgba(245, 158, 11, 0.85); } }
+
+  .papa-rate-list { display: flex; flex-direction: column; gap: 10px; }
+  .papa-rate-row .pr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 900; color: var(--ink-soft); margin-bottom: 4px; }
+  .papa-rate-row .pr-name { color: var(--fm); }
+  .papa-rate-row .pr-val { color: var(--ink); }
+  .papa-rate-row .pr-track { width: 100%; height: 14px; border-radius: 999px; background: #EDE9FE; overflow: hidden; }
+  .papa-rate-row .pr-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #C4B5FD 0%, #7C3AED 100%); transition: width .3s ease; }
+  .papa-rate-row .pr-fill.pr-b { background: linear-gradient(90deg, #93C5FD 0%, #4F46E5 100%); }
+  .papa-rate-row .pr-fill.pr-m { background: linear-gradient(90deg, #F9A8D4 0%, #DB2777 100%); }
+
+  .missed-list { display: flex; flex-direction: column; gap: 7px; }
+  .missed-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; background: var(--card-soft); border: 1.5px solid var(--line); font-size: 14px; font-weight: 800; }
+  .missed-rank { width: 22px; height: 22px; border-radius: 50%; background: #E2E8F0; color: #475569; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .missed-who { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .missed-who.wj { background: var(--wj-bg); color: var(--wj-deep); }
+  .missed-who.sa { background: var(--sa-bg); color: var(--sa-deep); }
+  .missed-ico { font-size: 18px; line-height: 1; }
+  .missed-txt { flex: 1; min-width: 0; word-break: keep-all; }
+  .missed-bar { width: 110px; height: 10px; border-radius: 999px; background: #E2E8F0; overflow: hidden; flex-shrink: 0; }
+  .missed-fill { display: block; height: 100%; border-radius: 999px; background: #94A3B8; }
+  .missed-fill.wj { background: linear-gradient(90deg, #93C5FD, #3B82F6); }
+  .missed-fill.sa { background: linear-gradient(90deg, #F9A8D4, #EC4899); }
+  .missed-pct { font-size: 12px; font-weight: 900; color: var(--ink-soft); min-width: 78px; text-align: right; white-space: nowrap; }
+  .missed-empty { text-align: center; font-size: 13px; font-weight: 800; color: var(--ink-faint); padding: 14px 6px; background: var(--card-soft); border-radius: 12px; border: 1.5px dashed var(--line); }
+
+  /* ---- 주간일정: 구글 캘린더형 시간 비례 막대 ---- */
+  .wk-table.wk-cal { min-width: 0; border-spacing: 5px; }
+  .wk-table.wk-cal th.time-col { width: 52px; }
+  .wk-table.wk-cal td.wk-time-col { height: var(--wk-h); width: 52px; padding: 0; background: transparent; border: none; vertical-align: top; }
+  .wk-time-inner { position: relative; height: var(--wk-h); }
+  .wk-hlbl { position: absolute; right: 4px; transform: translateY(-50%); font-size: 11px; font-weight: 900; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .wk-table.wk-cal td.wk-day-td { height: var(--wk-h); padding: 0; background: transparent; border: none; vertical-align: top; border-radius: 12px; }
+  .wk-day-inner { position: relative; height: var(--wk-h); border-radius: 12px; background: #F8FAFC; border: 1.5px solid #E8EEF5; overflow: hidden; }
+  .wk-hline { position: absolute; left: 0; right: 0; height: 1px; background: #E2E8F0; pointer-events: none; }
+  .wk-nowline { position: absolute; left: 0; right: 0; height: 2.5px; background: #EF4444; z-index: 8; pointer-events: none; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35); }
+  .wk-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 0 3px; }
+  .wk-col { position: relative; height: 100%; }
+  .wk-col-wj { border-right: 1px dashed #E2E8F0; }
+  .wk-ev { position: absolute; left: 0; right: 0; border-radius: 7px; border: 1.5px solid #CBD5E1; background: #FFFFFF; padding: 3px 3px 2px; text-align: center; font-size: 11px; font-weight: 800; line-height: 1.12; color: var(--ink); overflow: hidden; word-break: keep-all; }
+  .wk-ev .wk-ev-t { display: block; font-size: 11.5px; font-weight: 900; line-height: 1.15; }
+  .wk-ev .wk-ev-time { display: block; font-size: 9.5px; font-weight: 800; opacity: 0.8; margin-top: 1px; white-space: nowrap; }
+  .wk-ev.evt-wj { background: var(--wj-bg); border-color: var(--wj-line); color: var(--wj-deep); }
+  .wk-ev.evt-sa { background: var(--sa-bg); border-color: var(--sa-line); color: var(--sa-deep); }
+  .wk-ev.evt-common { background: #D1FAE5; border-color: #34D399; color: #065F46; }
+  .wk-ev.evt-party { background: #FEF08A; border-color: #F59E0B; color: #78350F; }
+  .wk-ev.evt-off { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
+  .wk-ev.evt-xmas { background: linear-gradient(135deg, #FEE2E2 0%, #DCFCE7 100%); border-color: #EF4444; color: #991B1B; }
+  .wk-ev.evt-camp { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border-color: #D97706; color: #78350F; }
+  .wk-ev.mini { min-height: 15px; padding: 0 2px; display: flex; align-items: center; justify-content: center; z-index: 5; overflow: visible; white-space: nowrap; border-radius: 6px; }
+  .wk-ev.mini .wk-ev-t { font-size: 9.5px; font-weight: 900; line-height: 1.1; }
+  .wk-ev.now-slot { outline: 2.5px solid #1D4ED8; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); z-index: 7; }
+  .wk-ev .wk-spec, .wk-ev .wk-spec-sub, .wk-ev .wk-evt, .wk-ev .wk-gym { display: block; color: inherit; }
+  .wk-ev .wk-spec { font-size: 10.5px; font-weight: 900; margin-top: 2px; }
+  .wk-ev .wk-spec-sub { font-size: 9.5px; font-weight: 800; margin-top: 1px; opacity: 0.92; }
+  .wk-ev .wk-evt { margin-top: 3px; padding: 1px 2px; border-radius: 6px; background: #FDE68A; border: 1px solid #F59E0B; color: #78350F; font-size: 10px; font-weight: 900; }
+  .wk-ev .wk-gym { margin-top: 2px; font-size: 9.5px; font-weight: 900; color: #0F766E; }
+  .wk-table.wk-cal td.wk-hol-td { height: var(--wk-h); padding: 0; background: linear-gradient(180deg, #FEE2E2 0%, #FECACA 100%); border: 2px solid #FCA5A5; border-radius: 12px; }
+  .wk-hol-in { height: var(--wk-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .wk-hol-big { font-size: 30px; font-weight: 900; color: #991B1B; letter-spacing: 0.08em; }
+  .wk-hol-name { font-size: 13px; font-weight: 900; color: #B91C1C; }
+  .wk-table.wk-cal td.wk-big-td { height: var(--wk-h); }
+
+  /* ---- 식단 탭: 아침 / 점심(우준|수안) / 간식 / 저녁 ---- */
+  .meal-grid { gap: 8px; }
+  .meal-card { padding: 9px 9px 9px; gap: 6px; }
+  .meal-day-head { margin-bottom: 1px; }
+  .meal-dow { font-size: 17px; }
+  .meal-hi { padding: 5px 6px; font-size: 13px; }
+  .meal-hi-lbl { font-size: 9px; margin-bottom: 1px; }
+  .meal-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .meal-line-lbl { flex: 0 0 32px; font-size: 12px; font-weight: 900; color: var(--ink-soft); display: flex; flex-direction: column; line-height: 1.1; }
+  .meal-line-lbl small { font-size: 9px; font-weight: 800; color: var(--ink-faint); }
+  .meal-line-box { flex: 1; min-width: 0; min-height: 28px; border-radius: 9px; border: 1.5px solid var(--line); background: #F8FAFC; padding: 3px 7px; display: flex; align-items: center; }
+  .meal-line-box .meal-items { flex-direction: row; flex-wrap: wrap; gap: 2px 8px; }
+  .meal-line-box .meal-item { font-size: 12px; }
+  .meal-breakfast .meal-line-lbl { color: #B45309; }
+  .meal-breakfast .meal-line-box { background: #FFFBEB; border-color: #FDE68A; }
+  .meal-dinner .meal-line-lbl { color: #C2410C; }
+  .meal-dinner .meal-line-box { background: #FFF7ED; border-color: #FED7AA; }
+  .meal-sec-head { font-size: 12px; font-weight: 900; color: #0369A1; display: flex; align-items: center; gap: 5px; }
+  .meal-sec-head::after { content: ''; flex: 1; height: 1.5px; background: #BAE6FD; border-radius: 2px; }
+  .meal-lunch2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
+  .meal-lcol { min-width: 0; border-radius: 10px; border: 1.5px solid var(--line); padding: 4px 5px 5px; display: flex; flex-direction: column; gap: 3px; }
+  .meal-lcol.meal-wj { background: #F8FAFC; border-color: var(--line); }
+  .meal-lcol.meal-sa { background: #F0F9FF; border-color: #BAE6FD; }
+  .meal-lcol .ml-head { display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 10.5px; font-weight: 900; color: var(--ink-soft); flex-wrap: wrap; }
+  .meal-lcol .meal-item { font-size: 11.5px; line-height: 1.22; }
+  .meal-lcol .meal-kcal { font-size: 10px; margin-top: 1px; }
+  .meal-lcol.meal-wj .meal-line-box { border: none; background: transparent; padding: 0; min-height: 0; }
+  .meal-lcol .meal-badge { font-size: 9px; padding: 1px 5px; }
+  .meal-snack-box { border-radius: 10px; border: 1.5px solid #F0ABFC; background: #FDF4FF; padding: 4px 7px 5px; }
+  .meal-snack-head { font-size: 10.5px; font-weight: 900; color: #A21CAF; margin-bottom: 2px; justify-content: flex-start; gap: 4px; }
+  .meal-snack-head small { font-size: 9px; color: var(--ink-faint); }
+  .meal-snack-box .meal-item { font-size: 11px; line-height: 1.2; }
+  .meal-tag { min-height: 46px; font-size: 18px; }
+  .meal-nolunch { margin-top: 1px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -903,7 +1107,7 @@
       </button>
       <button type="button" class="nav-btn" data-tab="todo" role="tab" aria-selected="false">
         <span class="ni">💙</span>
-        <span class="nl">할일</span>
+        <span class="nl nl-multi">할일<span class="nl-amp">&amp;</span>준비물</span>
       </button>
       <button type="button" class="nav-btn" data-tab="ach" role="tab" aria-selected="false">
         <span class="ni">🏆</span>
@@ -1021,12 +1225,12 @@
 
       <!-- Today Plan Row -->
       <div class="plan-grid">
-        <div class="card sum-card fm">
+        <div class="card sum-card papa">
           <div class="card-head">
-            <h2 class="card-title">💜 Family Plan</h2>
-            <span class="chip" id="homeFmChip">오늘</span>
+            <h2 class="card-title">💜 아빠의 할일</h2>
+            <span class="chip" style="background:var(--fm-bg);color:var(--fm);" id="homePapaChip">오늘</span>
           </div>
-          <div class="sum-list" id="homeFmList"></div>
+          <div class="papa-list" id="homePapaList"></div>
         </div>
         <div class="card sum-card wj">
           <div class="card-head">
@@ -1052,7 +1256,7 @@
         </div>
         <div class="tmr-key-grid">
           <div class="tk-item">
-            <span class="tk-lbl fm">Family</span>
+            <span class="tk-lbl fm">아빠</span>
             <span class="tk-val" id="tkFm">별도 가족 일정 없음</span>
           </div>
           <div class="tk-item">
@@ -1068,7 +1272,7 @@
     </section>
 
     <!-- 2. TODO TAB (Blue/Pink Hearts!) -->
-    <section class="tab-view" id="tab-todo" aria-label="할일">
+    <section class="tab-view" id="tab-todo" aria-label="할일 &amp; 준비물">
       <div class="kid-board-grid">
         <div class="card kid-col wj">
           <div class="kid-head">
@@ -1084,16 +1288,16 @@
             <span id="wjMonthVal">0%</span>
           </div>
           <div class="celebrate-mini" id="wjCelebrate">🎉 우준이 오늘 할 일 다 했어요! 최고!</div>
-          <div class="task-list" id="wjTaskList"></div>
-          <button type="button" class="add-inline-btn" data-add-kid="우준">+ 우준 할 일 추가</button>
-          <div class="lock-notice">추가·삭제는 부모님 PIN 잠금 해제 후 가능해요</div>
           <div class="supply-sec" id="wjSupplySec">
             <div class="supply-head">
               <span class="supply-title">🎒 오늘의 준비물</span>
               <span class="supply-sub" id="wjSupplySub"></span>
             </div>
-            <div class="task-list supply-list" id="wjSupplyList"></div>
+            <div class="supply-chips" id="wjSupplyList"></div>
           </div>
+          <div class="task-list task-grid" id="wjTaskList"></div>
+          <button type="button" class="add-inline-btn" data-add-kid="우준">+ 우준 할 일 추가</button>
+          <div class="lock-notice">추가·삭제는 부모님 PIN 잠금 해제 후 가능해요</div>
         </div>
 
         <div class="card kid-col sa">
@@ -1110,48 +1314,98 @@
             <span id="saMonthVal">0%</span>
           </div>
           <div class="celebrate-mini" id="saCelebrate">🎉 수안이 오늘 할 일 다 했어요! 최고!</div>
-          <div class="task-list" id="saTaskList"></div>
-          <button type="button" class="add-inline-btn" data-add-kid="수안">+ 수안 할 일 추가</button>
-          <div class="lock-notice">추가·삭제는 부모님 PIN 잠금 해제 후 가능해요</div>
           <div class="supply-sec" id="saSupplySec">
             <div class="supply-head">
               <span class="supply-title">🎒 오늘의 준비물</span>
               <span class="supply-sub" id="saSupplySub"></span>
             </div>
-            <div class="task-list supply-list" id="saSupplyList"></div>
+            <div class="supply-chips" id="saSupplyList"></div>
           </div>
+          <div class="task-list task-grid" id="saTaskList"></div>
+          <button type="button" class="add-inline-btn" data-add-kid="수안">+ 수안 할 일 추가</button>
+          <div class="lock-notice">추가·삭제는 부모님 PIN 잠금 해제 후 가능해요</div>
         </div>
       </div>
     </section>
 
     <!-- 3. ACHIEVEMENT TAB -->
     <section class="tab-view" id="tab-ach" aria-label="달성">
-      <div class="ach-grid">
-        <div class="card">
+      <div class="ach-kids-grid">
+        <div class="card ach-kid wj">
           <div class="card-head">
             <h2 class="card-title">💙 우준 달성 현황</h2>
             <span class="chip" style="background:var(--wj-bg);color:var(--wj-deep);" id="achWjMonth">12월</span>
           </div>
-          <div class="ach-stats">
-            <div class="stat-tile"><div class="st-val" id="achWjRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
-            <div class="stat-tile"><div class="st-val" id="achWjStreak">0일</div><div class="st-lbl">연속 달성</div></div>
-            <div class="stat-tile"><div class="st-val" id="achWjDays">0일</div><div class="st-lbl">체크한 날</div></div>
+          <div class="ach-hero">
+            <div class="flame-badge flame-0" id="achWjFlame">
+              <span class="fb-spark s1">✦</span><span class="fb-spark s2">✦</span><span class="fb-spark s3">✦</span>
+              <div class="fb-flame">🔥</div>
+              <div class="fb-days"><span id="achWjStreak">0</span><small>일</small></div>
+              <div class="fb-tier" id="achWjTier">불꽃 피우기</div>
+            </div>
+            <div class="ach-side">
+              <div class="ach-stats">
+                <div class="stat-tile"><div class="st-val" id="achWjRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
+                <div class="stat-tile"><div class="st-val" id="achWjDays">0일</div><div class="st-lbl">체크한 날</div></div>
+              </div>
+              <div class="heatmap" id="hmWj"></div>
+            </div>
           </div>
-          <div class="heatmap" id="hmWj"></div>
         </div>
 
-        <div class="card sa-hm">
+        <div class="card ach-kid sa sa-hm">
           <div class="card-head">
             <h2 class="card-title">💗 수안 달성 현황</h2>
             <span class="chip" style="background:var(--sa-bg);color:var(--sa-deep);" id="achSaMonth">12월</span>
           </div>
-          <div class="ach-stats">
-            <div class="stat-tile"><div class="st-val" id="achSaRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
-            <div class="stat-tile"><div class="st-val" id="achSaStreak">0일</div><div class="st-lbl">연속 달성</div></div>
-            <div class="stat-tile"><div class="st-val" id="achSaDays">0일</div><div class="st-lbl">체크한 날</div></div>
+          <div class="ach-hero">
+            <div class="flame-badge flame-0" id="achSaFlame">
+              <span class="fb-spark s1">✦</span><span class="fb-spark s2">✦</span><span class="fb-spark s3">✦</span>
+              <div class="fb-flame">🔥</div>
+              <div class="fb-days"><span id="achSaStreak">0</span><small>일</small></div>
+              <div class="fb-tier" id="achSaTier">불꽃 피우기</div>
+            </div>
+            <div class="ach-side">
+              <div class="ach-stats">
+                <div class="stat-tile"><div class="st-val" id="achSaRate">0%</div><div class="st-lbl">이번 달 달성률</div></div>
+                <div class="stat-tile"><div class="st-val" id="achSaDays">0일</div><div class="st-lbl">체크한 날</div></div>
+              </div>
+              <div class="heatmap" id="hmSa"></div>
+            </div>
           </div>
-          <div class="heatmap" id="hmSa"></div>
         </div>
+      </div>
+
+      <div class="ach-mid-grid">
+        <div class="card sticker-card">
+          <div class="card-head">
+            <h2 class="card-title">⭐ 주간 칭찬 스티커판</h2>
+            <span class="chip" id="stickerWeekChip">12/28 ~ 1/1</span>
+          </div>
+          <div class="sticker-row" id="stickerRow"></div>
+          <div class="sticker-note">평일(월~금) 하루 <b>80% 이상</b> 달성하면 별 스티커 1장! 5장을 모으면 보상!</div>
+          <div class="reward-box" id="rewardBox">
+            <span class="reward-lbl">🎁 보상</span>
+            <input type="text" id="rewardInput" class="reward-input" maxlength="60" placeholder="보상 문구를 적어주세요" value="토요일에 먹고싶은거 하나먹기 쿠폰">
+            <span class="reward-win" id="rewardWin">🎉 5장 완성! 보상 획득!</span>
+          </div>
+        </div>
+
+        <div class="card papa-rate-card">
+          <div class="card-head">
+            <h2 class="card-title">💜 아빠의 할일 달성률</h2>
+            <span class="chip" style="background:var(--fm-bg);color:var(--fm);" id="papaRateChip">이번 주</span>
+          </div>
+          <div class="papa-rate-list" id="papaRateList"></div>
+        </div>
+      </div>
+
+      <div class="card missed-card">
+        <div class="card-head">
+          <h2 class="card-title">🕳️ 자주 빼먹는 할일 TOP 3</h2>
+          <span class="chip" id="missedChip">이번 주</span>
+        </div>
+        <div class="missed-list" id="missedList"></div>
       </div>
     </section>
 
@@ -1159,7 +1413,7 @@
     <section class="tab-view" id="tab-week" aria-label="주간일정">
       <div class="card">
         <div class="wk-toolbar">
-          <h2 class="card-title">📅 주간 일정표 (우준 / 수안 나란히)</h2>
+          <h2 class="card-title">📅 주간 일정표</h2>
           <div class="day-toggle">
             <button type="button" class="day-chip" id="btnWkMonWed">월·화·수</button>
             <button type="button" class="day-chip" id="btnWkThuSat">목·금</button>
@@ -1172,7 +1426,6 @@
           <button type="button" class="wk-nav-btn" id="btnWkNext">다음 주 ›</button>
           <button type="button" class="wk-nav-btn wk-today-btn active" id="btnWkToday">이번 주</button>
         </div>
-        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">‹ 이전 주 / 다음 주 › 로 주를 옮겨 볼 수 있어요. 현재 요일·시간 칸만 진하게 표시돼요. 🌰 수안은 특성화 프로그램·체험·휴원일이 자동으로 표시되고, 목요일은 체육 활동 날(편한 바지)이에요. 일정 변경은 휴대폰 피클에서 말씀해 주세요!</p>
         <div class="wk-scroll">
           <table class="wk-table" id="wkTable"></table>
         </div>
@@ -1191,7 +1444,6 @@
           <button type="button" class="wk-nav-btn" id="btnMealNext">다음 주 ›</button>
           <button type="button" class="wk-nav-btn wk-today-btn active" id="btnMealToday">이번 주</button>
         </div>
-        <p class="meal-note">점심은 <b>우준</b>·<b>수안</b> 따로, 아침·저녁은 공통이에요. 12/28~12/29 수안 점심은 청계초 병설유치원 급식, 12/30부터는 수안 겨울방학 방과후과정 급식·간식이에요. (우준 점심과 아침·저녁은 지원님이 알려 주시면 채워져요.)</p>
         <div class="meal-grid" id="mealGrid"></div>
       </div>
     </section>
@@ -1265,27 +1517,167 @@
   var DEFAULT_LOC = { name: '경기도 과천시', lat: 37.4292, lon: 126.9874 };
   var ICONS = ['⚖️', '💊', '✏️', '📚', '🪥', '🎒', '🍽️', '🛏️', '🧹', '💧', '👕', '🧸', '🛁', '🏃', '🎵', '🥛', '👟', '⭐'];
   var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
-  var WK_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+  var WK_START = 8.5, WK_END = 17.5; // v8 주간일정 표시 시간 범위 (08:30~17:30), 그 주 일정에 맞춰 늘어나요
 
-  /* Pre-loaded tasks (v7.1) — 시간 순서대로 */
+  /* Pre-loaded tasks (v8) — 요일 조건(days: 0=일 … 6=토, 없으면 매일) · 시간 순서대로 */
   var DEFAULT_TASKS = [
+    /* 우준 — 매일 아침 */
     { id: 'wj_1', icon: '💧', text: '물마시기(아침!)', member: '우준' },
     { id: 'wj_2', icon: '🪥', text: '양치하기(아침)', member: '우준' },
     { id: 'wj_3', icon: '💋', text: '립밤바르기(아침)', member: '우준' },
     { id: 'wj_4', icon: '🪥', text: '양치하기(점심)', member: '우준' },
     { id: 'wj_5', icon: '💋', text: '립밤바르기(점심)', member: '우준' },
-    { id: 'wj_6', icon: '✏️', text: '숙제하기', member: '우준' },
-    { id: 'wj_7', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
-    { id: 'wj_8', icon: '💋', text: '립밤바르기(저녁)', member: '우준' },
+    /* 우준 — 요일별 (점심~저녁 사이) */
+    { id: 'wj_6', icon: '📚', text: '씽크빅 숙제', member: '우준', days: [2, 3, 4] },
+    { id: 'wj_7', icon: '✏️', text: '재활 숙제', member: '우준', days: [1, 4] },
+    { id: 'wj_8', icon: '🏃', text: '아빠와 재활', member: '우준', days: [5] },
+    { id: 'wj_9', icon: '📖', text: '아빠숙제하기', member: '우준', days: [1, 2, 3, 4, 5] },
+    /* 우준 — 매일 저녁 */
+    { id: 'wj_10', icon: '📚', text: '소리내어 책한권읽기', member: '우준' },
+    { id: 'wj_11', icon: '🪥', text: '양치하기(저녁)', member: '우준' },
+    { id: 'wj_12', icon: '💋', text: '립밤바르기(저녁)', member: '우준' },
+    /* 수안 — 매일 아침 */
     { id: 'sa_1', icon: '💧', text: '물마시기(아침!)', member: '수안' },
     { id: 'sa_2', icon: '🥛', text: '냉장고에서 유산균꺼내먹기', member: '수안' },
     { id: 'sa_3', icon: '🪥', text: '양치하기(아침)', member: '수안' },
     { id: 'sa_4', icon: '💋', text: '립밤바르기(아침)', member: '수안' },
     { id: 'sa_5', icon: '💋', text: '립밤바르기(점심)', member: '수안' },
-    { id: 'sa_6', icon: '✏️', text: '숙제하기', member: '수안' },
-    { id: 'sa_7', icon: '🪥', text: '양치하기(저녁)', member: '수안' },
-    { id: 'sa_8', icon: '💋', text: '립밤바르기(저녁)', member: '수안' }
+    /* 수안 — 요일별 (점심~저녁 사이) */
+    { id: 'sa_6', icon: '📚', text: '씽크빅 숙제하기', member: '수안', days: [1, 2, 3, 4] },
+    { id: 'sa_7', icon: '📖', text: '아빠숙제하기', member: '수안', days: [1, 2, 3, 4, 5] },
+    /* 수안 — 매일 저녁 */
+    { id: 'sa_8', icon: '🪥', text: '양치하기(저녁)', member: '수안' },
+    { id: 'sa_9', icon: '💋', text: '립밤바르기(저녁)', member: '수안' }
   ];
+
+  /* 💜 아빠의 할일 (v8) — 주 단위 5 / 2주 단위 6 / 한달 단위 7
+     주기(주·2주·한달)마다 시드 기반 의사랜덤으로 그 주기의 날짜들에 중복 없이 분산 배정해요.
+     같은 날 새로고침해도 배정은 바뀌지 않아요 (periodKey + cycle 로 시드가 고정). */
+  var PAPA_CHORES = {
+    w: { label: '주 단위', unit: '이번 주', items: [
+      { id: 'w1', icon: '🛏️', text: '베개커버 세탁' },
+      { id: 'w2', icon: '🚿', text: '안방 화장실 청소' },
+      { id: 'w3', icon: '🚽', text: '거실 화장실 청소' },
+      { id: 'w4', icon: '🧺', text: '세탁기 건조기 청소' },
+      { id: 'w5', icon: '👟', text: '신발장 청소' }
+    ] },
+    b: { label: '2주 단위', unit: '이번 2주', items: [
+      { id: 'b1', icon: '🛌', text: '이불 빨래' },
+      { id: 'b2', icon: '🧽', text: '매트 빨래' },
+      { id: 'b3', icon: '🧱', text: '레고 먼지 털기' },
+      { id: 'b4', icon: '👕', text: '옷정리(아이들)' },
+      { id: 'b5', icon: '🧊', text: '냉장고 정리' },
+      { id: 'b6', icon: '🧹', text: '바닥 스팀청소' }
+    ] },
+    m: { label: '한달 단위', unit: '이번 달', items: [
+      { id: 'm1', icon: '📦', text: '팬트리 정리' },
+      { id: 'm2', icon: '🌀', text: '실링팬 청소' },
+      { id: 'm3', icon: '💨', text: '환풍기 청소' },
+      { id: 'm4', icon: '🍪', text: '과자상자 정리' },
+      { id: 'm5', icon: '🛏️', text: '침대 밑 청소' },
+      { id: 'm6', icon: '🪟', text: '창틀 청소' },
+      { id: 'm7', icon: '🌬️', text: '공기청정기 필터청소' }
+    ] }
+  };
+  var PAPA_CYCLES = ['w', 'b', 'm'];
+  var PAPA_BIWEEK_ANCHOR = '2026-12-28'; // 2주 단위 기준 월요일
+  var DEFAULT_REWARD = '토요일에 먹고싶은거 하나먹기 쿠폰';
+
+  function papaMondayOf(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dow = x.getDay();
+    x.setDate(x.getDate() + (dow === 0 ? -6 : 1 - dow));
+    return x;
+  }
+  function papaPeriodOf(cycle, d) {
+    var day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (cycle === 'w') {
+      var mon = papaMondayOf(day);
+      return { key: keyOf(mon), idx: Math.round((day - mon) / 86400000), len: 7, start: mon };
+    }
+    if (cycle === 'b') {
+      var mon2 = papaMondayOf(day);
+      var ap = PAPA_BIWEEK_ANCHOR.split('-');
+      var anchor = new Date(Number(ap[0]), Number(ap[1]) - 1, Number(ap[2]));
+      var diff = Math.round((mon2 - anchor) / 86400000);
+      var bi = Math.floor(diff / 14);
+      var start = addDays(anchor, bi * 14);
+      return { key: keyOf(start), idx: Math.round((day - start) / 86400000), len: 14, start: start };
+    }
+    var first = new Date(day.getFullYear(), day.getMonth(), 1);
+    return { key: first.getFullYear() + '-' + pad2(first.getMonth() + 1), idx: day.getDate() - 1, len: new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate(), start: first };
+  }
+  /* 결정론적 시드 해시 + PRNG (mulberry32) */
+  function papaHash(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function papaRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* 한 주기(periodKey) 안에서 날짜 인덱스(0..len-1) → 배정된 집안일.
+     집안일 순서를 시드로 섞은 뒤, 주기를 n등분한 칸마다 하루씩 골라 중복 없이 고르게 분산해요. */
+  function papaAssignment(cycle, periodKey, len) {
+    var cfg = PAPA_CHORES[cycle];
+    var n = cfg.items.length;
+    var rng = papaRng(papaHash('papa-chore|' + cycle + '|' + periodKey));
+    var order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    for (var k = n - 1; k > 0; k--) {
+      var j = Math.floor(rng() * (k + 1));
+      var tmp = order[k]; order[k] = order[j]; order[j] = tmp;
+    }
+    var map = {};
+    for (var b = 0; b < n; b++) {
+      var lo = Math.floor(b * len / n);
+      var hi = Math.floor((b + 1) * len / n);
+      if (hi <= lo) hi = lo + 1;
+      var day = lo + Math.floor(rng() * (hi - lo));
+      if (day >= len) day = len - 1;
+      map[day] = cfg.items[order[b]];
+    }
+    return map;
+  }
+  function papaChoreOn(cycle, date) {
+    var p = papaPeriodOf(cycle, date);
+    var map = papaAssignment(cycle, p.key, p.len);
+    return map[p.idx] || null;
+  }
+  function papaChoreKey(cycle, periodKey, id) { return 'papa_' + cycle + '_' + periodKey + '_' + id; }
+  function papaDoneCount(cycle, date) {
+    var p = papaPeriodOf(cycle, date);
+    var cfg = PAPA_CHORES[cycle], n = 0;
+    for (var i = 0; i < cfg.items.length; i++) {
+      if (localStorage.getItem(papaChoreKey(cycle, p.key, cfg.items[i].id))) n++;
+    }
+    return { done: n, total: cfg.items.length, period: p };
+  }
+  function papaOverdue(cycle, date) {
+    var p = papaPeriodOf(cycle, date);
+    var map = papaAssignment(cycle, p.key, p.len);
+    var out = [];
+    for (var i = 0; i < p.idx; i++) {
+      var it = map[i];
+      if (it && !localStorage.getItem(papaChoreKey(cycle, p.key, it.id))) out.push({ item: it, dayIdx: i });
+    }
+    return out;
+  }
+  function papaNextDue(cycle, date) {
+    for (var i = 1; i <= 40; i++) {
+      var d2 = addDays(date, i);
+      var it = papaChoreOn(cycle, d2);
+      if (it) return { date: d2, item: it };
+    }
+    return null;
+  }
 
   /* Korean holidays (2026-2027) shown in red in the calendar */
   var KR_HOLIDAYS = {
@@ -1361,11 +1753,97 @@
     }
   };
 
+  /* v8: 2027-01-04(월)부터 평일 고정 스케줄 (등원·하원·씽크빅은 우준·수안 공통) */
+  var FIXED_FROM = '2027-01-04';
+  var FIXED_SCHEDULE = {
+    1: {
+      wj: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(10, 40), end: hm(12, 10), title: '바른재활', timeLbl: '10:40~12:10', cls: 'evt-wj' },
+        { start: hm(15), end: hm(15, 10), title: '수안 하원', timeLbl: '15:00~15:10', cls: 'evt-common', mini: true }
+      ],
+      sa: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(9), end: hm(15), title: '유치원', timeLbl: '09:00~15:00', cls: 'evt-sa' },
+        { start: hm(15), end: hm(15, 10), title: '수안 하원', timeLbl: '15:00~15:10', cls: 'evt-common', mini: true }
+      ]
+    },
+    2: {
+      wj: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(14, 10), end: hm(15, 10), title: '토부기', timeLbl: '14:10~15:10', cls: 'evt-wj' },
+        { start: hm(16), end: hm(16, 10), title: '수안 하원', timeLbl: '16:00~16:10', cls: 'evt-common', mini: true }
+      ],
+      sa: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(9), end: hm(16), title: '유치원', timeLbl: '09:00~16:00', cls: 'evt-sa' },
+        { start: hm(16), end: hm(16, 10), title: '수안 하원', timeLbl: '16:00~16:10', cls: 'evt-common', mini: true }
+      ]
+    },
+    3: {
+      wj: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(10), end: hm(11, 30), title: '삼성서울병원', timeLbl: '10:00~11:30', cls: 'evt-wj' },
+        { start: hm(15, 30), end: hm(15, 40), title: '수안 하원', timeLbl: '15:30~15:40', cls: 'evt-common', mini: true }
+      ],
+      sa: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(9), end: hm(15, 30), title: '유치원', timeLbl: '09:00~15:30', cls: 'evt-sa' },
+        { start: hm(15, 30), end: hm(15, 40), title: '수안 하원', timeLbl: '15:30~15:40', cls: 'evt-common', mini: true },
+        { start: hm(16), end: hm(17), title: '비끄아트 미술학원', timeLbl: '16:00~17:00', cls: 'evt-sa' }
+      ]
+    },
+    4: {
+      wj: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(14), end: hm(15, 30), title: '바른재활', timeLbl: '14:00~15:30', cls: 'evt-wj' },
+        { start: hm(16), end: hm(16, 10), title: '수안 하원', timeLbl: '16:00~16:10', cls: 'evt-common', mini: true }
+      ],
+      sa: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(9), end: hm(16), title: '유치원', timeLbl: '09:00~16:00', cls: 'evt-sa' },
+        { start: hm(16), end: hm(16, 10), title: '수안 하원', timeLbl: '16:00~16:10', cls: 'evt-common', mini: true }
+      ]
+    },
+    5: {
+      wj: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(14, 30), end: hm(14, 40), title: '수안 하원', timeLbl: '14:30~14:40', cls: 'evt-common', mini: true },
+        { start: hm(15, 30), end: hm(16, 30), title: '씽크빅', timeLbl: '15:30~16:30', cls: 'evt-common' }
+      ],
+      sa: [
+        { start: hm(8, 50), end: hm(9), title: '수안 등원', timeLbl: '08:50~09:00', cls: 'evt-common', mini: true },
+        { start: hm(9), end: hm(14, 30), title: '유치원', timeLbl: '09:00~14:30', cls: 'evt-sa' },
+        { start: hm(14, 30), end: hm(14, 40), title: '수안 하원', timeLbl: '14:30~14:40', cls: 'evt-common', mini: true },
+        { start: hm(15, 30), end: hm(16, 30), title: '씽크빅', timeLbl: '15:30~16:30', cls: 'evt-common' }
+      ]
+    }
+  };
+  function fixedScheduleOf(dk) {
+    var hol = KR_HOLIDAYS[dk];
+    if (hol) return { family: [], wj: [], sa: [], holiday: hol };
+    var p = dk.split('-');
+    var dow = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay();
+    var f = FIXED_SCHEDULE[dow];
+    if (!f) return { family: [], wj: [], sa: [] };
+    var prog = YEOLMAE_PROGRAM[dk] || null;
+    var out = { family: [], wj: [], sa: [] };
+    ['wj', 'sa'].forEach(function (k) {
+      (f[k] || []).forEach(function (b) {
+        var nb = {};
+        for (var kk in b) nb[kk] = b[kk];
+        if (k === 'sa' && nb.title === '유치원' && prog && !prog.off) nb.yeolmae = prog;
+        out[k].push(nb);
+      });
+    });
+    return out;
+  }
   /* 날짜별 시간표 도우미 */
   function keyOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function scheduleOf(d) {
     var dk = keyOf(d);
+    if (dk >= FIXED_FROM) return fixedScheduleOf(dk);
     var base = WEEK_SCHEDULE[dk] || { family: [], wj: [], sa: [] };
     return applyRecurring(dk, applyYeolmae(dk, base));
   }
@@ -1508,7 +1986,7 @@
     } else {
       if (hasAny(['재활'])) {
         out.push({ id: 'sup_wj_water', icon: '💧', text: '자연드림물' });
-        out.push({ id: 'sup_wj_limbam', icon: '🌰', text: '림밤' });
+        out.push({ id: 'sup_wj_limbam', icon: '💄', text: '립밤' });
       }
       if (hasAny(['제스트'])) {
         out.push({ id: 'sup_wj_chopsticks', icon: '🥢', text: '애기젓가락' });
@@ -1658,9 +2136,9 @@
     try { return JSON.parse(raw); } catch (e) { return fb; }
   }
   function ensureSeedTasks() {
-    if (localStorage.getItem('board_tasks_ver') !== 'v7.1') {
+    if (localStorage.getItem('board_tasks_ver') !== 'v8') {
       localStorage.setItem('board_tasks', JSON.stringify(DEFAULT_TASKS));
-      localStorage.setItem('board_tasks_ver', 'v7.1');
+      localStorage.setItem('board_tasks_ver', 'v8');
       // 새 목록으로 바뀌면 지난 목록의 체크 표시는 지우고, 오늘 기록은 새 개수로 다시 남겨요
       var rm = [];
       for (var i = 0; i < localStorage.length; i++) {
@@ -1668,6 +2146,7 @@
         if (k && k.indexOf('chk_') === 0) rm.push(k);
       }
       rm.forEach(function (k) { localStorage.removeItem(k); });
+      if (!localStorage.getItem('hist_v8_from')) localStorage.setItem('hist_v8_from', cycleKey(new Date()));
       saveHistorySnapshot();
     }
   }
@@ -1679,19 +2158,31 @@
   function kidTasks(kid) { return getTasks().filter(function (t) { return t.member === kid; }); }
   function isDone(id) { return localStorage.getItem('chk_' + id) === '1'; }
   function setDone(id, val) { if (val) localStorage.setItem('chk_' + id, '1'); else localStorage.removeItem('chk_' + id); }
+  function taskApplies(t, date) {
+    if (!t.days || !t.days.length) return true;
+    return t.days.indexOf(date.getDay()) >= 0;
+  }
+  function kidTasksToday(kid) {
+    var now = new Date();
+    return kidTasks(kid).filter(function (t) { return taskApplies(t, now); });
+  }
   function getLocation() {
     var loc = readJson('board_location', null);
     return (loc && typeof loc.lat === 'number' && typeof loc.lon === 'number' && loc.name) ? loc : DEFAULT_LOC;
   }
   function saveHistorySnapshot() {
-    var ck = cycleKey(new Date()), mk = ck.slice(0, 7);
+    var ck = cycleKey(new Date());
+    var mk = ck.slice(0, 7);
     var hist = readJson('progress_history_' + mk, {});
-    var wj = kidTasks('우준'), sa = kidTasks('수안');
+    var wj = kidTasksToday('우준'), sa = kidTasksToday('수안');
     hist[ck] = {
       wj: [wj.filter(function (t) { return isDone(t.id); }).length, wj.length],
       sa: [sa.filter(function (t) { return isDone(t.id); }).length, sa.length]
     };
     localStorage.setItem('progress_history_' + mk, JSON.stringify(hist));
+    /* v8: 그날 체크한 할일 id 도 날짜별로 남겨요 (자주 빼먹는 할일 TOP 3 계산용) */
+    var doneIds = getTasks().filter(function (t) { return isDone(t.id); }).map(function (t) { return t.id; });
+    localStorage.setItem('hist_chk_' + ck, JSON.stringify(doneIds));
   }
   function checkDailyReset(now) {
     var cur = cycleKey(now), saved = localStorage.getItem('last_reset_cycle');
@@ -2089,13 +2580,12 @@
     var diff = Math.round((focus - today) / 86400000);
     var whenTxt = isToday ? '오늘' : (diff === 1 ? '내일' : ((focus.getMonth() + 1) + '/' + focus.getDate()));
     var chip = isToday ? ('오늘 (' + fdow + ')') : ((diff === 1 ? '내일' : whenTxt) + ' (' + fdow + ')');
-    document.getElementById('homeFmChip').textContent = chip;
     document.getElementById('homeWjChip').textContent = chip;
     document.getElementById('homeSaChip').textContent = chip;
     var sc = scheduleOf(focus);
-    renderPlanList('homeFmList', sc.family, nowDec, isToday, whenTxt + '은 별도 가족 일정이 없어요');
     renderPlanList('homeWjList', sc.wj, nowDec, isToday, whenTxt + '은 별도 우준 일정이 없어요');
     renderPlanList('homeSaList', sc.sa, nowDec, isToday, whenTxt + '은 별도 수안 일정이 없어요');
+    renderChores();
   }
 
   /* ---------- Tomorrow Key Events ---------- */
@@ -2157,7 +2647,7 @@
     return { pct: totalSum > 0 ? Math.round((doneSum / totalSum) * 100) : 0, activeDays: activeDays, streak: streak };
   }
   function renderKidColumn(kid, prefix, kidKey, colorHex, lightHex) {
-    var items = kidTasks(kid);
+    var items = kidTasksToday(kid);
     var done = items.filter(function (t) { return isDone(t.id); }).length;
     var total = items.length;
     document.getElementById(prefix + 'CountPill').textContent = done + '/' + total + ' 완료';
@@ -2193,10 +2683,10 @@
       row.addEventListener('click', function () {
         var next = !isDone(task.id);
         setDone(task.id, next); saveHistorySnapshot();
-        var nx = kidTasks(kid), nd = nx.filter(function (t) { return isDone(t.id); }).length;
+        var nx = kidTasksToday(kid), nd = nx.filter(function (t) { return isDone(t.id); }).length;
         if (next) { if (nx.length > 0 && nd === nx.length) { sfxCelebrate(); burstConfetti(); } else sfxCheck(); }
         else sfxUncheck();
-        renderTodos(); renderCalendar();
+        renderTodos(); renderCalendar(); renderAchievement();
       });
       list.appendChild(row);
     });
@@ -2234,7 +2724,7 @@
       list.forEach(function (it) {
         var checked = isDone(it.id);
         var row = document.createElement('div');
-        row.className = 'task-row supply-row' + (checked ? ' done' : '');
+        row.className = 'supply-chip' + (checked ? ' done' : '');
         row.setAttribute('role', 'button');
         var chk = document.createElement('div'); chk.className = 'heart-chk';
         chk.innerHTML = heartSvg(checked, colorHex, lightHex);
@@ -2272,35 +2762,251 @@
       cell.textContent = d; el.appendChild(cell);
     }
   }
+  function flameTier(streak) {
+    if (streak >= 30) return { lv: 5, label: '30일 연속! 전설의 불꽃' };
+    if (streak >= 14) return { lv: 4, label: '14일 연속! 무지개 불꽃' };
+    if (streak >= 7) return { lv: 3, label: '7일 연속! 활활🔥' };
+    if (streak >= 3) return { lv: 2, label: '3일 연속! 불꽃 솟음' };
+    if (streak >= 1) return { lv: 1, label: '불꽃 시작!' };
+    return { lv: 0, label: '불꽃 피우기' };
+  }
+  /* 우준+수안 합쳐서 그 날 달성률(%). 오늘이면 지금 체크 상태로 바로 계산해요 */
+  function combinedRateOn(dk) {
+    var ck = cycleKey(new Date());
+    if (dk === ck) {
+      var wj = kidTasksToday('우준'), sa = kidTasksToday('수안');
+      var dn = wj.filter(function (t) { return isDone(t.id); }).length + sa.filter(function (t) { return isDone(t.id); }).length;
+      var tt = wj.length + sa.length;
+      return tt > 0 ? Math.round(dn / tt * 100) : 0;
+    }
+    var h = readJson('progress_history_' + dk.slice(0, 7), {});
+    var p = h[dk];
+    if (!p) return 0;
+    var dd = (p.wj ? p.wj[0] : 0) + (p.sa ? p.sa[0] : 0);
+    var t2 = (p.wj ? p.wj[1] : 0) + (p.sa ? p.sa[1] : 0);
+    return t2 > 0 ? Math.round(dd / t2 * 100) : 0;
+  }
+  function doneIdsOn(dk) {
+    if (dk === cycleKey(new Date())) {
+      return getTasks().filter(function (t) { return isDone(t.id); }).map(function (t) { return t.id; });
+    }
+    return readJson('hist_chk_' + dk, []);
+  }
+  /* ⭐ 주간 칭찬 스티커판: 평일 하루 80% 이상이면 별 1장, 5장 모으면 보상 칸 반짝! */
+  function renderStickerBoard() {
+    var row = document.getElementById('stickerRow');
+    if (!row) return;
+    row.innerHTML = '';
+    var now = new Date();
+    var ck = cycleKey(now);
+    var mon = papaMondayOf(now);
+    var days = [];
+    for (var i = 0; i < 5; i++) days.push(addDays(mon, i));
+    var chip = document.getElementById('stickerWeekChip');
+    if (chip) chip.textContent = (days[0].getMonth() + 1) + '/' + days[0].getDate() + ' ~ ' + (days[4].getMonth() + 1) + '/' + days[4].getDate();
+    var stars = 0;
+    days.forEach(function (d) {
+      var dk = keyOf(d);
+      var isFuture = dk > ck;
+      var isToday = dk === ck;
+      var rate = isFuture ? 0 : combinedRateOn(dk);
+      var earned = !isFuture && rate >= 80;
+      if (earned) stars++;
+      var cell = document.createElement('div');
+      cell.className = 'sticker-cell' + (earned ? ' earned' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
+      cell.innerHTML = '<span class="sc-dow">' + DOW_KR[d.getDay()] + '</span>'
+        + '<span class="sc-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>'
+        + '<span class="sc-star">' + (earned ? '★' : '☆') + '</span>'
+        + '<span class="sc-pct">' + (isFuture ? '&nbsp;' : (rate + '%')) + '</span>';
+      row.appendChild(cell);
+    });
+    var box = document.getElementById('rewardBox');
+    var won = stars >= 5;
+    if (box) box.classList.toggle('won', won);
+    if (won && lastStickerWon === false) { burstConfetti(); sfxCelebrate(); }
+    lastStickerWon = won;
+  }
+  /* 🕳️ 자주 빼먹는 할일 TOP 3 — 이번 주(월~오늘) 기준 완료율 낮은 항목 */
+  function renderTopMissed() {
+    var el = document.getElementById('missedList');
+    if (!el) return;
+    el.innerHTML = '';
+    var now = new Date();
+    var ck = cycleKey(now);
+    var mon = papaMondayOf(now);
+    var from = localStorage.getItem('hist_v8_from') || ck;
+    var days = [];
+    var doneMap = {};
+    for (var i = 0; i < 5; i++) {
+      var d = addDays(mon, i);
+      var dk = keyOf(d);
+      if (dk > ck) break;
+      if (dk < from) continue;
+      days.push(d);
+      doneMap[dk] = doneIdsOn(dk);
+    }
+    var stats = [];
+    getTasks().forEach(function (t) {
+      var sched = 0, done = 0;
+      days.forEach(function (d) {
+        if (!taskApplies(t, d)) return;
+        sched++;
+        if (doneMap[keyOf(d)].indexOf(t.id) >= 0) done++;
+      });
+      if (sched > 0) stats.push({ t: t, sched: sched, done: done, pct: Math.round(done / sched * 100) });
+    });
+    stats.sort(function (a, b) { return a.pct - b.pct || b.sched - a.sched; });
+    var top = stats.filter(function (s) { return s.pct < 100; }).slice(0, 3);
+    if (!top.length) {
+      var emp = document.createElement('div');
+      emp.className = 'missed-empty';
+      emp.textContent = stats.length ? '이번 주는 빼먹은 할일이 없어요! 최고 🎉' : '이번 주는 아직 기록이 없어요';
+      el.appendChild(emp);
+      return;
+    }
+    top.forEach(function (s, idx) {
+      var who = s.t.member === '우준' ? 'wj' : 'sa';
+      var row = document.createElement('div');
+      row.className = 'missed-row';
+      row.innerHTML = '<span class="missed-rank">' + (idx + 1) + '</span>'
+        + '<span class="missed-who ' + who + '">' + (s.t.member === '우준' ? '우준' : '수안') + '</span>'
+        + '<span class="missed-ico">' + (s.t.icon || '⭐') + '</span>'
+        + '<span class="missed-txt">' + esc(s.t.text) + '</span>'
+        + '<span class="missed-bar"><span class="missed-fill ' + who + '" style="width:' + s.pct + '%"></span></span>'
+        + '<span class="missed-pct">' + s.done + '/' + s.sched + ' · ' + s.pct + '%</span>';
+      el.appendChild(row);
+    });
+  }
+  /* 💜 아빠의 할일 진행률 막대 (홈 탭 체크 상태 그대로) */
+  function renderPapaRates() {
+    var el = document.getElementById('papaRateList');
+    if (!el) return;
+    el.innerHTML = '';
+    var now = new Date();
+    PAPA_CYCLES.forEach(function (cycle) {
+      var cnt = papaDoneCount(cycle, now);
+      var pct = Math.round(cnt.done / cnt.total * 100);
+      var row = document.createElement('div');
+      row.className = 'papa-rate-row';
+      row.innerHTML = '<div class="pr-top"><span class="pr-name">' + PAPA_CHORES[cycle].label + '</span>'
+        + '<span class="pr-val">' + cnt.done + '/' + cnt.total + ' · ' + pct + '%</span></div>'
+        + '<div class="pr-track"><div class="pr-fill pr-' + cycle + '" style="width:' + pct + '%"></div></div>';
+      el.appendChild(row);
+    });
+  }
+  /* 💜 홈 탭: 아빠의 할일 카드 */
+  function renderChores() {
+    var el = document.getElementById('homePapaList');
+    if (!el) return;
+    var now = new Date();
+    var chip = document.getElementById('homePapaChip');
+    if (chip) chip.textContent = '오늘 (' + DOW_KR[now.getDay()] + ') ' + (now.getMonth() + 1) + '/' + now.getDate();
+    el.innerHTML = '';
+    PAPA_CYCLES.forEach(function (cycle) {
+      var cfg = PAPA_CHORES[cycle];
+      var p = papaPeriodOf(cycle, now);
+      var cnt = papaDoneCount(cycle, now);
+      var pct = Math.round(cnt.done / cnt.total * 100);
+      var sec = document.createElement('div');
+      sec.className = 'papa-sec papa-' + cycle;
+      var head = document.createElement('div');
+      head.className = 'papa-sec-head';
+      head.innerHTML = '<span class="papa-sec-name">' + cfg.label + '</span>'
+        + '<span class="papa-sec-prog">' + cnt.done + '/' + cnt.total + ' · ' + pct + '%</span>';
+      sec.appendChild(head);
+      var track = document.createElement('div');
+      track.className = 'papa-track';
+      track.innerHTML = '<div class="papa-fill" style="width:' + pct + '%"></div>';
+      sec.appendChild(track);
+
+      var todayKey = keyOf(now);
+      var todayChore = papaChoreOn(cycle, now);
+      var rows = [];
+      if (todayChore) rows.push({ item: todayChore, tag: '오늘', key: papaChoreKey(cycle, p.key, todayChore.id) });
+      var over = papaOverdue(cycle, now);
+      var maxOver = 2;
+      for (var i = 0; i < over.length && i < maxOver; i++) {
+        rows.push({ item: over[i].item, tag: '밀림', key: papaChoreKey(cycle, p.key, over[i].item.id) });
+      }
+      /* 오늘 체크해서 끝낸 밀린 할일은 '완료'로 남겨 보여줘요 */
+      var doneToday = [];
+      var amap = papaAssignment(cycle, p.key, p.len);
+      for (var di = 0; di < p.idx; di++) {
+        var dit = amap[di];
+        if (!dit) continue;
+        if (todayChore && dit.id === todayChore.id) continue;
+        if (localStorage.getItem(papaChoreKey(cycle, p.key, dit.id)) === todayKey) doneToday.push(dit);
+      }
+      for (var dj = Math.max(0, doneToday.length - 2); dj < doneToday.length; dj++) {
+        rows.push({ item: doneToday[dj], tag: '완료', key: papaChoreKey(cycle, p.key, doneToday[dj].id) });
+      }
+      if (rows.length) {
+        rows.forEach(function (r) {
+          var doneDate = localStorage.getItem(r.key);
+          var row = document.createElement('div');
+          row.className = 'papa-row' + (doneDate ? ' done' : '');
+          row.setAttribute('role', 'button');
+          row.innerHTML = '<span class="papa-box">' + (doneDate ? '✓' : '') + '</span>'
+            + '<span class="papa-ico">' + r.item.icon + '</span>'
+            + '<span class="papa-txt">' + esc(r.item.text) + '</span>'
+            + '<span class="papa-tag' + (r.tag === '밀림' ? ' late' : '') + '">' + (doneDate ? '완료' : r.tag) + '</span>';
+          row.addEventListener('click', function () {
+            if (localStorage.getItem(r.key)) { localStorage.removeItem(r.key); sfxUncheck(); }
+            else { localStorage.setItem(r.key, keyOf(new Date())); sfxCheck(); }
+            renderChores();
+            renderAchievement();
+          });
+          sec.appendChild(row);
+        });
+        if (over.length > maxOver) {
+          var more = document.createElement('div');
+          more.className = 'papa-more';
+          more.textContent = '+' + (over.length - maxOver) + '개 더 밀렸어요';
+          sec.appendChild(more);
+        }
+      } else {
+        var none = document.createElement('div');
+        none.className = 'papa-none';
+        var nx = papaNextDue(cycle, now);
+        none.textContent = '오늘은 없어요' + (nx ? ' · 다음 ' + DOW_KR[nx.date.getDay()] + '요일 ' + nx.item.text : '');
+        sec.appendChild(none);
+      }
+      el.appendChild(sec);
+    });
+  }
+  var lastStickerWon = null;
   function renderAchievement() {
     var ml = (new Date().getMonth() + 1) + '월';
     document.getElementById('achWjMonth').textContent = ml;
     document.getElementById('achSaMonth').textContent = ml;
     var wj = monthlyRate('wj'), sa = monthlyRate('sa');
-    document.getElementById('achWjRate').textContent = wj.pct + '%';
-    document.getElementById('achWjStreak').textContent = wj.streak + '일';
-    document.getElementById('achWjDays').textContent = wj.activeDays + '일';
-    document.getElementById('achSaRate').textContent = sa.pct + '%';
-    document.getElementById('achSaStreak').textContent = sa.streak + '일';
-    document.getElementById('achSaDays').textContent = sa.activeDays + '일';
+    [['achWj', wj], ['achSa', sa]].forEach(function (pair) {
+      var pre = pair[0], r = pair[1];
+      document.getElementById(pre + 'Rate').textContent = r.pct + '%';
+      document.getElementById(pre + 'Days').textContent = r.activeDays + '일';
+      document.getElementById(pre + 'Streak').textContent = r.streak;
+      var tier = flameTier(r.streak);
+      var fb = document.getElementById(pre + 'Flame');
+      if (fb) fb.className = 'flame-badge flame-' + tier.lv;
+      var tl = document.getElementById(pre + 'Tier');
+      if (tl) tl.textContent = tier.label;
+    });
     renderHeatmap('hmWj', 'wj'); renderHeatmap('hmSa', 'sa');
+    var ri = document.getElementById('rewardInput');
+    if (ri && document.activeElement !== ri) {
+      var savedReward = localStorage.getItem('reward_text');
+      ri.value = savedReward !== null ? savedReward : DEFAULT_REWARD;
+    }
+    renderStickerBoard();
+    renderTopMissed();
+    renderPapaRates();
   }
 
-  /* ---------- Weekly Table with rowspan (날짜별 · 금요일 생일 큰 칸) ---------- */
-  function rowSpanOf(b) {
-    var sRow = Math.floor(b.start), eRow = Math.min(Math.ceil(b.end), 21);
-    return { sRow: sRow, eRow: eRow, span: Math.max(1, eRow - sRow) };
-  }
-  function findBlockAt(blocks, hr) {
-    for (var i = 0; i < blocks.length; i++) {
-      var b = blocks[i];
-      var rs = rowSpanOf(b);
-      if (hr >= rs.sRow && hr < rs.eRow) return b;
-    }
-    return null;
-  }
+  /* ---------- Weekly Schedule Table (v8: 구글 캘린더형 시간 비례 막대 · 08:30~17:30 한 화면) ---------- */
   function renderWeeklyTable() {
     var table = document.getElementById('wkTable');
+    if (!table) return;
+    table.className = 'wk-table wk-cal';
     var weekDays = boardWeekDays();
     var subsets = { monwed: [0, 1, 2], thusat: [3, 4], all: [0, 1, 2, 3, 4] };
     var idxs = subsets[wkMode] || subsets.all;
@@ -2310,6 +3016,19 @@
     var wkToday = document.getElementById('btnWkToday');
     if (wkToday) wkToday.classList.toggle('active', weekOffset === 0);
 
+    /* 표시 시간 범위: 기본 08:30~17:30, 그 주에 더 이른/늦은 일정이 있으면 그만큼 늘려요 */
+    var lo = WK_START, hi = WK_END;
+    idxs.forEach(function (i) {
+      var s = scheduleOf(weekDays[i]);
+      if (s.big || s.holiday) return;
+      (s.wj || []).concat(s.sa || []).forEach(function (b) {
+        lo = Math.min(lo, Math.floor(b.start * 2) / 2);
+        hi = Math.max(hi, Math.ceil(b.end * 2) / 2);
+      });
+    });
+    var spanH = hi - lo;
+    function pct(v) { return (v - lo) / spanH * 100; }
+
     var html = '<thead><tr><th class="time-col" rowspan="2">시간</th>';
     idxs.forEach(function (i) {
       var d = weekDays[i], dk = keyOf(d);
@@ -2317,59 +3036,73 @@
       var cls = [];
       if (dk === todayKey) cls.push('today-day');
       if (hol) cls.push('hol-day');
-      else if (d.getDay() === 5) cls.push('fri-day');
       var lbl = DOW_KR[d.getDay()] + '요일' + (hol ? ' (' + hol + ')' : '');
       html += '<th colspan="2" class="' + cls.join(' ') + '">' + lbl + '<span class="wk-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></th>';
     });
     html += '</tr><tr>';
     idxs.forEach(function () { html += '<th class="sub-wj">우준</th><th class="sub-sa">수안</th>'; });
-    html += '</tr></thead><tbody>';
+    html += '</tr></thead><tbody><tr>';
 
-    WK_HOURS.forEach(function (hr, rIdx) {
-      var isNowH = (nowDec >= hr && nowDec < hr + 1);
-      html += '<tr><td class="time-cell' + (isNowH ? ' now-hour' : '') + '">' + pad2(hr) + '시</td>';
-      idxs.forEach(function (i) {
-        var d = weekDays[i], dk = keyOf(d);
-        var s = scheduleOf(d);
-        if (s.big) {
-          if (rIdx === 0) {
-            html += '<td rowspan="' + WK_HOURS.length + '" colspan="2" class="evt-bday">'
-              + '<span class="bigtop">🎉 새해 첫날 🎉</span>'
-              + '<span class="bigbig">' + esc(s.bigTitle) + '</span></td>';
+    /* 왼쪽 시간 축 */
+    html += '<td class="wk-time-col"><div class="wk-time-inner">';
+    for (var h = Math.ceil(lo); h <= Math.floor(hi); h++) {
+      html += '<span class="wk-hlbl" style="top:' + pct(h).toFixed(3) + '%">' + pad2(h) + '시</span>';
+    }
+    html += '</div></td>';
+
+    idxs.forEach(function (i) {
+      var d = weekDays[i], dk = keyOf(d);
+      var s = scheduleOf(d);
+      var isToday = dk === todayKey;
+      if (s.holiday) {
+        html += '<td colspan="2" class="wk-hol-td"><div class="wk-hol-in"><span class="wk-hol-big">휴일</span><span class="wk-hol-name">' + esc(s.holiday) + '</span></div></td>';
+        return;
+      }
+      if (s.big) {
+        html += '<td colspan="2" class="evt-bday wk-big-td"><span class="bigtop">🎉 새해 첫날 🎉</span>'
+          + '<span class="bigbig">' + esc(s.bigTitle) + '</span></td>';
+        return;
+      }
+      html += '<td colspan="2" class="wk-day-td"><div class="wk-day-inner">';
+      for (var hh = Math.ceil(lo); hh <= Math.floor(hi); hh++) {
+        html += '<div class="wk-hline" style="top:' + pct(hh).toFixed(3) + '%"></div>';
+      }
+      if (isToday && nowDec >= lo && nowDec <= hi) {
+        html += '<div class="wk-nowline" style="top:' + pct(nowDec).toFixed(3) + '%"></div>';
+      }
+      html += '<div class="wk-cols">';
+      [['wj', s.wj || []], ['sa', s.sa || []]].forEach(function (pair) {
+        var colKey = pair[0];
+        var blocks = pair[1].slice().sort(function (a, b) { return a.start - b.start; });
+        html += '<div class="wk-col wk-col-' + colKey + '">';
+        blocks.forEach(function (b) {
+          var bs = Math.max(b.start, lo), be = Math.min(b.end, hi);
+          if (be <= lo || bs >= hi) return;
+          var top = pct(bs), height = pct(be) - top;
+          var cls = 'wk-ev ' + (b.cls || 'evt-wj');
+          if (b.mini) cls += ' mini';
+          if (isToday && nowDec >= b.start && nowDec < b.end) cls += ' now-slot';
+          var inner = '<span class="wk-ev-t">' + esc(b.title) + '</span>';
+          if (!b.mini && b.timeLbl) inner += '<span class="wk-ev-time">' + esc(b.timeLbl) + '</span>';
+          if (b.yeolmae) {
+            var y = b.yeolmae;
+            inner += '<span class="wk-spec">' + esc(y.spec) + '</span>';
+            if (y.specSub) inner += '<span class="wk-spec-sub">' + esc(y.specSub) + '</span>';
+            if (y.event) inner += '<span class="wk-evt">🎨 ' + esc(y.event) + '</span>';
+            if (y.spec === '<놀이체육>') inner += '<span class="wk-gym">👕 체육 · 편한 바지</span>';
           }
-          return;
-        }
-        var isToday = dk === todayKey;
-        [s.wj || [], s.sa || []].forEach(function (blocks) {
-          var b = findBlockAt(blocks, hr);
-          if (b) {
-            var rs = rowSpanOf(b);
-            if (hr === rs.sRow) {
-              var hitNow = isToday && nowDec >= b.start && nowDec < b.end && nowDec < 21;
-              var inner = esc(b.title);
-              if ((b.showTime || b.yeolmae) && b.timeLbl) inner += '<span class="evt-sub">' + esc(b.timeLbl) + '</span>';
-              if (b.yeolmae) {
-                var y = b.yeolmae;
-                inner += '<span class="wk-spec">' + esc(y.spec) + '</span>';
-                if (y.specSub) inner += '<span class="wk-spec-sub">' + esc(y.specSub) + '</span>';
-                if (y.event) inner += '<span class="wk-evt">🎨 ' + esc(y.event) + '</span>';
-                if (y.spec === '<놀이체육>') inner += '<span class="wk-gym">👕 체육 · 편한 바지</span>';
-              }
-              html += '<td rowspan="' + rs.span + '" class="' + (b.cls || 'evt-wj') + (hitNow ? ' now-slot' : '') + '">' + inner + '</td>';
-            }
-          } else {
-            var isNowSlot = isToday && nowDec >= hr && nowDec < hr + 1;
-            html += '<td class="' + (isNowSlot ? 'now-slot' : '') + '"></td>';
-          }
+          html += '<div class="' + cls + '" style="top:' + top.toFixed(3) + '%;height:' + height.toFixed(3) + '%"'
+            + (b.timeLbl ? ' title="' + esc(b.timeLbl + ' ' + b.title) + '"' : '') + '>' + inner + '</div>';
         });
+        html += '</div>';
       });
-      html += '</tr>';
+      html += '</div></div></td>';
     });
-    html += '</tbody>';
+    html += '</tr></tbody>';
     table.innerHTML = html;
   }
 
-  /* ---------- Meal Tab (🍽️ 이번 주 식단 · 평일만) ---------- */
+  /* ---------- Meal Tab (v8: 아침 공통 / 점심 우준·수안 좌우 2열 / 간식 수안 / 저녁 공통) ---------- */
   function mealItemsHtml(meal) {
     if (!meal || !meal.items || !meal.items.length) return '';
     return '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('') + '</div>';
@@ -2396,36 +3129,39 @@
       var hl = m && m.saLunch && m.saLunch.highlight;
       if (hl) hi = '<div class="meal-hi"><span class="meal-hi-lbl">😋 오늘의 하이라이트</span>' + esc(hl) + '</div>';
 
-      function block(label, itemsHtml, cls) {
-        return '<div class="meal-block' + (cls ? ' ' + cls : '') + '"><div class="meal-lbl"><span>' + label + '</span></div>'
-          + (itemsHtml || '<span class="meal-blank">–</span>') + '</div>';
-      }
-      var bHtml = block('아침 · 공통', mealItemsHtml(m && m.breakfast), 'meal-breakfast');
-      var dHtml = block('저녁 · 공통', mealItemsHtml(m && m.dinner), 'meal-dinner');
+      var bLine = '<div class="meal-line meal-breakfast"><span class="meal-line-lbl">아침</span>'
+        + '<div class="meal-line-box">' + (mealItemsHtml(m && m.breakfast) || '<span class="meal-blank">–</span>') + '</div></div>';
+      var dLine = '<div class="meal-line meal-dinner"><span class="meal-line-lbl">저녁</span>'
+        + '<div class="meal-line-box">' + (mealItemsHtml(m && m.dinner) || '<span class="meal-blank">–</span>') + '</div></div>';
 
-      var lunchHtml = '';
+      var lunchHtml;
+      var lunchHead = '<div class="meal-sec-head">점심</div>';
       if (!m) {
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안</span></div>'
-          + '<div class="meal-nolunch">이 주 식단은 아직 없어요</div></div>';
+        lunchHtml = lunchHead + '<div class="meal-lunch2">'
+          + '<div class="meal-lcol meal-wj"><div class="ml-head"><span>우준</span></div><div class="meal-line-box"><span class="meal-blank">–</span></div></div>'
+          + '<div class="meal-lcol meal-sa"><div class="ml-head"><span>수안</span></div><div class="meal-line-box"><span class="meal-blank">–</span></div></div></div>'
+          + '<div class="meal-nolunch">이 주 식단은 아직 없어요</div>';
       } else if (m.off) {
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안</span></div>'
+        lunchHtml = lunchHead + '<div class="meal-lunch2">'
+          + '<div class="meal-lcol meal-wj"><div class="ml-head"><span>우준</span></div><div class="meal-line-box"><span class="meal-blank">–</span></div></div>'
+          + '<div class="meal-lcol meal-sa"><div class="ml-head"><span>수안</span></div><div class="meal-line-box"><span class="meal-blank">–</span></div></div></div>'
           + '<div class="meal-tag ' + (m.offCls || 'holiday') + '">' + esc(m.off) + '</div>'
-          + '<div class="meal-nolunch">우준·수안 모두 휴원이에요</div></div>';
+          + '<div class="meal-nolunch">우준·수안 모두 휴원이에요</div>';
       } else {
         var sa = m.saLunch || {};
         var wjItems = mealItemsHtml(m.wjLunch);
         var saBadge = sa.badge ? '<span class="meal-badge' + (sa.badge.indexOf('방과후') >= 0 ? ' afterschool' : '') + '">' + esc(sa.badge) + '</span>' : '';
         var saKcal = sa.kcal ? '<div class="meal-kcal">' + sa.kcal + ' kcal</div>' : '';
-        lunchHtml = '<div class="meal-lunch-split">'
-          + '<div class="meal-block meal-lunch meal-wj"><div class="meal-lbl"><span>우준 점심</span></div>' + (wjItems || '<span class="meal-blank">–</span>') + '</div>'
-          + '<div class="meal-block meal-lunch meal-sa"><div class="meal-lbl"><span>수안 점심</span>' + saBadge + '</div>'
-          + (mealItemsHtml(sa) || '<span class="meal-blank">–</span>') + saKcal + '</div>';
+        lunchHtml = lunchHead + '<div class="meal-lunch2">'
+          + '<div class="meal-lcol meal-wj"><div class="ml-head"><span>우준</span></div><div class="meal-line-box meal-wj-box">' + (wjItems || '<span class="meal-blank">–</span>') + '</div></div>'
+          + '<div class="meal-lcol meal-sa"><div class="ml-head"><span>수안</span>' + saBadge + '</div>'
+          + (mealItemsHtml(sa) || '<span class="meal-blank">–</span>') + saKcal + '</div>'
+          + '</div>';
         if (m.snack) {
-          lunchHtml += '<div class="meal-block meal-snack"><div class="meal-lbl"><span>수안 간식</span></div>' + mealItemsHtml(m.snack) + '</div>';
+          lunchHtml += '<div class="meal-snack-box"><div class="ml-head meal-snack-head"><span>간식</span><small>수안</small></div>' + mealItemsHtml(m.snack) + '</div>';
         }
-        lunchHtml += '</div>';
       }
-      card.innerHTML = head + hi + bHtml + lunchHtml + dHtml;
+      card.innerHTML = head + hi + bLine + lunchHtml + dLine;
       grid.appendChild(card);
     });
   }
@@ -2476,6 +3212,20 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+  /* v8: 주간 칭찬 스티커판 보상 문구 (보드에서 직접 수정 → 저장) */
+  (function () {
+    var inp = document.getElementById('rewardInput');
+    if (!inp) return;
+    var savedReward = localStorage.getItem('reward_text');
+    inp.value = savedReward !== null ? savedReward : DEFAULT_REWARD;
+    function saveReward() {
+      var v = String(inp.value).replace(/^\s+|\s+$/g, '');
+      if (v) localStorage.setItem('reward_text', v);
+      else localStorage.removeItem('reward_text');
+    }
+    inp.addEventListener('input', saveReward);
+    inp.addEventListener('change', saveReward);
+  })();
   /* ---------- Init ---------- */
   ensureSeedTasks();
   buildPinPad();
