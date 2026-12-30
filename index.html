@@ -1172,7 +1172,7 @@
           <button type="button" class="wk-nav-btn" id="btnWkNext">다음 주 ›</button>
           <button type="button" class="wk-nav-btn wk-today-btn active" id="btnWkToday">이번 주</button>
         </div>
-        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">‹ 이전 주 / 다음 주 › 로 주를 옮겨 볼 수 있어요. 현재 요일·시간 칸만 진하게 표시돼요. 🌰 수안(열매반)은 특성화 프로그램·체험·휴원일이 자동으로 표시되고, 목요일은 체육 활동 날(편한 바지)이에요. 일정 변경은 휴대폰 피클에서 말씀해 주세요!</p>
+        <p style="margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink-faint);">‹ 이전 주 / 다음 주 › 로 주를 옮겨 볼 수 있어요. 현재 요일·시간 칸만 진하게 표시돼요. 🌰 수안은 특성화 프로그램·체험·휴원일이 자동으로 표시되고, 목요일은 체육 활동 날(편한 바지)이에요. 일정 변경은 휴대폰 피클에서 말씀해 주세요!</p>
         <div class="wk-scroll">
           <table class="wk-table" id="wkTable"></table>
         </div>
@@ -1183,7 +1183,7 @@
     <section class="tab-view" id="tab-menu" aria-label="식단">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">🍽️ 식단 (우준 · 수안 열매반)</h2>
+          <h2 class="card-title">🍽️ 식단 (우준 · 수안)</h2>
         </div>
         <div class="wk-nav meal-nav">
           <button type="button" class="wk-nav-btn" id="btnMealPrev">‹ 이전 주</button>
@@ -1191,7 +1191,7 @@
           <button type="button" class="wk-nav-btn" id="btnMealNext">다음 주 ›</button>
           <button type="button" class="wk-nav-btn wk-today-btn active" id="btnMealToday">이번 주</button>
         </div>
-        <p class="meal-note">점심은 <b>우준</b>·<b>수안(열매반)</b> 따로, 아침·저녁은 공통이에요. 12/28~12/29 수안 점심은 청계초 병설유치원 급식, 12/30부터는 열매반 겨울방학 방과후과정 급식·간식이에요. (우준 점심과 아침·저녁은 지원님이 알려 주시면 채워져요.)</p>
+        <p class="meal-note">점심은 <b>우준</b>·<b>수안</b> 따로, 아침·저녁은 공통이에요. 12/28~12/29 수안 점심은 청계초 병설유치원 급식, 12/30부터는 수안 겨울방학 방과후과정 급식·간식이에요. (우준 점심과 아침·저녁은 지원님이 알려 주시면 채워져요.)</p>
         <div class="meal-grid" id="mealGrid"></div>
       </div>
     </section>
@@ -2322,7 +2322,7 @@
       html += '<th colspan="2" class="' + cls.join(' ') + '">' + lbl + '<span class="wk-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></th>';
     });
     html += '</tr><tr>';
-    idxs.forEach(function () { html += '<th class="sub-wj">우준</th><th class="sub-sa">수안 · 열매반</th>'; });
+    idxs.forEach(function () { html += '<th class="sub-wj">우준</th><th class="sub-sa">수안</th>'; });
     html += '</tr></thead><tbody>';
 
     WK_HOURS.forEach(function (hr, rIdx) {
@@ -2405,10 +2405,10 @@
 
       var lunchHtml = '';
       if (!m) {
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안 (열매반)</span></div>'
+        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안</span></div>'
           + '<div class="meal-nolunch">이 주 식단은 아직 없어요</div></div>';
       } else if (m.off) {
-        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안 (열매반)</span></div>'
+        lunchHtml = '<div class="meal-block meal-lunch"><div class="meal-lbl"><span>점심 · 수안</span></div>'
           + '<div class="meal-tag ' + (m.offCls || 'holiday') + '">' + esc(m.off) + '</div>'
           + '<div class="meal-nolunch">우준·수안 모두 휴원이에요</div></div>';
       } else {
@@ -2418,10 +2418,10 @@
         var saKcal = sa.kcal ? '<div class="meal-kcal">' + sa.kcal + ' kcal</div>' : '';
         lunchHtml = '<div class="meal-lunch-split">'
           + '<div class="meal-block meal-lunch meal-wj"><div class="meal-lbl"><span>우준 점심</span></div>' + (wjItems || '<span class="meal-blank">–</span>') + '</div>'
-          + '<div class="meal-block meal-lunch meal-sa"><div class="meal-lbl"><span>수안 점심 · 열매반</span>' + saBadge + '</div>'
+          + '<div class="meal-block meal-lunch meal-sa"><div class="meal-lbl"><span>수안 점심</span>' + saBadge + '</div>'
           + (mealItemsHtml(sa) || '<span class="meal-blank">–</span>') + saKcal + '</div>';
         if (m.snack) {
-          lunchHtml += '<div class="meal-block meal-snack"><div class="meal-lbl"><span>수안 간식 · 열매반</span></div>' + mealItemsHtml(m.snack) + '</div>';
+          lunchHtml += '<div class="meal-block meal-snack"><div class="meal-lbl"><span>수안 간식</span></div>' + mealItemsHtml(m.snack) + '</div>';
         }
         lunchHtml += '</div>';
       }
