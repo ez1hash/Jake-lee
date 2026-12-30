@@ -1367,7 +1367,33 @@
   function scheduleOf(d) {
     var dk = keyOf(d);
     var base = WEEK_SCHEDULE[dk] || { family: [], wj: [], sa: [] };
-    return applyYeolmae(dk, base);
+    return applyRecurring(dk, applyYeolmae(dk, base));
+  }
+  /* v7.2 매주 반복 일정 (2026-12-30 ~ · 수안): 수요일 16:00~17:00 비끄아트 미술학원 / 금요일 15:00~16:00 씽크빅 선생님
+     날짜별 시간표에 이미 같은 일정이 있으면 두 번 넣지 않고, 공휴일(KR_HOLIDAYS)·큰 칸(big, 예: 2027-01-01 신정)인 날은 넣지 않아요. */
+  var RECURRING_FROM = '2026-12-30';
+  var RECURRING_SCHEDULE = {
+    3: [{ start: hm(16), end: hm(17), title: '비끄아트 미술학원', timeLbl: '16:00~17:00', cls: 'evt-sa' }],
+    5: [{ start: hm(15), end: hm(16), title: '씽크빅 선생님', timeLbl: '15:00~16:00', cls: 'evt-sa' }]
+  };
+  function applyRecurring(dk, s) {
+    if (!s || s.big || dk < RECURRING_FROM || KR_HOLIDAYS[dk]) return s;
+    var p = dk.split('-');
+    var dow = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay();
+    var add = RECURRING_SCHEDULE[dow];
+    if (!add || !add.length) return s;
+    var out = {
+      family: (s.family || []).slice(),
+      wj: (s.wj || []).slice(),
+      sa: (s.sa || []).slice(),
+      big: s.big,
+      bigTitle: s.bigTitle
+    };
+    add.forEach(function (a) {
+      var dup = out.sa.some(function (b) { return b.title === a.title && b.start === a.start && b.end === a.end; });
+      if (!dup) out.sa.push(a);
+    });
+    return out;
   }
   /* 겨울방학 하원 시간 (2026-12-30 ~ 2027-02-19): 월·수·금 09:00~14:00 / 화·목 09:00~16:00 */
   function kinderHoursOf(dk) {
