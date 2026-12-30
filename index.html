@@ -1097,6 +1097,78 @@
   .meal-snack-box .meal-item { font-size: 11px; line-height: 1.2; }
   .meal-tag { min-height: 46px; font-size: 18px; }
   .meal-nolunch { margin-top: 1px; font-size: 11px; }
+
+  /* ================= v8.2 ================= */
+  /* ---- 홈: 아빠의 할일 초컴팩트 카드 (우준's Plan 높이) ---- */
+  .sum-card.papa-compact { padding: 9px 12px 10px; }
+  .sum-card.papa-compact .card-head { margin-bottom: 5px; }
+  .sum-card.papa-compact .card-title { font-size: 17px; line-height: 1.15; gap: 4px; }
+  .sum-card.papa-compact .chip { font-size: 11px; padding: 3px 8px; }
+  .papa-clist { display: flex; flex-direction: column; gap: 4px; }
+  .papa-crow { position: relative; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 6px 2px 5px; border-radius: 10px; border: 1.5px solid #E8E3F8; background: #FFFFFF; cursor: pointer; overflow: hidden; }
+  .papa-crow:active { transform: scale(0.985); }
+  .papa-crow.done { background: #F5F3FF; border-color: #C4B5FD; }
+  .papa-crow.late { border-color: #FCA5A5; background: #FFF7F7; }
+  .papa-crow.late.done { border-color: #C4B5FD; background: #F5F3FF; }
+  .papa-crow.empty { cursor: default; border-style: dashed; background: #FAF9FF; }
+  .papa-cb { font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 6px; background: #EDE9FE; color: #6D28D9; flex-shrink: 0; line-height: 1.45; white-space: nowrap; }
+  .papa-crow.late .papa-cb { background: #FEE2E2; color: #B91C1C; }
+  .papa-cbox { width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C4B5FD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #FFFFFF; flex-shrink: 0; }
+  .papa-crow.done .papa-cbox { background: #7C3AED; border-color: #6D28D9; }
+  .papa-crow.empty .papa-cbox { border-color: transparent; background: transparent; }
+  .papa-cico { font-size: 14px; line-height: 1; flex-shrink: 0; }
+  .papa-ctxt { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .papa-ctxt.none { color: var(--ink-faint); }
+  .papa-crow.done .papa-ctxt { text-decoration: line-through; color: #64748B; }
+  .papa-ctag { font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #EDE9FE; color: #6D28D9; flex-shrink: 0; white-space: nowrap; }
+  .papa-ctag.late { background: #FEE2E2; color: #B91C1C; }
+  .papa-crow.done .papa-ctag { background: #DCFCE7; color: #15803D; }
+  .papa-cmore { font-family: inherit; font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1.5px solid #FCA5A5; background: #FFFFFF; color: #B91C1C; cursor: pointer; flex-shrink: 0; line-height: 1.45; }
+  .papa-cmore:active { transform: scale(0.94); }
+  .papa-cprog { font-size: 11px; font-weight: 900; color: #6D28D9; flex-shrink: 0; min-width: 24px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .papa-cbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #EDE9FE; }
+  .papa-cfill { display: block; height: 100%; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, #A78BFA, #7C3AED); transition: width .3s ease; }
+  .papa-crow.late .papa-cbar { background: #FEE2E2; }
+
+  /* ---- 달성 탭 v8.2: 아이별 스티커판 2개 + 하단 2열 (TOP 3 | 아빠 달성률) ---- */
+  .sticker-card { padding: 12px 14px; }
+  .sticker-card .card-head { margin-bottom: 6px; }
+  .sticker-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 720px) { .sticker-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sticker-board { border: 2px solid var(--line); border-radius: 16px; padding: 7px 9px 8px; background: #FFFFFF; min-width: 0; }
+  .sticker-board.wj { border-color: var(--wj-line); background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 54px); }
+  .sticker-board.sa { border-color: var(--sa-line); background: linear-gradient(180deg, #FFF1F7 0%, #FFFFFF 54px); }
+  .sticker-board.won { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28); }
+  .sb-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; min-height: 20px; }
+  .sb-name { font-size: 15px; font-weight: 900; white-space: nowrap; }
+  .sticker-board.wj .sb-name { color: var(--wj-deep); }
+  .sticker-board.sa .sb-name { color: var(--sa-deep); }
+  .sb-count { font-size: 11px; font-weight: 900; color: #92400E; background: #FEF3C7; padding: 2px 8px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+  .sb-win { display: none; font-size: 12px; font-weight: 900; color: #B45309; white-space: nowrap; }
+  .sticker-board.won .sb-win { display: inline-block; animation: fbTwinkle 1s ease-in-out infinite; }
+  .sticker-row { gap: 6px; }
+  .sticker-cell { min-height: 52px; padding: 3px 3px 2px; border-radius: 13px; }
+  .sticker-cell .sc-dow { font-size: 11.5px; }
+  .sticker-cell .sc-date { font-size: 9px; }
+  .sticker-cell .sc-star { font-size: 20px; }
+  .sticker-cell .sc-pct { font-size: 9px; }
+  .sticker-note { margin-top: 6px; font-size: 11.5px; }
+  .sticker-card .reward-box { margin-top: 5px; padding: 4px 10px; }
+  .sticker-card .reward-input { min-height: 30px; font-size: 14px; }
+
+  .ach-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  @media (max-width: 820px) { .ach-bottom-grid { grid-template-columns: minmax(0, 1fr); } }
+  .ach-bottom-grid .card { padding: 11px 14px 12px; }
+  .ach-bottom-grid .card-head { margin-bottom: 6px; }
+  .ach-bottom-grid .card-title { font-size: 17px; line-height: 1.2; }
+  .ach-bottom-grid .missed-list { gap: 6px; }
+  .ach-bottom-grid .missed-row { padding: 6px 9px; font-size: 13.5px; }
+  .ach-bottom-grid .missed-bar { width: 70px; height: 9px; }
+  .ach-bottom-grid .missed-pct { min-width: 68px; font-size: 11.5px; }
+  .ach-bottom-grid .papa-rate-list { gap: 7px; }
+  .ach-bottom-grid .papa-rate-row .pr-top { margin-bottom: 3px; }
+  .ach-bottom-grid .papa-rate-row .pr-track { height: 11px; }
+  .ach-bottom-grid .papa-rate-hint { font-size: 11px; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -1228,12 +1300,12 @@
 
       <!-- Today Plan Row -->
       <div class="plan-grid">
-        <div class="card sum-card papa">
+        <div class="card sum-card papa papa-compact">
           <div class="card-head">
             <h2 class="card-title">💜 아빠의 할일</h2>
             <span class="chip" style="background:var(--fm-bg);color:var(--fm);" id="homePapaChip">오늘</span>
           </div>
-          <div class="papa-list" id="homePapaList"></div>
+          <div class="papa-clist" id="homePapaList"></div>
         </div>
         <div class="card sum-card wj">
           <div class="card-head">
@@ -1379,19 +1451,44 @@
         </div>
       </div>
 
-      <div class="ach-mid-grid">
-        <div class="card sticker-card">
+      <div class="card sticker-card">
+        <div class="card-head">
+          <h2 class="card-title">⭐ 주간 칭찬 스티커판</h2>
+          <span class="chip" id="stickerWeekChip">12/28 ~ 1/1</span>
+        </div>
+        <div class="sticker-boards">
+          <div class="sticker-board wj" id="stickerBoardWj">
+            <div class="sb-head">
+              <span class="sb-name">💙 우준</span>
+              <span class="sb-count" id="stickerCountWj">★ 0/5</span>
+              <span class="sb-win" id="stickerWinWj">🎉 5장 완성!</span>
+            </div>
+            <div class="sticker-row" id="stickerRowWj"></div>
+          </div>
+          <div class="sticker-board sa" id="stickerBoardSa">
+            <div class="sb-head">
+              <span class="sb-name">💗 수안</span>
+              <span class="sb-count" id="stickerCountSa">★ 0/5</span>
+              <span class="sb-win" id="stickerWinSa">🎉 5장 완성!</span>
+            </div>
+            <div class="sticker-row" id="stickerRowSa"></div>
+          </div>
+        </div>
+        <div class="sticker-note">평일(월~금) 그날 <b>80% 이상</b> 달성하면 그 아이 스티커판에 별 1장! 5장을 모으면 보상!</div>
+        <div class="reward-box" id="rewardBox">
+          <span class="reward-lbl">🎁 보상</span>
+          <input type="text" id="rewardInput" class="reward-input" maxlength="60" placeholder="보상 문구를 적어주세요" value="토요일에 먹고싶은거 하나먹기 쿠폰">
+          <span class="reward-win" id="rewardWin">🎉 5장 완성! 보상 획득!</span>
+        </div>
+      </div>
+
+      <div class="ach-bottom-grid">
+        <div class="card missed-card">
           <div class="card-head">
-            <h2 class="card-title">⭐ 주간 칭찬 스티커판</h2>
-            <span class="chip" id="stickerWeekChip">12/28 ~ 1/1</span>
+            <h2 class="card-title">🕳️ 자주 빼먹는 할일 TOP 3</h2>
+            <span class="chip" id="missedChip">이번 주</span>
           </div>
-          <div class="sticker-row" id="stickerRow"></div>
-          <div class="sticker-note">평일(월~금) 하루 <b>80% 이상</b> 달성하면 별 스티커 1장! 5장을 모으면 보상!</div>
-          <div class="reward-box" id="rewardBox">
-            <span class="reward-lbl">🎁 보상</span>
-            <input type="text" id="rewardInput" class="reward-input" maxlength="60" placeholder="보상 문구를 적어주세요" value="토요일에 먹고싶은거 하나먹기 쿠폰">
-            <span class="reward-win" id="rewardWin">🎉 5장 완성! 보상 획득!</span>
-          </div>
+          <div class="missed-list" id="missedList"></div>
         </div>
 
         <div class="card papa-rate-card">
@@ -1402,14 +1499,6 @@
           <div class="papa-rate-list" id="papaRateList"></div>
           <div class="papa-rate-hint">홈 탭 '아빠의 할일'에서 체크하면 여기 막대에 바로 올라가요!</div>
         </div>
-      </div>
-
-      <div class="card missed-card">
-        <div class="card-head">
-          <h2 class="card-title">🕳️ 자주 빼먹는 할일 TOP 3</h2>
-          <span class="chip" id="missedChip">이번 주</span>
-        </div>
-        <div class="missed-list" id="missedList"></div>
       </div>
     </section>
 
@@ -1558,14 +1647,14 @@
      주기(주·2주·한달)마다 시드 기반 의사랜덤으로 그 주기의 날짜들에 중복 없이 분산 배정해요.
      같은 날 새로고침해도 배정은 바뀌지 않아요 (periodKey + cycle 로 시드가 고정). */
   var PAPA_CHORES = {
-    w: { label: '주 단위', unit: '이번 주', items: [
+    w: { label: '주 단위', short: '주간', unit: '이번 주', items: [
       { id: 'w1', icon: '🛏️', text: '베개커버 세탁' },
       { id: 'w2', icon: '🚿', text: '안방 화장실 청소' },
       { id: 'w3', icon: '🚽', text: '거실 화장실 청소' },
       { id: 'w4', icon: '🧺', text: '세탁기 건조기 청소' },
       { id: 'w5', icon: '👟', text: '신발장 청소' }
     ] },
-    b: { label: '2주 단위', unit: '이번 2주', items: [
+    b: { label: '2주 단위', short: '2주', unit: '이번 2주', items: [
       { id: 'b1', icon: '🛌', text: '이불 빨래' },
       { id: 'b2', icon: '🧽', text: '매트 빨래' },
       { id: 'b3', icon: '🧱', text: '레고 먼지 털기' },
@@ -1573,7 +1662,7 @@
       { id: 'b5', icon: '🧊', text: '냉장고 정리' },
       { id: 'b6', icon: '🧹', text: '바닥 스팀청소' }
     ] },
-    m: { label: '한달 단위', unit: '이번 달', items: [
+    m: { label: '한달 단위', short: '한달', unit: '이번 달', items: [
       { id: 'm1', icon: '📦', text: '팬트리 정리' },
       { id: 'm2', icon: '🌀', text: '실링팬 청소' },
       { id: 'm3', icon: '💨', text: '환풍기 청소' },
@@ -2796,11 +2885,19 @@
     }
     return readJson('hist_chk_' + dk, []);
   }
-  /* ⭐ 주간 칭찬 스티커판: 평일 하루 80% 이상이면 별 1장, 5장 모으면 보상 칸 반짝! */
+  /* ⭐ 주간 칭찬 스티커판 (v8.2): 우준·수안 각자 평일 하루 80% 이상이면 별 1장, 5장 모으면 보상! */
+  function kidRateOn(kidKey, dk) {
+    var ck = cycleKey(new Date());
+    if (dk === ck) {
+      var tasks = kidTasksToday(kidKey === 'wj' ? '우준' : '수안');
+      var dn = tasks.filter(function (t) { return isDone(t.id); }).length;
+      return tasks.length ? Math.round(dn / tasks.length * 100) : 0;
+    }
+    var h = readJson('progress_history_' + dk.slice(0, 7), {});
+    var p = h[dk] && h[dk][kidKey];
+    return (p && p[1] > 0) ? Math.round(p[0] / p[1] * 100) : 0;
+  }
   function renderStickerBoard() {
-    var row = document.getElementById('stickerRow');
-    if (!row) return;
-    row.innerHTML = '';
     var now = new Date();
     var ck = cycleKey(now);
     var mon = papaMondayOf(now);
@@ -2808,27 +2905,39 @@
     for (var i = 0; i < 5; i++) days.push(addDays(mon, i));
     var chip = document.getElementById('stickerWeekChip');
     if (chip) chip.textContent = (days[0].getMonth() + 1) + '/' + days[0].getDate() + ' ~ ' + (days[4].getMonth() + 1) + '/' + days[4].getDate();
-    var stars = 0;
-    days.forEach(function (d) {
-      var dk = keyOf(d);
-      var isFuture = dk > ck;
-      var isToday = dk === ck;
-      var rate = isFuture ? 0 : combinedRateOn(dk);
-      var earned = !isFuture && rate >= 80;
-      if (earned) stars++;
-      var cell = document.createElement('div');
-      cell.className = 'sticker-cell' + (earned ? ' earned' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
-      cell.innerHTML = '<span class="sc-dow">' + DOW_KR[d.getDay()] + '</span>'
-        + '<span class="sc-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>'
-        + '<span class="sc-star">' + (earned ? '★' : '☆') + '</span>'
-        + '<span class="sc-pct">' + (isFuture ? '&nbsp;' : (rate + '%')) + '</span>';
-      row.appendChild(cell);
+    var anyWon = false;
+    [['wj', 'Wj'], ['sa', 'Sa']].forEach(function (pair) {
+      var kidKey = pair[0], suf = pair[1];
+      var row = document.getElementById('stickerRow' + suf);
+      if (!row) return;
+      row.innerHTML = '';
+      var stars = 0;
+      days.forEach(function (d) {
+        var dk = keyOf(d);
+        var isFuture = dk > ck;
+        var isToday = dk === ck;
+        var rate = isFuture ? 0 : kidRateOn(kidKey, dk);
+        var earned = !isFuture && rate >= 80;
+        if (earned) stars++;
+        var cell = document.createElement('div');
+        cell.className = 'sticker-cell' + (earned ? ' earned' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
+        cell.innerHTML = '<span class="sc-dow">' + DOW_KR[d.getDay()] + '</span>'
+          + '<span class="sc-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>'
+          + '<span class="sc-star">' + (earned ? '★' : '☆') + '</span>'
+          + '<span class="sc-pct">' + (isFuture ? '&nbsp;' : (rate + '%')) + '</span>';
+        row.appendChild(cell);
+      });
+      var cnt = document.getElementById('stickerCount' + suf);
+      if (cnt) cnt.textContent = '★ ' + stars + '/5';
+      var board = document.getElementById('stickerBoard' + suf);
+      var won = stars >= 5;
+      if (board) board.classList.toggle('won', won);
+      if (won) anyWon = true;
     });
     var box = document.getElementById('rewardBox');
-    var won = stars >= 5;
-    if (box) box.classList.toggle('won', won);
-    if (won && lastStickerWon === false) { burstConfetti(); sfxCelebrate(); }
-    lastStickerWon = won;
+    if (box) box.classList.toggle('won', anyWon);
+    if (anyWon && lastStickerWon === false) { burstConfetti(); sfxCelebrate(); }
+    lastStickerWon = anyWon;
   }
   /* 🕳️ 자주 빼먹는 할일 TOP 3 — 이번 주(월~오늘) 기준 완료율 낮은 항목 */
   function renderTopMissed() {
@@ -2898,7 +3007,31 @@
       el.appendChild(row);
     });
   }
-  /* 💜 홈 탭: 아빠의 할일 카드 */
+  /* 💜 홈 탭: 아빠의 할일 카드 (v8.2 초컴팩트 — 주기별 1줄, 우준's Plan 높이) */
+  var papaRowSel = { w: 0, b: 0, m: 0 };
+  /* 이 주기의 할일 줄: (오늘 할일 → 밀린 할일 → 오늘 완료한 할일) 순서 */
+  function papaQueueOf(cycle, now) {
+    var p = papaPeriodOf(cycle, now);
+    var amap = papaAssignment(cycle, p.key, p.len);
+    var todayKey = keyOf(now);
+    var todayChore = papaChoreOn(cycle, now);
+    var pending = [], done = [];
+    function classify(item, tag) {
+      var key = papaChoreKey(cycle, p.key, item.id);
+      var doneDate = localStorage.getItem(key);
+      if (!doneDate) { pending.push({ item: item, tag: tag, key: key, doneDate: null }); return; }
+      if (todayChore && item.id === todayChore.id) done.push({ item: item, tag: '완료', key: key, doneDate: doneDate });
+      else if (doneDate === todayKey) done.push({ item: item, tag: '완료', key: key, doneDate: doneDate });
+    }
+    if (todayChore) classify(todayChore, '오늘');
+    for (var i = 0; i < p.idx; i++) {
+      var it = amap[i];
+      if (!it) continue;
+      if (todayChore && it.id === todayChore.id) continue;
+      classify(it, '밀림');
+    }
+    return pending.concat(done);
+  }
   function renderChores() {
     var el = document.getElementById('homePapaList');
     if (!el) return;
@@ -2908,75 +3041,63 @@
     el.innerHTML = '';
     PAPA_CYCLES.forEach(function (cycle) {
       var cfg = PAPA_CHORES[cycle];
-      var p = papaPeriodOf(cycle, now);
       var cnt = papaDoneCount(cycle, now);
       var pct = Math.round(cnt.done / cnt.total * 100);
-      var sec = document.createElement('div');
-      sec.className = 'papa-sec papa-' + cycle;
-      var head = document.createElement('div');
-      head.className = 'papa-sec-head';
-      head.innerHTML = '<span class="papa-sec-name">' + cfg.label + '</span>'
-        + '<span class="papa-sec-prog">' + cnt.done + '/' + cnt.total + ' · ' + pct + '%</span>';
-      sec.appendChild(head);
-      var track = document.createElement('div');
-      track.className = 'papa-track';
-      track.innerHTML = '<div class="papa-fill" style="width:' + pct + '%"></div>';
-      sec.appendChild(track);
-
-      var todayKey = keyOf(now);
-      var todayChore = papaChoreOn(cycle, now);
-      var rows = [];
-      if (todayChore) rows.push({ item: todayChore, tag: '오늘', key: papaChoreKey(cycle, p.key, todayChore.id) });
-      var over = papaOverdue(cycle, now);
-      var maxOver = 1;
-      for (var i = 0; i < over.length && i < maxOver; i++) {
-        rows.push({ item: over[i].item, tag: '밀림', key: papaChoreKey(cycle, p.key, over[i].item.id) });
+      var queue = papaQueueOf(cycle, now);
+      var sel = papaRowSel[cycle] || 0;
+      if (sel < 0 || sel >= queue.length) sel = 0;
+      papaRowSel[cycle] = sel;
+      var barHtml = '<span class="papa-cbar"><span class="papa-cfill" style="width:' + pct + '%"></span></span>';
+      var row = document.createElement('div');
+      row.setAttribute('data-cycle', cycle);
+      if (!queue.length) {
+        row.className = 'papa-crow empty';
+        row.innerHTML = '<span class="papa-cb">' + cfg.short + '</span>'
+          + '<span class="papa-cbox"></span>'
+          + '<span class="papa-ctxt none">오늘은 없어요</span>'
+          + '<span class="papa-cprog">' + cnt.done + '/' + cnt.total + '</span>'
+          + barHtml;
+        el.appendChild(row);
+        return;
       }
-      /* 오늘 체크해서 끝낸 밀린 할일은 '완료'로 남겨 보여줘요 */
-      var doneToday = [];
-      var amap = papaAssignment(cycle, p.key, p.len);
-      for (var di = 0; di < p.idx; di++) {
-        var dit = amap[di];
-        if (!dit) continue;
-        if (todayChore && dit.id === todayChore.id) continue;
-        if (localStorage.getItem(papaChoreKey(cycle, p.key, dit.id)) === todayKey) doneToday.push(dit);
-      }
-      for (var dj = Math.max(0, doneToday.length - 2); dj < doneToday.length; dj++) {
-        if (rows.length >= 3) break;
-        rows.push({ item: doneToday[dj], tag: '완료', key: papaChoreKey(cycle, p.key, doneToday[dj].id) });
-      }
-      if (rows.length) {
-        rows.forEach(function (r) {
-          var doneDate = localStorage.getItem(r.key);
-          var row = document.createElement('div');
-          row.className = 'papa-row' + (doneDate ? ' done' : '');
-          row.setAttribute('role', 'button');
-          row.innerHTML = '<span class="papa-box">' + (doneDate ? '✓' : '') + '</span>'
-            + '<span class="papa-ico">' + r.item.icon + '</span>'
-            + '<span class="papa-txt">' + esc(r.item.text) + '</span>'
-            + '<span class="papa-tag' + (r.tag === '밀림' ? ' late' : '') + '">' + (doneDate ? '완료' : r.tag) + '</span>';
-          row.addEventListener('click', function () {
-            if (localStorage.getItem(r.key)) { localStorage.removeItem(r.key); sfxUncheck(); }
-            else { localStorage.setItem(r.key, keyOf(new Date())); sfxCheck(); }
-            renderChores();
-            renderAchievement();
-          });
-          sec.appendChild(row);
+      var cur = queue[sel];
+      var isDone = !!cur.doneDate;
+      row.className = 'papa-crow' + (isDone ? ' done' : '') + (cur.tag === '밀림' ? ' late' : '');
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', cfg.label + ' ' + cur.item.text + ' ' + (isDone ? '완료' : cur.tag));
+      row.innerHTML = '<span class="papa-cb">' + cfg.short + '</span>'
+        + '<span class="papa-cbox">' + (isDone ? '✓' : '') + '</span>'
+        + '<span class="papa-cico">' + cur.item.icon + '</span>'
+        + '<span class="papa-ctxt">' + esc(cur.item.text) + '</span>'
+        + '<span class="papa-ctag' + (cur.tag === '밀림' ? ' late' : '') + '">' + cur.tag + '</span>';
+      if (queue.length > 1) {
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'papa-cmore';
+        more.textContent = '+' + (queue.length - 1);
+        more.setAttribute('aria-label', cfg.label + ' 다른 할일 보기');
+        more.addEventListener('click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          papaRowSel[cycle] = (sel + 1) % queue.length;
+          renderChores();
         });
-        if (over.length > maxOver) {
-          var more = document.createElement('div');
-          more.className = 'papa-more';
-          more.textContent = '+' + (over.length - maxOver) + '개 더 밀렸어요';
-          sec.appendChild(more);
-        }
-      } else {
-        var none = document.createElement('div');
-        none.className = 'papa-none';
-        var nx = papaNextDue(cycle, now);
-        none.textContent = '오늘은 없어요' + (nx ? ' · 다음 ' + DOW_KR[nx.date.getDay()] + '요일 ' + nx.item.text : '');
-        sec.appendChild(none);
+        row.appendChild(more);
       }
-      el.appendChild(sec);
+      var prog = document.createElement('span');
+      prog.className = 'papa-cprog';
+      prog.textContent = cnt.done + '/' + cnt.total;
+      row.appendChild(prog);
+      var bar = document.createElement('span');
+      bar.className = 'papa-cbar';
+      bar.innerHTML = '<span class="papa-cfill" style="width:' + pct + '%"></span>';
+      row.appendChild(bar);
+      row.addEventListener('click', function () {
+        if (localStorage.getItem(cur.key)) { localStorage.removeItem(cur.key); sfxUncheck(); }
+        else { localStorage.setItem(cur.key, keyOf(new Date())); sfxCheck(); }
+        renderChores();
+        renderAchievement();
+      });
+      el.appendChild(row);
     });
   }
   var lastStickerWon = null;
