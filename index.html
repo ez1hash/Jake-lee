@@ -897,6 +897,7 @@
   .nav-btn .nl-multi .nl-amp { font-size: 0.8em; opacity: 0.9; }
 
   /* ---- 홈: 아빠의 할일 ---- */
+  .plan-grid, .home-bottom-grid { align-items: start; }
   .sum-card.papa { border-color: var(--fm-line); background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 64px); }
   .papa-list { display: flex; flex-direction: column; gap: 8px; }
   .papa-sec { border: 1.5px solid var(--fm-line); background: rgba(255, 255, 255, 0.88); border-radius: 13px; padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -952,9 +953,9 @@
   .ach-side .ach-stats { margin-bottom: 0; }
   .ach-hero .heatmap { gap: 3px; margin-top: 0; }
   .ach-hero .hm-dow { font-size: 10px; padding: 0; }
-  .ach-hero .hm-cell { aspect-ratio: auto; height: 22px; font-size: 10px; border-radius: 6px; }
-  .flame-badge { position: relative; width: 136px; flex-shrink: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px 8px; border: 3px solid #CBD5E1; background: linear-gradient(160deg, #F8FAFC, #E2E8F0); color: #475569; overflow: hidden; }
-  .flame-badge .fb-flame { font-size: 34px; line-height: 1; filter: grayscale(1); opacity: 0.4; }
+  .ach-hero .hm-cell { aspect-ratio: auto; height: 18px; font-size: 10px; border-radius: 5px; }
+  .flame-badge { position: relative; width: 136px; flex-shrink: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px 8px; border: 3px dashed #CBD5E1; background: linear-gradient(160deg, #F8FAFC, #EEF2F7); color: #64748B; overflow: hidden; }
+  .flame-badge .fb-flame { font-size: 34px; line-height: 1; filter: saturate(0.45); opacity: 0.75; }
   .flame-badge .fb-days { font-size: 32px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
   .flame-badge .fb-days small { font-size: 14px; margin-left: 1px; }
   .flame-badge .fb-tier { font-size: 10.5px; font-weight: 900; margin-top: 4px; text-align: center; word-break: keep-all; line-height: 1.15; padding: 0 2px; }
@@ -1007,6 +1008,7 @@
   .papa-rate-row .pr-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #C4B5FD 0%, #7C3AED 100%); transition: width .3s ease; }
   .papa-rate-row .pr-fill.pr-b { background: linear-gradient(90deg, #93C5FD 0%, #4F46E5 100%); }
   .papa-rate-row .pr-fill.pr-m { background: linear-gradient(90deg, #F9A8D4 0%, #DB2777 100%); }
+  .papa-rate-hint { margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--ink-faint); }
 
   .missed-list { display: flex; flex-direction: column; gap: 7px; }
   .missed-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; background: var(--card-soft); border: 1.5px solid var(--line); font-size: 14px; font-weight: 800; }
@@ -1024,7 +1026,8 @@
   .missed-empty { text-align: center; font-size: 13px; font-weight: 800; color: var(--ink-faint); padding: 14px 6px; background: var(--card-soft); border-radius: 12px; border: 1.5px dashed var(--line); }
 
   /* ---- 주간일정: 구글 캘린더형 시간 비례 막대 ---- */
-  .wk-table.wk-cal { min-width: 0; border-spacing: 5px; }
+  .wk-table.wk-cal { min-width: 680px; border-spacing: 5px; }
+  @media (min-width: 1000px) { .wk-table.wk-cal { min-width: 0; } }
   .wk-table.wk-cal th.time-col { width: 52px; }
   .wk-table.wk-cal td.wk-time-col { height: var(--wk-h); width: 52px; padding: 0; background: transparent; border: none; vertical-align: top; }
   .wk-time-inner { position: relative; height: var(--wk-h); }
@@ -1079,7 +1082,7 @@
   .meal-dinner .meal-line-box { background: #FFF7ED; border-color: #FED7AA; }
   .meal-sec-head { font-size: 12px; font-weight: 900; color: #0369A1; display: flex; align-items: center; gap: 5px; }
   .meal-sec-head::after { content: ''; flex: 1; height: 1.5px; background: #BAE6FD; border-radius: 2px; }
-  .meal-lunch2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
+  .meal-lunch2 { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 5px; align-items: stretch; }
   .meal-lcol { min-width: 0; border-radius: 10px; border: 1.5px solid var(--line); padding: 4px 5px 5px; display: flex; flex-direction: column; gap: 3px; }
   .meal-lcol.meal-wj { background: #F8FAFC; border-color: var(--line); }
   .meal-lcol.meal-sa { background: #F0F9FF; border-color: #BAE6FD; }
@@ -1090,7 +1093,7 @@
   .meal-lcol .meal-badge { font-size: 9px; padding: 1px 5px; }
   .meal-snack-box { border-radius: 10px; border: 1.5px solid #F0ABFC; background: #FDF4FF; padding: 4px 7px 5px; }
   .meal-snack-head { font-size: 10.5px; font-weight: 900; color: #A21CAF; margin-bottom: 2px; justify-content: flex-start; gap: 4px; }
-  .meal-snack-head small { font-size: 9px; color: var(--ink-faint); }
+  .meal-snack-head small { font-size: 9px; color: var(--ink-faint); margin-left: 5px; }
   .meal-snack-box .meal-item { font-size: 11px; line-height: 1.2; }
   .meal-tag { min-height: 46px; font-size: 18px; }
   .meal-nolunch { margin-top: 1px; font-size: 11px; }
@@ -1397,6 +1400,7 @@
             <span class="chip" style="background:var(--fm-bg);color:var(--fm);" id="papaRateChip">이번 주</span>
           </div>
           <div class="papa-rate-list" id="papaRateList"></div>
+          <div class="papa-rate-hint">홈 탭 '아빠의 할일'에서 체크하면 여기 막대에 바로 올라가요!</div>
         </div>
       </div>
 
@@ -2924,7 +2928,7 @@
       var rows = [];
       if (todayChore) rows.push({ item: todayChore, tag: '오늘', key: papaChoreKey(cycle, p.key, todayChore.id) });
       var over = papaOverdue(cycle, now);
-      var maxOver = 2;
+      var maxOver = 1;
       for (var i = 0; i < over.length && i < maxOver; i++) {
         rows.push({ item: over[i].item, tag: '밀림', key: papaChoreKey(cycle, p.key, over[i].item.id) });
       }
@@ -2938,6 +2942,7 @@
         if (localStorage.getItem(papaChoreKey(cycle, p.key, dit.id)) === todayKey) doneToday.push(dit);
       }
       for (var dj = Math.max(0, doneToday.length - 2); dj < doneToday.length; dj++) {
+        if (rows.length >= 3) break;
         rows.push({ item: doneToday[dj], tag: '완료', key: papaChoreKey(cycle, p.key, doneToday[dj].id) });
       }
       if (rows.length) {
