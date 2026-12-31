@@ -799,8 +799,6 @@
   .meal-card.today .meal-dow { color: #1D4ED8; }
   .meal-date { display: block; font-size: 12px; font-weight: 800; color: var(--ink-faint); margin-top: 1px; }
   .meal-today-badge { font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: #2563EB; color: #FFFFFF; white-space: nowrap; }
-  .meal-hi { background: linear-gradient(135deg, #FFF7D6 0%, #FFE3B0 100%); border: 2px solid #F59E0B; border-radius: 14px; padding: 8px 8px; text-align: center; font-size: 15px; font-weight: 900; color: #7C2D12; line-height: 1.3; word-break: keep-all; }
-  .meal-hi-lbl { display: block; font-size: 10px; font-weight: 900; color: #B45309; margin-bottom: 2px; }
   .meal-block { border-radius: 12px; background: var(--card-soft); border: 1.5px solid var(--line); padding: 7px 9px; min-width: 0; }
   .meal-block.meal-lunch { background: #F0F9FF; border-color: #BAE6FD; }
   .meal-block.meal-dinner { background: #FFF7ED; border-color: #FED7AA; }
@@ -1068,8 +1066,6 @@
   .meal-card { padding: 9px 9px 9px; gap: 6px; }
   .meal-day-head { margin-bottom: 1px; }
   .meal-dow { font-size: 17px; }
-  .meal-hi { padding: 5px 6px; font-size: 13px; }
-  .meal-hi-lbl { font-size: 9px; margin-bottom: 1px; }
   .meal-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .meal-line-lbl { flex: 0 0 32px; font-size: 12px; font-weight: 900; color: var(--ink-soft); display: flex; flex-direction: column; line-height: 1.1; }
   .meal-line-lbl small { font-size: 9px; font-weight: 800; color: var(--ink-faint); }
@@ -1082,7 +1078,7 @@
   .meal-dinner .meal-line-box { background: #FFF7ED; border-color: #FED7AA; }
   .meal-sec-head { font-size: 12px; font-weight: 900; color: #0369A1; display: flex; align-items: center; gap: 5px; }
   .meal-sec-head::after { content: ''; flex: 1; height: 1.5px; background: #BAE6FD; border-radius: 2px; }
-  .meal-lunch2 { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 5px; align-items: stretch; }
+  .meal-lunch2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
   .meal-lcol { min-width: 0; border-radius: 10px; border: 1.5px solid var(--line); padding: 4px 5px 5px; display: flex; flex-direction: column; gap: 3px; }
   .meal-lcol.meal-wj { background: #F8FAFC; border-color: var(--line); }
   .meal-lcol.meal-sa { background: #F0F9FF; border-color: #BAE6FD; }
@@ -1170,6 +1166,17 @@
   .ach-bottom-grid .papa-rate-row .pr-top { margin-bottom: 2px; font-size: 12.5px; }
   .ach-bottom-grid .papa-rate-row .pr-track { height: 10px; }
   .ach-bottom-grid .papa-rate-hint { font-size: 11px; margin-top: 2px; }
+  /* ================= v8.3 ================= */
+  /* ---- 식단 탭: 오늘의 하이라이트 제거 · 점심 좌우 1:1 · 긴 메뉴 줄바꿈 정리 ---- */
+  .meal-lcol { padding: 4px 5px 6px; gap: 3px; }
+  .meal-lcol .ml-head { align-items: center; gap: 2px; line-height: 1.15; }
+  .meal-lcol .ml-head > span:first-child { flex: 0 0 auto; white-space: nowrap; }
+  .meal-lcol .meal-badge { flex: 0 0 auto; font-size: 8px; padding: 1px 4px; letter-spacing: -0.1px; line-height: 1.25; }
+  .meal-lcol .meal-item { padding-left: 0.62em; text-indent: -0.62em; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.24; }
+  .meal-lcol.meal-wj .meal-line-box { padding: 0; }
+  .meal-lcol.meal-wj .meal-line-box .meal-items { flex: 1; min-width: 0; align-self: stretch; flex-direction: column; flex-wrap: nowrap; gap: 3px; }
+  .meal-lcol .meal-kcal { margin-top: 1px; }
+
 </style>
 </head>
 <body>
@@ -2133,8 +2140,8 @@
   /* 🍽️ 식단 (평일) — 아침·저녁은 공통(우준·수안 동일), 점심은 우준 / 수안(열매반) 따로
      12/28~12/29 수안 점심 = 과천 청계초 병설유치원 NEIS 급식 · 12/30~2027-02-19 수안 = 열매반 겨울방학 방과후과정 급식·간식 */
   var MEAL_WEEK = {
-    '2026-12-28': { saLunch: { items: ['칼슘찹쌀밥', '들기름미역국', '삼겹살오븐구이', '상추파채겉절이', '보쌈김치', '쌈장', '바나나'], kcal: 749.7, badge: '청계초 급식', highlight: '🍖 삼겹살오븐구이 · 🍌 바나나' } },
-    '2026-12-29': { saLunch: { items: ['카레라이스', '쫄면채소무침', '치즈생선까스', '배추김치', '딥브라운수제소스', '소프트아이스크림'], kcal: 719.7, badge: '청계초 급식', highlight: '🍦 소프트아이스크림' }, dinner: { items: ['간장계란비빔밥', '동그랑땡', '계란국', '김치'] } },
+    '2026-12-28': { saLunch: { items: ['칼슘찹쌀밥', '들기름미역국', '삼겹살오븐구이', '상추파채겉절이', '보쌈김치', '쌈장', '바나나'], kcal: 749.7, badge: '청계초 급식' } },
+    '2026-12-29': { saLunch: { items: ['카레라이스', '쫄면채소무침', '치즈생선까스', '배추김치', '딥브라운수제소스', '소프트아이스크림'], kcal: 719.7, badge: '청계초 급식' }, dinner: { items: ['간장계란비빔밥', '동그랑땡', '계란국', '김치'] } },
     '2026-12-30': { saLunch: { items: ['백미밥', '미역국', '마크니커리', '메추리알조림', '건어포실채볶음', '김치', '요구르트'], badge: '방과후 급식' }, snack: { items: ['매일우유)우리쌀고칼슘 글레이즈츄잉도넛', '연세우유)케어포유 우유200ml'] } },
     '2026-12-31': { saLunch: { items: ['잡곡밥', '콩나물국', '순살가자미튀김', '미트토마토스파게티', '후랑크구이', '김치'], badge: '방과후 급식' }, snack: { items: ['청정원)달콤프로틴바', '동원)라이브스위트', '(사)웅주스120ml', '제주사랑)봉봉과즐'] } },
     '2027-01-01': { off: '신정', offCls: 'holiday' },
@@ -3251,10 +3258,6 @@
       card.className = 'meal-card' + (isToday ? ' today' : '');
       var head = '<div class="meal-day-head"><span class="meal-dow">' + DOW_KR[d.getDay()] + '요일<span class="meal-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></span>'
         + (isToday ? '<span class="meal-today-badge">오늘</span>' : '') + '</div>';
-      var hi = '';
-      var hl = m && m.saLunch && m.saLunch.highlight;
-      if (hl) hi = '<div class="meal-hi"><span class="meal-hi-lbl">😋 오늘의 하이라이트</span>' + esc(hl) + '</div>';
-
       var bLine = '<div class="meal-line meal-breakfast"><span class="meal-line-lbl">아침</span>'
         + '<div class="meal-line-box">' + (mealItemsHtml(m && m.breakfast) || '<span class="meal-blank">–</span>') + '</div></div>';
       var dLine = '<div class="meal-line meal-dinner"><span class="meal-line-lbl">저녁</span>'
@@ -3287,7 +3290,7 @@
           lunchHtml += '<div class="meal-snack-box"><div class="ml-head meal-snack-head"><span>간식</span><small>수안</small></div>' + mealItemsHtml(m.snack) + '</div>';
         }
       }
-      card.innerHTML = head + hi + bLine + lunchHtml + dLine;
+      card.innerHTML = head + bLine + lunchHtml + dLine;
       grid.appendChild(card);
     });
   }
