@@ -1168,11 +1168,12 @@
   .ach-bottom-grid .papa-rate-hint { font-size: 11px; margin-top: 2px; }
   /* ================= v8.3 ================= */
   /* ---- 식단 탭: 오늘의 하이라이트 제거 · 점심 좌우 1:1 · 긴 메뉴 줄바꿈 정리 ---- */
-  .meal-lcol { padding: 4px 5px 6px; gap: 3px; }
+  .meal-lcol { padding: 4px 4px 6px; gap: 3px; }
   .meal-lcol .ml-head { align-items: center; gap: 2px; line-height: 1.15; }
   .meal-lcol .ml-head > span:first-child { flex: 0 0 auto; white-space: nowrap; }
-  .meal-lcol .meal-badge { flex: 0 0 auto; font-size: 8px; padding: 1px 4px; letter-spacing: -0.1px; line-height: 1.25; }
-  .meal-lcol .meal-item { padding-left: 0.62em; text-indent: -0.62em; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.24; }
+  .meal-lcol .meal-badge { flex: 0 0 auto; font-size: 8px; padding: 1px 3px; letter-spacing: -0.1px; line-height: 1.25; }
+  .meal-lcol .meal-item { display: flex; align-items: flex-start; gap: 3px; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.24; }
+  .meal-lcol .meal-item::before { content: '·'; flex: 0 0 auto; }
   .meal-lcol.meal-wj .meal-line-box { padding: 0; }
   .meal-lcol.meal-wj .meal-line-box .meal-items { flex: 1; min-width: 0; align-self: stretch; flex-direction: column; flex-wrap: nowrap; gap: 3px; }
   .meal-lcol .meal-kcal { margin-top: 1px; }
@@ -3236,9 +3237,25 @@
   }
 
   /* ---------- Meal Tab (v8: 아침 공통 / 점심 우준·수안 좌우 2열 / 간식 수안 / 저녁 공통) ---------- */
-  function mealItemsHtml(meal) {
+  /* v8.3: 점심 칸(좁은 열) 긴 메뉴 이름을 균형 있게 줄바꿈 — 5자 이하 한 줄, 6자 이상은 반으로 나눠 <wbr> */
+  function mealItemLabel(x) {
+    var t = String(x);
+    if (/\s/.test(t)) return esc(t);
+    var chars = Array.from ? Array.from(t) : t.split('');
+    var n = chars.length;
+    if (n <= 5) return esc(t);
+    var lines = Math.ceil(n / 5);
+    var per = Math.ceil(n / lines);
+    var out = '', buf = '';
+    for (var i = 0; i < n; i++) {
+      buf += chars[i];
+      if ((i + 1) % per === 0 && i + 1 < n) { out += esc(buf) + '<wbr>'; buf = ''; }
+    }
+    return out + esc(buf);
+  }
+  function mealItemsHtml(meal, lunchCol) {
     if (!meal || !meal.items || !meal.items.length) return '';
-    return '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + esc(x) + '</div>'; }).join('') + '</div>';
+    return '<div class="meal-items">' + meal.items.map(function (x) { return '<div class="meal-item">' + (lunchCol ? mealItemLabel(x) : esc(x)) + '</div>'; }).join('') + '</div>';
   }
   function renderMeals() {
     var grid = document.getElementById('mealGrid');
@@ -3278,13 +3295,13 @@
           + '<div class="meal-nolunch">우준·수안 모두 휴원이에요</div>';
       } else {
         var sa = m.saLunch || {};
-        var wjItems = mealItemsHtml(m.wjLunch);
+        var wjItems = mealItemsHtml(m.wjLunch, true);
         var saBadge = sa.badge ? '<span class="meal-badge' + (sa.badge.indexOf('방과후') >= 0 ? ' afterschool' : '') + '">' + esc(sa.badge) + '</span>' : '';
         var saKcal = sa.kcal ? '<div class="meal-kcal">' + sa.kcal + ' kcal</div>' : '';
         lunchHtml = lunchHead + '<div class="meal-lunch2">'
           + '<div class="meal-lcol meal-wj"><div class="ml-head"><span>우준</span></div><div class="meal-line-box meal-wj-box">' + (wjItems || '<span class="meal-blank">–</span>') + '</div></div>'
           + '<div class="meal-lcol meal-sa"><div class="ml-head"><span>수안</span>' + saBadge + '</div>'
-          + (mealItemsHtml(sa) || '<span class="meal-blank">–</span>') + saKcal + '</div>'
+          + (mealItemsHtml(sa, true) || '<span class="meal-blank">–</span>') + saKcal + '</div>'
           + '</div>';
         if (m.snack) {
           lunchHtml += '<div class="meal-snack-box"><div class="ml-head meal-snack-head"><span>간식</span><small>수안</small></div>' + mealItemsHtml(m.snack) + '</div>';
