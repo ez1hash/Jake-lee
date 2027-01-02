@@ -2026,6 +2026,14 @@
     return parts.join(' · ');
   }
   function scheduleHasAny(s) { return !!(s && ((s.family && s.family.length) || (s.wj && s.wj.length) || (s.sa && s.sa.length))); }
+  /* v8.5: 홈 화면 플랜·주요 일정에서는 등원·하원을 빼요 (주간일정 탭에는 그대로 남아요) */
+  function isPickupDropoff(b) { return !!b && /등원|하원/.test(b.title || ''); }
+  function homeBlocks(arr) { return (arr || []).filter(function (b) { return !isPickupDropoff(b); }); }
+  function homeSchedule(s) {
+    if (!s) return { family: [], wj: [], sa: [] };
+    return { family: homeBlocks(s.family), wj: homeBlocks(s.wj), sa: homeBlocks(s.sa), big: s.big, bigTitle: s.bigTitle };
+  }
+  function scheduleHasAnyForHome(s) { return scheduleHasAny(homeSchedule(s)); }
   function boardWeekStart(now) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var dow = d.getDay(); // 0=일 ... 6=토 (월요일 시작, 일요일은 다음 주 월요일을 보여줘요)
@@ -2667,10 +2675,10 @@
   }
   function homeFocusDate(now) {
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    if (scheduleHasAny(scheduleOf(today))) return { date: today, isToday: true };
+    if (scheduleHasAnyForHome(scheduleOf(today))) return { date: today, isToday: true };
     for (var i = 1; i <= 7; i++) {
       var d = addDays(today, i);
-      if (scheduleHasAny(scheduleOf(d))) return { date: d, isToday: false };
+      if (scheduleHasAnyForHome(scheduleOf(d))) return { date: d, isToday: false };
     }
     return { date: today, isToday: true };
   }
@@ -2685,7 +2693,7 @@
     var chip = isToday ? ('오늘 (' + fdow + ')') : ((diff === 1 ? '내일' : whenTxt) + ' (' + fdow + ')');
     document.getElementById('homeWjChip').textContent = chip;
     document.getElementById('homeSaChip').textContent = chip;
-    var sc = scheduleOf(focus);
+    var sc = homeSchedule(scheduleOf(focus));
     renderPlanList('homeWjList', sc.wj, nowDec, isToday, whenTxt + '은 별도 우준 일정이 없어요');
     renderPlanList('homeSaList', sc.sa, nowDec, isToday, whenTxt + '은 별도 수안 일정이 없어요');
     renderChores();
@@ -2693,15 +2701,21 @@
 
   /* ---------- Tomorrow Key Events ---------- */
   function renderTomorrowKeyEvents() {
-    var tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
-    var tdow = DOW_KR[tmr.getDay()];
-    document.getElementById('tmrKeyDate').textContent = (tmr.getMonth() + 1) + '/' + tmr.getDate() + ' (' + tdow + ')';
-    var s = scheduleOf(tmr);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var focus = homeFocusDate(now).date;
+    var target = addDays(focus, 1);
+    for (var i = 0; i < 30 && !scheduleHasAnyForHome(scheduleOf(target)); i++) target = addDays(target, 1);
+    var hs = homeSchedule(scheduleOf(target));
+    var tDiff = Math.round((target - today) / 86400000);
+    var titleEl = document.getElementById('tmrKeyTitle');
+    if (titleEl) titleEl.textContent = (tDiff === 1) ? '✨ 내일의 주요 일정' : '✨ 다음 주요 일정';
+    var tdow = DOW_KR[target.getDay()];
+    document.getElementById('tmrKeyDate').textContent = (target.getMonth() + 1) + '/' + target.getDate() + ' (' + tdow + ')';
     function joinLabels(arr) { return (arr || []).map(planLabel).join(', '); }
-    var f = joinLabels(s.family), w = joinLabels(s.wj), sa = joinLabels(s.sa);
-    document.getElementById('tkFm').textContent = f || '별도 가족 일정 없음';
-    document.getElementById('tkWj').textContent = w || '쉬는 날';
-    document.getElementById('tkSa').textContent = sa || '쉬는 날';
+    document.getElementById('tkFm').textContent = joinLabels(hs.family) || '별도 가족 일정 없음';
+    document.getElementById('tkWj').textContent = joinLabels(hs.wj) || '쉬는 날';
+    document.getElementById('tkSa').textContent = joinLabels(hs.sa) || '쉬는 날';
   }
 
   /* ---------- Hearts SVG for 우준 (Blue) / 수안 (Pink) ---------- */
